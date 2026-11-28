@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深挖｜模板失灵了，怎么逐栏排查？</title>
+<style>
+body{margin:0 auto;max-width:640px;background:#0f1115;color:#e8eaed;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;padding:20px 16px 50px}
+h1{font-size:20px;margin:8px 0 4px}
+.meta{color:#9aa3b2;font-size:13px;margin-bottom:16px}
+h2{font-size:17px;margin:22px 0 8px;padding-left:10px;border-left:4px solid #ff5a5f}
+p,li{font-size:15px}
+code{background:#171a21;border:1px solid #262b34;border-radius:6px;padding:2px 6px;font-size:14px}
+blockquote{margin:12px 0;padding:10px 14px;background:#171a21;border-left:4px solid #4f8cff;border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<div class="meta">深挖页 · 来自 M3-9 结构化模板｜2/9</div>
+<h1>模板失灵了，怎么逐栏排查？</h1>
+
+<p>模板用了几周突然不好使，先别扔。九成问题出在某一栏，逐栏替换测试就能定位。顺序从“最容易坏”到“最少坏”：</p>
+
+<h2>第1步：查【材料】栏</h2>
+<p>最常见的原因是喂进去的原始材料本身有问题：内容太长被截断、格式乱（比如从微信复制的文字带表情和换行符）、或者贴错了版本。测试方法：把材料换成一段干净整齐的示例文本再跑一次，如果AI表现恢复，问题就在材料，不在模板。</p>
+
+<h2>第2步：查【要求】栏是否自相矛盾</h2>
+<p>要求栏会随着时间越加越多——“200字以内”“要全面”“语气轻松”“突出数据”，加到互相打架。比如“要全面”和“200字以内”就是天然冲突。测试方法：只留一条最核心的要求，其余删掉跑一次；如果恢复正常，就逐条加回去，看哪条加进去就开始坏。</p>
+
+<h2>第3步：查【格式】栏是否太复杂</h2>
+<p>格式要求超过三四条（比如既要表格又要小结又要评分），AI顾此失彼。把格式栏简化到一句话，通常就稳了。</p>
+
+<h2>第4步：确认你填空的方式</h2>
+<p>空位标记要和模板里写的一致。如果模板写的是<code>【材料】</code>而你实际粘贴时把标记删了，AI可能把你的材料当成要求的一部分。保留标记，只是替换标记里的内容。</p>
+
+<blockquote>一句话口诀：先换材料、再删要求、后简格式，一次只改一处，坏哪栏一目了然。</blockquote>
+
+<p>如果四步都试过还是不行，多半是任务本身变了（比如新周报的原始记录结构和以前差太多），这时候该给这个新任务单独复制一份模板改一版，而不是硬套旧的。</p>
+</body>
+</html>
