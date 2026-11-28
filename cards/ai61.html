@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI知识｜M3-9 结构化模板：好提示词不是“写”出来的，是“填”出来的｜2/9</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:22px;margin:8px 0 4px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:18px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+h2{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--card)}
+.rel{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.note{margin-top:20px;color:var(--ink2);font-size:13px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<div class="meta">11月29日 · AI 知识</div>
+<h1>AI知识｜M3-9 结构化模板：好提示词不是“写”出来的，是“填”出来的｜2/9</h1>
+<div class="lead">总跟AI重复交代同一套要求？这期教你把这套话固化成一张“点单表”，以后每次只填空。</div>
+
+<h2>一句话结论</h2>
+<p>结构化模板解决的是“每次问AI都要现编一大段话、还总漏说条件”的问题——把不变的部分写成固定栏目，每次只填变化的部分。</p>
+
+<h2>它是什么</h2>
+<p>把提示词拆成几个固定栏目：<strong>我是谁（角色）、事情背景、要做什么（任务）、有什么要求、输出什么格式</strong>。这套栏目写好后存起来，下次使用时只改空位，其余原样复用。</p>
+<p>生活比方：点外卖时你不用跟骑手描述“我家那栋楼长什么样”，因为地址栏早就填好了。模板就是把你对AI的需求，提前登记成一张“需求登记表”——固定信息进栏目，变化信息进空位。</p>
+
+<h2>为什么重要</h2>
+<p>跟AI说漏一个条件，就返工一次。模板把“容易忘的栏目”固化下来，出错的可能性从“每次凭记忆想”变成“照着栏目检查一遍”。这不是玄学，而是有依据的通行做法：</p>
+<ul>
+<li>2024年华盛顿大学等机构联合发布的《The Prompt Report》提示技术综述（arXiv:2406.06608）系统整理了<strong>58种</strong>文本提示技术，其中一大类做法就是给提示词分节、定格式。</li>
+<li>Anthropic 官方文档专门建议用标签把提示词分成背景、要求、输出格式几块，理由正是：指令混在一段话里，模型容易漏接。</li>
+</ul>
+
+<h2>怎么用（3步）</h2>
+<ol>
+<li><strong>找重复</strong>：把你最近3~5次问AI的提问并排看，圈出每次都在重复说的部分，这些就是固定栏目；</li>
+<li><strong>留空位</strong>：把会变的内容留成空位，用【】标出来；</li>
+<li><strong>存起来</strong>：模板存在备忘录或输入法常用语里，用完填空就走。</li>
+</ol>
+<blockquote>模板就像咖啡店的点单表：杯型、温度、糖度早印在单子上，店员不用每次听你从豆子产地讲起，你也不用担心漏说“去冰”。</blockquote>
+
+<h2>今天就能用</h2>
+<p>给“让AI改周报”建一张5栏模板：</p>
+<table>
+<tr><th>栏目</th><th>内容示例</th></tr>
+<tr><td>【角色】</td><td>你是我的文字秘书</td></tr>
+<tr><td>【材料】</td><td>（贴本周工作记录）</td></tr>
+<tr><td>【要求】</td><td>改成200字以内，按“成果/问题/下周计划”三段</td></tr>
+<tr><td>【格式】</td><td>先给成稿，再用1行说明你删改了什么</td></tr>
+<tr><td>【禁止】</td><td>不要加形容词凑字数</td></tr>
+</table>
+<p><strong>验证办法</strong>：同一个任务，先用大白话问一遍，再用模板问一遍，对比两边差别——你马上能感觉到“格式栏”的价值。</p>
+
+<h2>政策/行业动态</h2>
+<ul>
+<li><strong>国家数据局就《关于完善数据规则 赋能人工智能创新发展的若干意见》公开征求意见</strong>（2026年11月26日至12月6日）。意见稿提出：企业合法采集的数据在不违法、不侵权前提下可用于AI训练和推理，并鼓励企业为高质量数据付费、推动行业数据集建设。对普通人意味着：未来你授权出去的数据怎么被AI用，会有更明确的规则；对从业者意味着：采购经产权登记的数据用于训练，合规路径更清晰。来源：中国新闻网2026-11-27（chinanews.com/gn/2026/11-27/10738591.shtml）；国家数据局文件（经内蒙古自治区政务服务与数据管理局转载，2026-11-27）。</li>
+<li><strong>《AIGC内容生产行业自律公约》发布</strong>。11月27日在北京举行的2026中国文化产业发展大会上，由中国民营文化产业商会发布，面向模型开发方、内容平台、创作者等主体提出自律倡议，要求守住版权、信息真实与人格权益底线，对AI辅助产出做好标识。对普通人意味着：刷到的AI内容会越来越多地“亮明身份”；对创作者意味着：用AI做内容要留好素材溯源和人工审核记录。来源：新华网2026-11-28（news.cn/fortune/20261128/e3cf597a1ba54d68933c1d071d681446/c.html）；中国新闻网2026-11-28（chinanews.com/sh/2026/11-28/10739236.shtml）。</li>
+</ul>
+
+<h2>下期预告</h2>
+<p><strong>M3-10 常见反模式</strong>——那些你天天在用、却一直在拖AI后腿的提问习惯。</p>
+
+<div class="rel">相关延伸：上一期《AI知识｜M3-7 上下文管理：AI的“办公桌”有限，东西怎么摆是门手艺｜1/9》讲了把什么材料放进对话；本期讲怎么把这些材料和要求排成固定格式，两者配合着用效果最好。</div>
+<div class="note">来源说明：①《The Prompt Report: A Systematic Survey of Prompting Techniques》，arXiv:2406.06608，2024年发布（arxiv.org/abs/2406.06608）；② Anthropic 官方文档关于使用标签组织提示词的建议（docs.anthropic.com）；③ 政策动态两条均已至少两个独立来源交叉验证，链接见正文。</div>
+</body>
+</html>
