@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI知识｜M2-1 Token与分词：AI不认识字，只认识"积木块"｜25/32</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:22px;margin:8px 0 4px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:18px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+h2{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--card)}
+.rel{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.note{margin-top:20px;color:var(--ink2);font-size:13px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<div class="meta">11月30日 · AI 知识</div>
+<h1>AI知识｜M2-1 Token与分词：AI不认识字，只认识"积木块"｜25/32</h1>
+<div class="lead">从这期开始讲"大模型是怎么干活的"。第一课从最底层讲起：你发给 AI 的一句话，它到底看到了什么？答案不是汉字，而是一串叫 token 的编号。</div>
+
+<h2>一句话结论</h2>
+<p>Token 与分词解决的是"人话怎么变成机器能算的东西"这个问题：把一句话切成小片段，每个片段换成一个编号，AI 从头到尾看到的都是编号，不是字。</p>
+
+<h2>是什么</h2>
+<p>你输入"我爱吃火锅"，模型不会直接认识这几个汉字。它会先经过一个"切块"步骤（叫分词/tokenization）：把文字切成一个个小片段，每个片段就是一个 token。切完后每个 token 查一张固定的"编号表"，换成数字序列，比如"我→1023、爱→5678、吃→901、火锅→34567"（编号为示意，各家模型各有一张自己的表）。模型真正读的，就是这串数字。</p>
+<blockquote>生活比方：这就像乐高积木。你交给 AI 的不是一幅完整的画，而是一袋积木块；AI 拼句子，就是按概率一块一块往上搭。块切得越合理，拼得越像样。</blockquote>
+
+<h2>为什么重要</h2>
+<ol>
+<li><strong>计费。</strong>API 不按字收费，按 token 收费。OpenAI 官方帮助文档写明：英文里 1 个 token 约等于 4 个字符，100 个 token 约合 75 个英文单词。中文没有空格、常用组合多，同样一句话往往切出更多 token——这就是为什么同样的提问，中文常常比英文"更费钱"。</li>
+<li><strong>饭量。</strong>模型一次能装下的 token 总量有上限（即后面 M2-3 要讲的"上下文窗口"）。你贴一篇超长文档进去，开头内容被挤掉，不是 AI"偷懒"，是编号装不下了。</li>
+<li><strong>怪现象。</strong>让 AI 数一句话有几个字容易翻车、数"strawberry"里有几个 r 也常错，因为它看到的是 token 块，块里的字母长什么样它并不直接看见。</li>
+</ol>
+
+<h2>怎么用（3 步）</h2>
+<ol>
+<li><strong>估费先估 token。</strong>用 OpenAI 官方 tokenizer 页面或各家控制台，把长文本粘进去看切出多少 token，再乘单价，成本就清楚了。</li>
+<li><strong>长文档先拆再喂。</strong>知道模型窗口上限后，长材料按 token 预算拆成几段，别一股脑全塞。</li>
+<li><strong>省钱管输出。</strong>回答长度也计费，提示词里直接限定"用 200 字以内回答"，输出 token 就被管住了。</li>
+</ol>
+
+<h2>今天就能用</h2>
+<p>打开 OpenAI 的在线分词工具（platform.openai.com/tokenizer，免登录可用），把你昨天发给 AI 的一段话粘进去，看：①切成了多少个 token；②哪些词被切开、哪些字被合并了。再对比这段话的字数，你就能直观感受到"中文 1 个字约对应 1~2 个 token"的量级（具体比例因词而异）。两分钟做完，以后估价、算窗口心里就有数了。</p>
+
+<h2>政策/行业动态</h2>
+<ul>
+<li><strong>国家数据局就《关于完善数据规则 赋能人工智能创新发展的若干意见》公开征求意见</strong>：2026 年 11 月 26 日发布，征求意见截至 12 月 6 日。核心是让企业合法获取的数据（含采集生成、衍生数据）可依法用于 AI 训练和推理。对普通人和从业者意味着：数据能不能拿去训 AI 的边界规则正在细化，开发者多了一份"什么数据能用"的官方指引。（来源：国家数据局综合司，2026-11-26，内蒙古自治区政务服务与数据管理局 2026-11-27 转载全文：https://zsj.nmg.gov.cn/xwzx/sznmg/202611/t20261127_2983426.html）</li>
+<li><strong>广州天河区出台 AI 产业政策，明确鼓励"词元（Token）经济"</strong>：穗天发改规字〔2026〕1 号，2026 年 11 月 26 日印发，提出鼓励发展按词元计费的消费形态，探索"词元即服务（TaaS）"。意味着 token 不只是技术名词，正在变成公开计价的商品形态，未来买 AI 服务可能像买流量包一样买"词元包"。（来源：广州市天河区人民政府网，2026-11-26，https://www.thnet.gov.cn/gzthfg/gkmlpt/content/11/11123/post_11123706.html）</li>
+</ul>
+
+<h2>下期预告</h2>
+<p>AI知识｜M2-2 预测下一个词：大模型的"聪明"，其实只是超级猜词游戏｜26/32</p>
+
+<div class="rel">相关延伸：本期是"大模型原理"模块第一课。下一期讲它靠什么生成文字；M2-3 讲窗口上限；之后 M4-1 的 Embedding 也会给文字发"编号"，但那是语义身份证，别和分词编号混为一谈。</div>
+<div class="note">来源说明：① token 与英文字符换算比例来自 OpenAI 官方帮助文档（platform.openai.com）关于 token 计数的说明，正文未标注具体更新日期；② 中文 token 占用比例是分词工具实测的量级描述，具体数字因模型与词表而异；③ 国家数据局征求意见信息来自国家数据局综合司 2026-11-26 发布、内蒙古自治区政务服务与数据管理局 2026-11-27 转载页；④ 天河区政策来自广州市天河区人民政府网 2026-11-26 发布的穗天发改规字〔2026〕1 号文件。文中 token 编号仅为示意，非真实词表编号。</div>
+</body>
+</html>
