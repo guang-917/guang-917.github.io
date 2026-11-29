@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下钻｜为什么各家模型的 token 数不一样？</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#4f8cff}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;padding:20px 16px 60px}
+h1{font-size:20px;margin:8px 0 12px}
+.tag{color:var(--ink2);font-size:13px}
+h2{font-size:17px;margin:24px 0 8px;padding-left:10px;border-left:4px solid var(--accent)}
+p,li{font-size:15px}
+.note{margin-top:24px;color:var(--ink2);font-size:13px}
+</style>
+</head>
+<body>
+<p class="tag">下钻问题 · 来自 25/32（M2-1 Token与分词）</p>
+<h1>为什么同一句话，不同模型算出来的 token 数不一样？我该信谁家的数字？</h1>
+
+<h2>因为每家有一张自己的"切块表"</h2>
+<p>切 token 用的那张编号表（词表）是各家自己训练出来的：表里收了哪些常见组合、单字还是多字一块、英文优先还是中文优先，决定不同。OpenAI、Google、国内的 DeepSeek、阿里、智谱各切各的，同一句"我爱吃火锅"在 A 家是 5 个 token、在 B 家可能是 3 个——都对，只是切法不同。</p>
+
+<h2>这对你意味着什么</h2>
+<ul>
+<li><strong>估费用谁家的价，就用谁家的数。</strong>不要拿 A 家的 token 数去乘 B 家的单价，两边口径不同，算出来的账是错的。</li>
+<li><strong>窗口上限同理。</strong>"20 万 token 窗口"也是按它自家的切法算的，换一家模型，同一份文档占的 token 就变了。</li>
+<li><strong>别迷信换算公式。</strong>"中文 1 字≈1~2 个 token"只是量级参考，人名、生僻词、代码、混合中英文时波动很大。</li>
+</ul>
+
+<h2>怎么算准（2 步）</h2>
+<ol>
+<li>去你要用的那家平台的官方 tokenizer 或控制台"用量统计"，把文本粘进去看真实 token 数——这是唯一可靠的口径。</li>
+<li>跑一段时间后，用 API 返回的 usage 字段（真实计费数字）回推你日常一条消息平均多少 token，比任何公式都准。</li>
+</ol>
+
+<p class="note">来源说明：token 计数因各家词表不同而异，属公开技术常识；具体工具入口见各家开放平台文档（如 OpenAI platform、DeepSeek 开放平台），未引用单一外部链接。</p>
+</body>
+</html>
