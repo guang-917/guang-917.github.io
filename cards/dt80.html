@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDGA｜第13章 数据质量管理｜二轮强化</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--ink:#e8eaf0;--sub:#aab0bd;--line:#2a2f3a;--accent:#7aa2f7;--warn:#e0af68;--ok:#9ece6a;--chip:#222735}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
+.wrap{max-width:680px;margin:0 auto;padding:24px 18px 60px}
+.meta{color:var(--sub);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.meta b{color:var(--accent)}
+h1{font-size:21px;line-height:1.4;margin:0 0 6px}
+.sub{color:var(--sub);font-size:13px;margin-bottom:18px}
+.lead{background:var(--card);border-left:3px solid var(--accent);padding:14px 16px;border-radius:8px;color:#d7dbe6;margin-bottom:22px}
+h2{font-size:16px;margin:26px 0 10px;color:var(--accent)}
+p{margin:10px 0}
+.block{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.k{color:var(--warn);font-weight:600}
+.orig{color:#c8d3f5;border-left:2px solid var(--accent);padding-left:10px;margin:8px 0;font-size:14px}
+.trap{color:#f0b8b8;font-size:14px;margin:8px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1e2330;color:var(--accent)}
+.q{background:#141821;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .tag{color:var(--accent);font-size:13px;font-weight:600}
+.opts{margin:8px 0;color:#d7dbe6}
+.ans{color:var(--ok);font-weight:600;margin-top:8px}
+.foot{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;color:var(--sub);font-size:13px}
+.chip{display:inline-block;background:var(--chip);border-radius:20px;padding:2px 10px;margin:2px 4px 2px 0;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta">CDGA 备考 · <b>教材考点卡</b> · 2026-12-02（周三） · 距 12-09 考试还有 7 天</div>
+  <h1>CDGA｜第13章 数据质量管理｜二轮1/共1</h1>
+  <div class="sub">给数据做体检：8个维度·戴明环·五类病因　|　本张对应教材 p340–p381</div>
+  <div class="lead">给数据做一次体检：先说清楚“健康”长什么样（维度），再按流程查、治、复查（戴明环），最后弄清病是怎么来的（常见原因）。这张卡专治第13章最容易混的几组词。</div>
+
+  <h2>开篇·一个比喻贯穿全卡</h2>
+  <div class="block">
+    <p>把数据质量想成<b>给数据做体检</b>：体检项目单就是“质量维度”；医生看指标、下结论、开药方、复查，就是“戴明环”；病人为什么会生病，就是“常见原因”。</p>
+    <p>教材那句最短的定义“<span class="k">适得其用</span>”（p340），翻译成人话就是：体检合不合格，不看数据自己长得多漂亮，看它能不能满足用它的那个人。全文都拿体检说事。</p>
+  </div>
+
+  <h2>考点1｜什么是数据质量</h2>
+  <div class="block">
+    <p><span class="k">人话</span>：体检不是说数据“好看”，是看它合不合用。</p>
+    <p class="orig"><span class="k">原话</span>（p340）：“数据质量可定义为数据质量的维度满足业务需求的程度”，更短的定义是“适得其用”。（p341 图13-1）：“数据质量的规划、实施和控制活动，应用数据收集和处理技术，确保数据满足企业和本地消费者的需求，并适合使用。”</p>
+    <p class="trap"><span class="k">坑</span>：教材强调“数据质量管理也是一项职能（Function），而不是一个方案（Program）或项目（Project）”（p340）——体检是常年体检，不是搞一次活动就完。</p>
+  </div>
+
+  <h2>考点2｜你以为…其实…</h2>
+  <div class="block">
+    <p><span class="k">你以为</span>数据质量搞一轮项目就能“一次性搞定”，<span class="k">其实</span>它是连续性工作：项目和方案都有开头、中间、结束，而质量职能没有“结束”那天。</p>
+    <p class="trap"><span class="k">坑</span>：题库 c13-005 直接考这句——正确项是“数据质量管理是一个持续的过程”；说成“治理的代名词”“只处理结构化数据”“一次性的项目”全错。</p>
+  </div>
+
+  <h2>考点3｜8个维度（本卡最高频，表13-1）</h2>
+  <div class="block">
+    <p><span class="k">人话</span>：这就是体检项目单，一格一格查。</p>
+    <p class="orig"><span class="k">原话</span>（p344–p346）：有效性“数据值是否与已定义的值域保持一致”；完备性“是否所有要求的数据都要提供”；一致性“确保使用相同的方法、评估和赋值规则对数据值进行编码”；完整性“数据中没有不连贯（杂乱、含义不清）的值和破碎的关系”；及时性“抓取或更新数据后，变成用户可访问状态所需的时间”；合理性“判断数据模式是否符合预期”；唯一性“一个客观实体不能在数据集中出现两次以上”；准确性“数据表达‘现实生活’实体的正确程度”。</p>
+    <table>
+      <tr><th>维度</th><th>一句话体检项</th><th>关键差异</th></tr>
+      <tr><td>有效性</td><td>值在不在规定值域里</td><td>值域含类型、范围、格式、精度、时限</td></tr>
+      <tr><td>完备性</td><td>该有的数据齐不齐</td><td>可按列/记录/数据集度量</td></tr>
+      <tr><td>一致性</td><td>全公司写法一致吗</td><td>记录级、跨记录、时间一致性</td></tr>
+      <tr><td>完整性</td><td>有没有乱值和破碎关系</td><td>出现“孤儿”和“重复项”</td></tr>
+      <tr><td>及时性</td><td>更新后多久能用上</td><td>更新时间、波动性、延迟性</td></tr>
+      <tr><td>合理性</td><td>模式符合预期吗</td><td>固定值、基准值两类</td></tr>
+      <tr><td>唯一性</td><td>会不会出现两次</td><td>键结构、关联数据、投诉</td></tr>
+      <tr><td>准确性</td><td>跟现实对得上吗</td><td>与可信源校验、现实比对</td></tr>
+    </table>
+    <p class="trap"><span class="k">坑</span>：教材原书表13-1 列的是 <b>8 个</b>维度；说“六大维度”必须注明是 DAMA UK 白皮书（p379）的说法，两者不能混（c13-021 把“合规性”塞进维度就是干扰项）。</p>
+  </div>
+
+  <h2>考点4｜最容易翻车的两组维度</h2>
+  <div class="block">
+    <p><span class="k">人话</span>：体检单上有两对“双胞胎”项目，最爱考。</p>
+    <p><span class="k">①一致性 vs 准确性</span>：一致性是“全公司用同一套写法”，准确性是“写得跟现实对得上”。教材原句警醒<span class="k">“不要将一致性与准确性或正确性相混淆”</span>（p344）——全公司都把性别写成 1/2，很一致，但若现实是 3 种，就不准确。</p>
+    <p><span class="k">②完备性 vs 完整性</span>：完备性是“该有的有没有按列/按记录/按数据集给齐”，完整性是“数据里有没有乱值和破碎关系”，缺失会出现“孤儿（Orphans）”和“重复项”。</p>
+    <p class="trap"><span class="k">坑</span>：把“孤儿、重复项”归到完备性就错——它们属于完整性。</p>
+  </div>
+
+  <h2>考点5｜戴明环四步·谁干活（必背）</h2>
+  <div class="block">
+    <p><span class="k">人话</span>：体检流程——安排检查（计划）、抽血拍片（执行）、医生看报告（检查）、据此调整生活方式（行动）。</p>
+    <p class="orig"><span class="k">原话</span>（p348–p349）：“戴明环（Shewhart/Deming Cycle）是数据质量改进的通用方法”，四步是“计划—执行—检查—行动”（PDCA，c13-004）。</p>
+    <table>
+      <tr><th>阶段</th><th>谁负责</th><th>做什么</th></tr>
+      <tr><td>计划 Plan</td><td>数据质量团队</td><td>评估问题范围、影响、优先级和替代方案</td></tr>
+      <tr><td>执行 Do</td><td>数据质量团队带头</td><td>解决根因、制订持续监测计划</td></tr>
+      <tr><td>检查 Check</td><td>业务运营团队主导</td><td>主动监测核查；在阈值内无须额外措施</td></tr>
+      <tr><td>行动 Act</td><td>业务运营团队执行</td><td>处理新问题、重新启动工作环</td></tr>
+    </table>
+    <p class="trap"><span class="k">坑</span>：把“检查/行动”安给数据质量团队就错——那是业务运营团队的活。</p>
+  </div>
+
+  <h2>考点6｜新工作环4个启动条件（p349原句）</h2>
+  <div class="block">
+    <p><span class="k">人话</span>：什么时候要重新做一轮体检：①现有度量结果<b>低于阈值</b>；②出现有待核查的<b>新数据集</b>；③对现有数据集有<b>新的数据质量要求</b>；④<b>业务规则、标准或期望发生变化</b>。</p>
+    <p class="trap"><span class="k">坑</span>：题目问“不需重启的情形”，那类“数据一直很好、没人提新要求”的选项就是答案。</p>
+  </div>
+
+  <h2>考点7｜五类病因（最爱考“哪一类不是”）</h2>
+  <div class="block">
+    <p><span class="k">人话</span>：病人为什么病——①缺乏监督（没意识、没优先级）；②数据录入流程（用户参与度不高、培训问题、没有录入检查）；③数据处理功能（没考虑下游、流程变更、过时规则）；④系统设计（未贯彻参照完整性、未贯彻唯一性约束）；⑤修复引发（手动打补丁，教材说这是“强烈不建议走捷径”）。</p>
+    <p class="orig"><span class="k">总论断原句</span>（p350）：“相较数据录入错误，业务和技术流程间的偏差或执行不力引发的问题更多。”</p>
+    <p class="trap"><span class="k">坑</span>：c13-023 把“数据管理专员操作不当”当病因——不是教材那五类，选它。</p>
+  </div>
+
+  <h2>考点8｜预防胜过纠正 + 94.4%怎么算</h2>
+  <div class="block">
+    <p><span class="k">人话</span>：体检的终极目的是别生病，不是病了再治。改进重点放在“防止出错”而非只纠错；“数据防火墙”是在录入端按业务规则拦住脏数据。</p>
+    <p class="orig"><span class="k">原话</span>（p366）：Valid DQ(r) =（总测试次数 − 异常数）/ 总测试次数；教材例子 10000 次测试、560 个异常 → 有效 <b>94.4%</b>、无效 5.6%。</p>
+    <p class="trap"><span class="k">坑</span>：c13-038“预防问题的成本通常比纠正问题的成本要低”是对的，说“纠正错误最有效”就错。</p>
+  </div>
+
+  <h2>考试怎么考</h2>
+  <div class="block">
+    <p>单选为主，两大重灾区：<b>维度辨析</b>（哪个属于/不属于、六维还是八维）和<b>戴明环</b>（四步顺序、谁负责）。</p>
+    <p><span class="k">正确项关键词</span>：适得其用、职能不是项目、PDCA、业务运营团队（检查/行动）、低于阈值、预防。</p>
+    <p><span class="k">干扰项三大套路</span>：把“合规性”“独立性”塞进维度；把检查/行动给数据质量团队；把“数据管理专员操作不当”当第五类病因。</p>
+  </div>
+
+  <h2>本卡真题自测</h2>
+  <div class="q">
+    <div class="tag">第 1 题（题号 c13-021）</div>
+    <p>以下哪项不属于常见的数据质量维度</p>
+    <div class="opts">A. 准确性　B. 完整性　C. 合规性　D. 有效性</div>
+    <div class="ans">答案：C　解析：P353-P354（照题库原话）。按本卡考点3——教材表13-1 的维度里没有“合规性”，它是凑出来的干扰词。</div>
+  </div>
+  <div class="q">
+    <div class="tag">第 2 题（题号 c13-004）</div>
+    <p>质量管理戴明环中的 4 个步骤分别是？</p>
+    <div class="opts">A. 计划，执行，检查，行动（PDCA）　B. 计划，执行，监控，行动（PDMA）　C. 计划，执行，检查，运营（PDCO）　D. 计划，执行，监控，运营（PDMO）</div>
+    <div class="ans">答案：A　解析：DMBOK 2-13.1.3.6P358，数据质量改进生命周期（照题库原话）。</div>
+  </div>
+
+  <h2>口诀</h2>
+  <div class="block">
+    <p><span class="k">数据体检先问“适不适合用”；八项指标别漏“合理、唯一”；PDCA 计划执行质量队、检查行动业务队；病因五类记“监督、录入、处理、设计、补丁”。</span></p>
+    <p style="color:var(--sub);font-size:13px">覆盖自检：本张覆盖 定义与适得其用 · 职能不是项目 · 8个维度 · 一致性/准确性与完备性/完整性 · 戴明环与职责 · 新工作环4条件 · 五类病因 · 预防与94.4%（共8个）；本章剩余 4条驱动 · 8条原则 · CDE · 业务规则9类 · 初始评估9步 · SLA 8项 · 工具6功能 · ISO 8000/DAMA UK/SPC（留给一轮卡回看）。</p>
+  </div>
+
+  <div class="foot">
+    <div style="margin-bottom:8px"><b style="color:var(--ink)">相关延伸</b></div>
+    <span class="chip">第13章 1/共5 · 定义与适得其用</span>
+    <span class="chip">第13章 2/共5 · 8个维度辨析</span>
+    <span class="chip">第13章 3/共5 · 戴明环与五类病因</span>
+    <div style="margin-top:14px"><b style="color:var(--ink)">来源说明</b></div>
+    <p>考点定义、原话、页码均出自《DAMA 数据管理知识体系指南（原书第2版 修订版）》教材底稿逐页回核稿（p340–p381）；真题自测题干、选项、答案、解析一字不改引自 CDGA 题库（c13-021、c13-004）。本卡为第二轮强化卡，未重复第一张的考点。</p>
+  </div>
+</div>
+</body>
+</html>
