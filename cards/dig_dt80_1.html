@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>下钻 · 四组维度怎么分</title>
+<style>body{background:#121417;color:#d7dce3;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;padding:24px;line-height:1.8}.wrap{max-width:680px;margin:0 auto}h1{font-size:19px;color:#f2f4f7}h2{font-size:15px;color:#7aa2f7;margin-top:22px}.k{color:#e0af68}.box{background:#181b22;border:1px solid #2a2f3a;border-radius:10px;padding:12px 16px;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #2a2f3a;padding:6px 8px;text-align:left}th{background:#1e2330;color:#7aa2f7}</style>
+</head><body><div class="wrap">
+<h1>完备性、完整性、一致性、准确性：一句话分清</h1>
+<p>第13章分值最重的是维度辨析，而这四个名字最像的维度正是题库最爱设坑的地方。背清单会串，给你现场能用的判断法——每换一个维度，就换一个“提问句”。</p>
+
+<h2>把每个维度换成一个提问</h2>
+<div class="box">
+<p><b>完备性</b>：问“<span class="k">该有的齐不齐</span>”——按列（这个字段是不是每条都有值）、按记录（这条记录该填的填没填）、按数据集（该来的数据到没到）。缺了就是不够全。</p>
+<p><b>完整性</b>：问“<span class="k">有没有乱值和断掉的关系</span>”——不是“少不少”，而是“乱不乱”。典型症状是出现<b>孤儿</b>（子记录找不到父记录）和<b>重复项</b>。记住：孤儿、重复项归它，不归完备性。</p>
+<p><b>一致性</b>：问“<span class="k">大家写法一样不一样</span>”——全公司是否用同一套编码、赋值规则。教材提醒“不要将一致性与准确性或正确性相混淆”（p344）。</p>
+<p><b>准确性</b>：问“<span class="k">跟现实对不对得上</span>”——数据表达现实实体的正确程度，靠与可信源校验、与现实比对。</p>
+</div>
+
+<h2>经典翻车案例</h2>
+<p>全公司都把“性别”写成 1 和 2：<span class="k">一致性满分</span>（写法统一），但如果现实里实际有 3 种情况，<span class="k">准确性就不合格</span>。这就是教材那句警醒的意思——别看见“统一”就勾准确。</p>
+
+<h2>两个常被记错的点</h2>
+<div class="box">
+<p>① <b>六个还是八个维度</b>：教材原书表13-1 列 8 个（有效性、完备性、一致性、完整性、及时性、合理性、唯一性、准确性）；“6 个核心维度”是 <b>DAMA UK 白皮书</b>（p379）的说法。题目里冒出“合规性”“独立性”都是干扰词（c13-021、c13-034）。</p>
+<p>② <b>及时性三兄弟</b>：更新时间、波动性（Volatility）、延迟性（Latency），问“属于及时性相关术语的是哪一组”就找这三个。</p>
+</div>
+
+<h2>30 秒自测</h2>
+<p>判断：①地址表缺了“州/省”字段值 ②订单找不到对应客户 ③两个系统一个写“北京”一个写“北京市” ④客户年龄写成 250。答案：①完备性 ②完整性（孤儿） ③一致性 ④有效性/准确性。四个全对，维度题就稳了。</p>
+<p style="color:#aab0bd;font-size:13px">依据：《DAMA 数据管理知识体系指南（修订版）》p344–p346 表13-1、p379 DAMA UK 六维度；题库 c13-021、c13-028、c13-034。</p>
+</div></body></html>
