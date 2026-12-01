@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI知识｜M3-10 常见反模式：提示词越写越长，AI反而越来越笨｜3/9</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:22px;margin:8px 0 4px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:18px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+h2{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--card)}
+.rel{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.note{margin-top:20px;color:var(--ink2);font-size:13px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<div class="meta">12月2日 · AI 知识</div>
+<h1>AI知识｜M3-10 常见反模式：提示词越写越长，AI反而越来越笨｜3/9</h1>
+<div class="lead">一句话结论：这个点不讲"怎么写出神级提示词"，只讲"怎么别犯错"——避开几个最常见的坑，AI 的回答立刻上一个台阶。</div>
+
+<h2>是什么：四种最常见的"反模式"</h2>
+<p>反模式不是错误写法，而是那种<strong>看着很用心、实际在拖后腿</strong>的习惯。这一期只讲四个最常见的：</p>
+<ul>
+<li><strong>关键词式</strong>——把 AI 当搜索框，丢一句"AI 未来 文章 800字"就等答案。你给的不是一个指令，而是几个词，AI 只能猜。</li>
+<li><strong>一次问十件事</strong>——"帮我总结、翻译、改语气、再写三个标题、顺便评价一下"。任务挤在一起，模型注意力被摊薄，每件都做一半。</li>
+<li><strong>自相矛盾</strong>——前面说"写得详细点"，后面又来句"简洁一些"；既要"正式"又要"口语"。两个指令打架，AI 只能折中，结果哪头都不像。</li>
+<li><strong>万能角色</strong>——"你是拥有20年经验的顶级专家、同时精通法律医学金融……"。角色堆得越满越模糊，反而不如一句"你是一位审稿编辑"管用。</li>
+</ul>
+
+<h2>为什么重要：说清一件事，比说十件事有用</h2>
+<p>大模型一次能盯住的细节有限。你把十个要求、两组矛盾、一堆头衔塞进去，等于让它在乱麻里挑重点——挑错一个，整段就跑偏。真实情况是：<strong>结构清楚、约束具体的短提示，往往打得过一大段没重点的长提示。</strong>少即是多，在这里不是修辞，是机制。</p>
+
+<h2>怎么用：三步做完一次体检</h2>
+<ol>
+<li><strong>一件事一条提示。</strong>要总结就只说总结，要翻译另开一条，别打包。</li>
+<li><strong>说清三样：</strong>角色（你是谁）、目标（要做什么）、验收（做到什么算好，比如"不超过5条、用表格"）。</li>
+<li><strong>删矛盾、删废话。</strong>通读一遍，两个打架的要求留一个，与任务无关的头衔全删。</li>
+</ol>
+
+<blockquote>一个生活比方：这就像点菜。你对服务员说"随便来点好吃的、别太辣、又要够味、反正你看着办"——又矛盾又含糊，厨师只能端一道最平庸的菜。换成"一份宫保鸡丁，微辣，少油，不要花生"，清清楚楚，上来的才合你意。写提示词和点菜是同一个道理：<strong>你负责说清，AI 负责做好；你说不清，它就只能糊弄。</strong></blockquote>
+
+<h2>今天就能用：拿一条旧提示词做"三删一补"</h2>
+<p>翻出你最近一次觉得"AI 答得不好"的提示词，按下面做，两分钟出结果：</p><ul>
+<li><strong>删情绪词：</strong>把"请务必、一定要、求你了、认真思考"全删——这些词不影响输出，只占位置。</li>
+<li><strong>删万能角色：</strong>把长串头衔换成一句具体身份，没有就整句删掉。</li>
+<li><strong>删矛盾：</strong>两条要求打架，保留你最在乎的那一条。</li>
+<li><strong>补一条约束：</strong>加一句具体到能验证的话，比如"用3个要点回答，每点不超过20字"或"不确定就说不确定，不要编"。</li>
+</ul>
+<p>改完把新旧两条分别发给 AI 对比。你会发现：字数变少了，回答反而更准——这就是反模式被去掉的效果。</p>
+
+<h2>政策 / 行业动态（本期新增 2 条）</h2>
+<ul>
+<li><strong>广东新增 11 款已完成登记的生成式 AI 服务。</strong>据中国新闻网 11 月 30 日报道，截至 11 月 30 日广东省累计已完成 119 款生成式人工智能服务登记；通过 API 调用已备案大模型、面向境内公众提供服务的，仍需履行属地登记并标明上线编号。对从业者意味着：调用别人的大模型不等于自动合规，产品上线那一步的登记不能省。</li>
+<li><strong>《求是》刊文披露全国备案与用户规模新数字。</strong>中央网信办主任庄荣文在《求是》2026 年第 23 期署名文章中提到，累计超过 1300 款生成式人工智能服务完成备案、注册用户数量超 50 亿个（中国网信网 2026 年 12 月 1 日刊发）。对普通人意味着：AI 服务已是大面积普及的基础设施，遇到具体服务，留意它是否在备案/登记名单里，比看广告宣传更靠谱。</li>
+</ul>
+
+<h2>下期预告</h2>
+<p><strong>M8-1 落地评估</strong>（4/9）：怎么判断一个 AI 项目到底值不值——从"能用"到"该用"，一套算账办法。</p>
+<div class="rel">相关延伸：M3-9 结构化模板（2/9）讲的是"把提示词填进模板"，这一期讲的是"别往模板里填错东西"；M3-7 上下文管理（1/9）讲的是"AI 的办公桌空间有限"，与本期"别把桌子塞满"是同一件事的两面。</div>
+<div class="note">来源说明：①"广东新增11款、累计119款登记"——中国新闻网，2026-11-30，https://www.chinanews.com.cn/sh/2026/11-30/10739981.shtml ；②"累计超1300款备案、注册用户超50亿"——庄荣文署名文章，《求是》2026年第23期，中国网信网 2026-12-01 刊发，https://www.cac.gov.cn/2026-12/01/c_1797881483340723.htm 。两条均为上期（11-29）之后新增。其余为主体介绍与通用提示词经验，属公开常识，未引用单一外链；不同模型敏感度有差异，以实测为准。</div>
+</body>
+</html>
