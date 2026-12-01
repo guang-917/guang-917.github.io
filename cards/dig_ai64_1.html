@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下钻｜提示词到底该写多长？</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#4f8cff}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;padding:20px 16px 60px}
+h1{font-size:20px;margin:8px 0 12px}
+.tag{color:var(--ink2);font-size:13px}
+h2{font-size:17px;margin:24px 0 8px;padding-left:10px;border-left:4px solid var(--accent)}
+p,li{font-size:15px}
+.note{margin-top:24px;color:var(--ink2);font-size:13px}
+</style>
+</head>
+<body>
+<p class="tag">下钻问题 · 来自 3/9（M3-10 常见反模式）</p>
+<h1>提示词到底该写多长？短了怕信息不够，长了怕它跑偏，有没有一个能自己判断的标准？</h1>
+
+<h2>别数长度，数"三样东西"</h2>
+<p>长度本身不是关键，关键是你有没有把三件事说清楚：角色（它是谁）、任务（做什么）、验收（什么算做好）。这三样齐了，哪怕只有三句话也够用；缺了，写三百行它照样猜。所以别问"要写多少字"，问"这三样齐没齐"。</p>
+
+<h2>一个能自己判断的标准</h2>
+<ul>
+<li><strong>逐条删减法：</strong>写完后一句句删，删掉后答案不变的那句，就是废话，直接删。剩下的都是有用的约束，长度自然合适。</li>
+<li><strong>矛盾检查：</strong>只要出现两个打架的要求（"简洁"又"详细"），长度再对也会翻车——先解决矛盾，再谈长短。</li>
+<li><strong>看结果倒推：</strong>答案跑偏，先补一条具体约束或给一个例子；答案又短又空，多半是你没给角色和输出格式。</li>
+</ul>
+
+<h2>一个参照量级</h2>
+<p>日常问答、改写、翻译，通常 3~8 行结构清楚的提示就够；只有需要交付复杂产物（长文、代码、报告）时，才值得写成分步骤的长模板。给一个例子，往往比多写十行形容词更有效。</p>
+
+<p class="note">来源说明：本页为基于通用提示词工程实践的经验性总结，非官方文档条款；不同模型对提示的敏感度存在差异，建议以自己的实测结果为准。</p>
+</body>
+</html>
