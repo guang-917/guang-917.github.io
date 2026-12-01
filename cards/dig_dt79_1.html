@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>下钻 · 三类元数据怎么分</title>
+<style>body{background:#121417;color:#d7dce3;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;padding:24px;line-height:1.8}.wrap{max-width:680px;margin:0 auto}h1{font-size:19px;color:#f2f4f7}h2{font-size:15px;color:#7aa2f7;margin-top:22px}.k{color:#e0af68}.box{background:#181b22;border:1px solid #2a2f3a;border-radius:10px;padding:12px 16px;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid #2a2f3a;padding:6px 8px;text-align:left}th{background:#1e2330;color:#7aa2f7}</style>
+</head><body><div class="wrap">
+<h1>业务元数据 vs 操作元数据：一句话判断法</h1>
+<p>这是本章出题最密集的地方。题库里 c12-001、c12-006、c12-010、c12-013、c12-018、c12-024、c12-027 全在考“这条卡片属于哪一类”。死记清单会串，给你一个能现场用的判断法。</p>
+
+<h2>先记住一句总口诀</h2>
+<p><span class="k">看你这张卡片是“给谁看、记录哪一类事”</span>——给业务/人看的说明，是业务元数据；给机器/系统看的运行参数，是技术元数据；记录“系统这一刻干了啥”的动态痕迹，是操作元数据。</p>
+
+<h2>三个高频坑，逐个拆</h2>
+<div class="box">
+<p><b>坑1：周期作业的调度计划和依赖</b>（c12-001）——很多人一看“计划”就归业务。错。它是<b>技术元数据</b>：作业几点跑、依赖谁，是给系统排程用的，不是给人看的业务定义。</p>
+<p><b>坑2：错误日志、作业执行日志、备份恢复</b>——带“正在跑、跑得怎么样”味道的，全是<b>操作元数据</b>（教材原句“描述了数据处理和访问的细节”，p317）。</p>
+<p><b>坑3：数据标准、数据血缘</b>——看着像技术，其实是<b>业务元数据</b>，因为它们描述的是数据的内容和状态（p317–p319）。这正是 c12-024 的答案：数据标准属于业务元数据，不属于技术元数据。</p>
+</div>
+
+<h2>教材埋的那句“反直觉”</h2>
+<p>p317 原句：<span class="k">“最好是依据元数据的生成方式而非其用法看待元数据分类。”</span>因为技术人员也会用“业务”元数据——如果按“谁在用”来分，立刻就乱。所以考试问分类，回到“它是怎么造出来的”：建模、SDLC、业务流程定义造出来的偏业务/技术，系统跑批时产生的日志偏操作。</p>
+
+<h2>30 秒自测</h2>
+<p>试着自己判一遍：①字段定义 ②ETL 作业详情 ③SLA 规定 ④安全隐私级别。答案：①业务 ②技术 ③操作 ④业务。四个全对，这类题就稳了。</p>
+<p style="color:#aab0bd;font-size:13px">依据：《DAMA 数据管理知识体系指南（修订版）》p317–p319 三大类型原句；题库 c12-001/c12-006/c12-010/c12-013/c12-018/c12-024/c12-027。</p>
+</div></body></html>
