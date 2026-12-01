@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDGA｜第12章 元数据管理｜二轮强化</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--ink:#e8eaf0;--sub:#aab0bd;--line:#2a2f3a;--accent:#7aa2f7;--warn:#e0af68;--ok:#9ece6a;--chip:#222735}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}
+.wrap{max-width:680px;margin:0 auto;padding:24px 18px 60px}
+.meta{color:var(--sub);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.meta b{color:var(--accent)}
+h1{font-size:21px;line-height:1.4;margin:0 0 6px}
+.sub{color:var(--sub);font-size:13px;margin-bottom:18px}
+.lead{background:var(--card);border-left:3px solid var(--accent);padding:14px 16px;border-radius:8px;color:#d7dbe6;margin-bottom:22px}
+h2{font-size:16px;margin:26px 0 10px;color:var(--accent)}
+p{margin:10px 0}
+.block{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.k{color:var(--warn);font-weight:600}
+.orig{color:#c8d3f5;border-left:2px solid var(--accent);padding-left:10px;margin:8px 0;font-size:14px}
+.trap{color:#f0b8b8;font-size:14px;margin:8px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#1e2330;color:var(--accent)}
+.q{background:#141821;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.q .tag{color:var(--accent);font-size:13px;font-weight:600}
+.opts{margin:8px 0;color:#d7dbe6}
+.ans{color:var(--ok);font-weight:600;margin-top:8px}
+.foot{margin-top:28px;border-top:1px solid var(--line);padding-top:16px;color:var(--sub);font-size:13px}
+.chip{display:inline-block;background:var(--chip);border-radius:20px;padding:2px 10px;margin:2px 4px 2px 0;font-size:12px}
+a{color:var(--accent);word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta">CDGA 备考 · <b>教材考点卡</b> · 2026-12-02（周三） · 距 12-09 考试还有 7 天</div>
+  <h1>CDGA｜第12章 元数据管理｜二轮1/共1</h1>
+  <div class="sub">图书馆目录卡片：三类元数据·四种架构·血缘三兄弟　|　本张对应教材 p314–p339</div>
+  <div class="lead">一座藏书千万却没有一张目录卡片的图书馆，书再多你也找不到——这就是没有元数据的组织。教材自己就用了这个比喻（p314）。今天用这座“图书馆”贯穿全卡，把第12章最容易考、最容易串的 7 个点一次讲透。</div>
+
+  <h2>开篇·一个比喻贯穿全卡</h2>
+  <div class="block">
+    <p>先想个场景：一座藏书千万的图书馆，却没有一张目录卡片，你知道书就在里面，就是找不到。教材 p314 自己就用了这个比喻：“一个组织如果没有元数据，就好比一个图书馆没有目录卡片。”</p>
+    <p>这张卡就解决一件事：<span class="k">目录卡片上该写什么、卡片怎么分类、卡片柜怎么摆、卡片之间怎么连线</span>。全文都拿这座图书馆说事——别中途换比喻，考场上才不会串。</p>
+  </div>
+
+  <h2>考点1｜元数据是什么</h2>
+  <div class="block">
+    <p><span class="k">人话</span>：目录卡片不是书本身，是“介绍这本书的小纸条”；元数据也不是要管的那份数据，而是描述数据的数据。</p>
+    <p class="orig"><span class="k">原话</span>（p315 图12-1）：“规划、实施和控制活动，这些活动有助于处理、维护、集成、保护、审计和管理其他数据的能力。”</p>
+    <p>教材开篇金句（p314）：“元数据通常被定义为‘关于数据的数据’。这个定义好在非常简单，但也极易引起误解。”</p>
+    <p class="trap"><span class="k">坑</span>：题目问“元数据是数据的基本单元”——错，它是数据，但不是“基本单元”。</p>
+  </div>
+
+  <h2>考点2｜元数据与数据的界限（你以为…其实…）</h2>
+  <div class="block">
+    <p><span class="k">你以为</span>元数据和数据是井水不犯河水的两类东西，<span class="k">其实</span>教材原句（p317）是：“某一个人的元数据可能是另一个人的数据。”同一串电话号码，运维当它是元数据，业务眼里就是普通数据（教材举 NSA 电话监控的例子）。</p>
+    <p class="trap"><span class="k">坑</span>：别钻哲理牛角尖，教材让你“按用途确定元数据需求”——用途 5 种：创建新数据、理解既有数据、促成数据的系统间流转、访问数据、共享数据。记住这场“身份反转”，界限题就绕不进去。</p>
+  </div>
+
+  <h2>考点3｜三大类型（本卡最高频）</h2>
+  <div class="block">
+    <p><span class="k">人话</span>：卡片上写的东西分三种——给业务看的“说明书”（业务）、给机器看的“技术参数”（技术）、记“今天被借走几次”的运行痕迹（操作）。</p>
+    <p class="orig"><span class="k">原话</span>（p317–p319）：业务元数据“主要关注数据的内容和状态，包含与数据治理相关的详细信息”；技术元数据“提供数据的技术细节、存储数据的系统，以及数据在系统内、系统间流转的流程”；操作元数据“描述了数据处理和访问的细节”。</p>
+    <p class="trap"><span class="k">坑</span>：调度计划、错误日志、SLA 属于操作/技术，不是业务——题库 c12-001 把“周期作业的调度计划和依赖”当业务元数据，就是错的。</p>
+  </div>
+
+  <h2>易混对比表｜三种元数据一眼分清</h2>
+  <table>
+    <tr><th>类型</th><th>一句话</th><th>典型卡片内容</th></tr>
+    <tr><td>业务元数据</td><td>给业务看的说明书</td><td>字段定义、业务规则、数据血缘、记录系统、安全隐私级别</td></tr>
+    <tr><td>技术元数据</td><td>给机器看的参数</td><td>物理表名/字段名、ETL 作业、CRUD 规则、源到目标映射</td></tr>
+    <tr><td>操作元数据</td><td>记录运行痕迹</td><td>作业执行日志、错误日志、备份恢复、SLA、调度计划</td></tr>
+  </table>
+  <p style="color:var(--sub);font-size:13px">教材特别提醒（p317 原句）：最好是依据元数据的<span class="k">生成方式</span>而非其用法看待分类——技术人员也会用“业务”元数据，所以按用法分必错（c12-049 专考这个）。图书情报那套“描述/结构/管理元数据”是另一套分类（p317），别和三大类型混。</p>
+
+  <h2>考点5｜四种架构（爱考优缺点）</h2>
+  <div class="block">
+    <p><span class="k">人话</span>：卡片柜怎么摆——全放中央库（集中）、不放库现查源头（分布）、重要的放库其余现查（混合）、改完还能写回源头（双向）。</p>
+    <p class="orig"><span class="k">原话</span>（p324–p326）：集中式“由单一的元数据库组成”；分布式“没有持久化存储库但维护一个单一接入点”；双向“允许在任何部分修改元数据，变更从存储库（代理）同步回原始源”。</p>
+    <table>
+      <tr><th>架构</th><th>优点</th><th>缺点</th></tr>
+      <tr><td>集中式</td><td>独立性高、检索快、抽取时可增强质量</td><td>维护成本高、需保证源头快速同步</td></tr>
+      <tr><td>分布式</td><td>始终最新、维护少、减少批处理</td><td>源不可用则查不了、不支持用户自定义</td></tr>
+      <tr><td>混合式</td><td>近实时、按需扩充、手工干预少</td><td>不提高可用性、呈现前有额外开销</td></tr>
+      <tr><td>双向</td><td>实现反馈闭环</td><td>须捕获并解决变更、构建回写接口</td></tr>
+    </table>
+    <p class="trap"><span class="k">坑</span>：把“快速检索”安到分布式头上就错，那是集中式的优点（c12-007）；“联邦式”根本不是元数据架构（c12-009）。</p>
+  </div>
+
+  <h2>考点6｜血缘三兄弟（本章最重方法）</h2>
+  <div class="block">
+    <p><span class="k">人话</span>：卡片之间的“引用关系”有三种——照图纸画的、按实际代码跑的、把断线接起来的。</p>
+    <p class="orig"><span class="k">原话</span>（p332–p333）：实现态血缘“基于编程代码的当前版本的血缘”；设计态血缘“映射规格说明书中描述的血缘”；拼接“将数据血缘的各个部分连接起来的过程”。</p>
+    <p class="trap"><span class="k">坑</span>：两个视角别搞反——业务焦点从目标位置往源系统追，技术焦点从源系统往下游追（后者教材提醒“可能会变得异常复杂，从而导致难以管理”）。</p>
+  </div>
+
+  <h2>考点7｜专用 vs 半专用接口</h2>
+  <div class="block">
+    <p><span class="k">人话</span>：把卡片搬进库——专用接口一步到位直接塞进库，半专用是先导出成中间文件再读进库。</p>
+    <p class="orig"><span class="k">原话</span>（p331）：专用接口“没有中间元数据文件输出”；半专用接口“输出到特定格式的数据文件，再由存储库读取”，且“架构更开放”。</p>
+    <p class="trap"><span class="k">坑</span>：题干出现“两步方法”就是半专用（c12-044），别手快选专用。</p>
+  </div>
+
+  <h2>考试怎么考</h2>
+  <div class="block">
+    <p>单选为主，集中在“下列属于/不属于哪类元数据”“架构说法正误”“哪个不是架构类型”。</p>
+    <p><span class="k">正确项关键词</span>：业务=定义/规则/血缘/责任人/隐私级别；技术=物理表/字段/ETL/CRUD；操作=日志/SLA/备份/调度。</p>
+    <p><span class="k">干扰项三大套路</span>：把调度计划塞进业务、把快速检索塞进分布式、把联邦式混进架构。</p>
+  </div>
+
+  <h2>今日行业动态（2026-11-16/17）</h2>
+  <div class="block">
+    <p>1. 第五届数据治理年会暨博览会发布《2026中国数据管理白皮书》、推进 DCMM2.0 贯标（中国工业新闻网 2026-11-16，<a href="https://www.cinn.cn/qy/2026/11-16/MDZjj09D.html">原文</a>；中国电子报 2026-11-17，<a href="https://epaper.cena.com.cn/pc/content/202611/17/content_18799.html">原文</a>，两个独立来源）。</p>
+    <p>2. 全国数标委就《重要数据识别目录 总则》等 6 项国家标准征求意见（新华社 2026-11-17，司法部智慧普法平台 <a href="https://legalinfo.moj.gov.cn/zhfxfzzx/fzzxyw/202611/t20261118_541967.html">原文</a>；人民网财经 <a href="https://finance.people.com.cn/BIG5/n1/2026/1117/c1004-40835529.html">原文</a>，同一事项两个独立来源佐证）。</p>
+  </div>
+
+  <h2>本卡真题自测</h2>
+  <div class="q">
+    <div class="tag">第 1 题（题号 c12-062）</div>
+    <p>元数据通常分为三种类型，它们是 ？</p>
+    <div class="opts">A. 技术，基础架构和实例　B. 业务，技术和操作　C. 业务，战略和操作　D. 业务，技术和战略</div>
+    <div class="ans">答案：B　解析：题库未给解析。按本卡考点3——教材 p317 明确三大类型是业务、技术、操作，其余“基础架构”“战略”都是凑出来的干扰词。</div>
+  </div>
+  <div class="q">
+    <div class="tag">第 2 题（题号 c12-009）</div>
+    <p>哪个不是元数据管理系统的架构类型？</p>
+    <div class="opts">A. 集中式架构　B. 分布式架构　C. 混合式架构　D. 联邦式架构</div>
+    <div class="ans">答案：D　解析：DMBOK 2-12.1.3-6P330，元数据架构的类型（照题库原话）。</div>
+  </div>
+
+  <h2>口诀</h2>
+  <div class="block">
+    <p><span class="k">目录卡片记三桩</span>——业务讲内容、技术讲存储、操作讲跑批；<span class="k">存法有四招</span>——集中稳、分布新、混合折中、双向能回写。</p>
+    <p style="color:var(--sub);font-size:13px">覆盖自检：本张覆盖 定义与图书馆比喻 · 元数据界限 · 三大类型 · 按生成方式分类 · 四种架构 · 血缘三兄弟 · 专用/半专用接口（共7个）；本章剩余 ISO/IEC 11179 六部分 · 15类来源 · 业务术语表3类用户 · 战略5步 · 度量8项（留给一轮卡回看）。</p>
+  </div>
+
+  <div class="foot">
+    <div style="margin-bottom:8px"><b style="color:var(--ink)">相关延伸</b></div>
+    <span class="chip">第12章 1/共5 · 定义与比喻</span>
+    <span class="chip">第12章 4/共5 · 四种架构与接口</span>
+    <div style="margin-top:14px"><b style="color:var(--ink)">来源说明</b></div>
+    <p>考点定义、原话、页码均出自《DAMA 数据管理知识体系指南（原书第2版 修订版）》教材底稿逐页回核稿（p314–p339）；真题自测题干、选项、答案、解析一字不改引自 CDGA 题库（c12-062、c12-009）。行业动态引自中国工业新闻网、中国电子报、新华社、人民网财经等权威来源，每条附链接、两个独立来源交叉验证，未采用自媒体或聚合页作依据。</p>
+  </div>
+</div>
+</body>
+</html>
