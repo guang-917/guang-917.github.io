@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下钻｜我这个任务该做成“工作流”还是“智能体”？</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#4f8cff}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;padding:20px 16px 60px}
+h1{font-size:20px;margin:8px 0 12px}
+.tag{color:var(--ink2);font-size:13px}
+h2{font-size:17px;margin:24px 0 8px;padding-left:10px;border-left:4px solid var(--accent)}
+p,li{font-size:15px}
+.note{margin-top:24px;color:var(--ink2);font-size:13px}
+</style>
+</head>
+<body>
+<p class="tag">下钻问题 · 来自 9/32（M5-1 Agent 是什么）</p>
+<h1>我手上这个任务，到底该做成“工作流”还是“智能体”？判断标准是什么？</h1>
+
+<h2>一句话标准</h2>
+<p>问自己一句：<strong>“下一步该干什么，是我能提前写死的，还是必须让它现场看着定？”</strong>能写死就是工作流，必须现场定才轮到智能体。这是 Anthropic 在 2024 年 12 月 19 日《Building effective agents》里给出的分界。</p>
+
+<h2>三个自检问题</h2>
+<ul>
+<li><strong>步骤能列全吗？</strong>能把流程写成“第一步、第二步”且顺序基本不变——用工作流，省钱、稳定、结果可预期。</li>
+<li><strong>环境会变吗？</strong>每步都依赖上一步、会遇到没见过的情况（网页改版、资料缺失、临时改需求），才需要智能体“边看边定”。</li>
+<li><strong>出错代价多大？</strong>智能体走错一步容易全盘歪掉。付款、发消息、删数据这类动作，无论用哪种都要留一道“人工确认”。</li>
+</ul>
+
+<h2>一个生活比方</h2>
+<p>工作流像<strong>流水线做面包</strong>：和面、发酵、烘烤，顺序写死，谁做都一样，便宜又稳。智能体像<strong>请大厨办宴席</strong>：来了什么客、冰箱剩什么，边看边定菜单，灵活，但更贵更慢，还得盯着别把菜做砸。</p>
+
+<h2>能自己验证的办法</h2>
+<p>同一任务，写一版固定步骤的工作流，再挂工具让它自主跑一次，对比结果、耗时、花费。多数人会发现八成任务前一版就够。Anthropic 的原话也是：先找最简单的方案，不够再加复杂度。</p>
+
+<p class="note">来源说明：判断框架整理自 Anthropic 官方工程博客《Building effective agents》（2024-12-19，https://www.anthropic.com/engineering/building-effective-agents）。属工程实践经验总结，非强制标准，请以自己任务的实测结果为准。</p>
+</body>
+</html>
