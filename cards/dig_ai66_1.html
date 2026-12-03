@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下钻｜同一个AI，为什么有时很神、有时瞎说？</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#4f8cff}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;padding:20px 16px 60px}
+h1{font-size:20px;margin:8px 0 12px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:16px}
+h2{font-size:17px;margin:24px 0 8px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent);border-radius:0 10px 10px 0}
+.note{margin-top:24px;color:var(--ink2);font-size:13px;padding-top:14px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="meta">AI 知识 · 下钻页 · 4/9</div>
+<h1>同一个AI，为什么有时很神、有时瞎说？</h1>
+
+<p>上一张卡讲了“三道闸”，你可能会问：为什么AI的表现这么不稳定？答案藏在一个实验概念里——<strong>锯齿状能力边界（jagged frontier）</strong>。</p>
+
+<h2>能力边界不是一条直线，是一排锯齿</h2>
+<p>想象AI的能力是一块木板，你想知道木板边缘在哪，好决定什么活能交出去。但摸一圈你会发现：这块板的边缘高高低低——它可能一口气写出两千字的营销文案（远超普通人水平），却数不对一段话里有几个字（幼儿园水平都不如）。这不是bug，是因为模型的每个单项能力成长速度不一样，边界自然就参差不齐。</p>
+
+<h2>实验怎么说</h2>
+<p>哈佛商学院与波士顿咨询2023年的实验（758名BCG顾问）把任务分成两类：在边界内的任务上，用GPT-4的顾问多完成12.2%的任务、快25.1%、质量高约40%；而在刻意设计的、超出模型能力的任务上，用AI的人反而更自信、更容易错——正确率比不用的人低约19个百分点。<strong>坏消息是：模型分不清自己在边界内还是边界外，它会用同样自信的口气把错话讲完。</strong></p>
+
+<h2>怎么自查你的任务在哪一侧</h2>
+<ul>
+<li><strong>看答案可不可以被“对”出来：</strong>任务有客观对错（翻译、算数、改语法）且AI训练里见过大量类似材料，多半在边界内；答案需要你独有的现场信息（你们公司上月的真实库存），多半在边界外。</li>
+<li><strong>先小样试跑：</strong>正式交给AI之前，拿一件你已经知道正确答案的小事让它做，对了再放量——相当于给实习生出道“你已经知道答案”的测试题。</li>
+<li><strong>让AI报告不确定性：</strong>在提示词里加一句“不确定的部分请明说，不要编”，再配合自己抽查，能明显减少被一本正经的胡说糊弄的概率。</li>
+</ul>
+
+<blockquote>记住一句话：AI不是均匀的加速器，是锯齿状的。你摸清它哪一段是锯齿的高点，哪一段是低点，就知道什么活该给、什么活该留。</blockquote>
+
+<div class="note">来源说明：实验数据来自 Dell'Acqua 等《Navigating the Jagged Technological Frontier》，哈佛商学院工作论文 24-013（2023年9月）。本页为一般性方法介绍，具体百分比数字以论文原文为准。</div>
+</body>
+</html>
