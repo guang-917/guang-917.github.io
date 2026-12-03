@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>为什么「键」不算数据模型的四个基础组件之一？</title>
+<style>
+body{background:#12141a;color:#e8eaf0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;margin:0;padding:24px 16px;}
+.wrap{max-width:680px;margin:0 auto;}
+.meta{color:#8b90a0;font-size:13px;}
+h1{font-size:21px;line-height:1.45;color:#fff;}
+.why{background:#1c2030;border-left:3px solid #6c8cff;padding:12px 16px;border-radius:6px;color:#c9d2ff;}
+strong{color:#ffd479;}
+</style></head><body><div class="wrap">
+<div class="meta">CDGA 深度追问 · 来自 CDGA｜第5章 数据建模和设计｜二轮1/共1 · 设计一张员工登记表：四组件·键两套分类·六种方案·逆向工程·范式</div>
+<h1>为什么「键」不算数据模型的四个基础组件之一？</h1>
+<p class="why">为什么推荐：这是第5章最高频陷阱，题库反复考「哪个不是基础组件」。四组件是实体、关系、属性、域，键住在属性那一层，分不清就会在定义题上连丢分。</p>
+<p>先回到那张「员工登记表」：表里登记员工，每个员工记姓名、年龄、性别这些栏。这四个基础组件——实体、关系、属性、域——说的是：登记谁（实体）、谁和谁有关系（关系）、记哪些栏（属性）、每栏能填什么（域）。它们回答的是「这张表大概长什么样」。</p>
+<p>那「键」是什么？键是「工号」——它唯一认出一条记录。你看，工号本身是登记表里的<strong>一栏</strong>，是众多属性里被挑出来专门干「认人」这活的那一栏。它不是一个和「登记对象」「栏目」并列的全新东西，而是<strong>住在属性这一层</strong>。教材原句说得很直白：标识符又称为键，是「一个或多个属性组成的属性组」——既然是「属性组」，它当然属于属性，不是第五个组件。所以题库问「哪个不是基础组件」，把「键」或「外键」塞进来的选项就是错的。</p>
+<p>这里最容易翻车的是把「结构类型」和「功能类型」当成两拨互不相干的键。其实它们说的是同一批键的两种分法：按结构看有几个属性（简单／复合／组合），按功能看它担不担得起主键（超级／候选／主／备用）。就像同一个人，按户籍看是「独生子」，按岗位看是「组长」，人是同一个，只是看的角度不同。记住那句：键住属性层，就不会在定义题上丢分。</p>
+
+</div></body></html>
