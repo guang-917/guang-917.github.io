@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下钻：不落地脱敏 vs 本库脱敏</title>
+<style>
+body{background:#12141a;color:#e8eaf0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;margin:0;padding:24px 16px;}
+.wrap{max-width:680px;margin:0 auto;}
+h1{font-size:20px;color:#fff;line-height:1.5;}
+h2{font-size:16px;color:#8fd0ff;margin-top:24px;}
+p{color:#c9cede;}
+.lead{background:#1c2030;border-left:3px solid #6c8cff;padding:12px 16px;border-radius:6px;color:#c9d2ff;}
+table{width:100%%;border-collapse:collapse;margin:14px 0;font-size:14px;}
+th,td{border:1px solid #3a4055;padding:8px 10px;text-align:left;}
+th{background:#242a3d;color:#fff;}
+strong{color:#ffd479;}
+.foot{color:#7a8090;font-size:12px;margin-top:24px;}
+</style></head><body><div class="wrap">
+<h1>静态脱敏里的「不落地」和「本库」，差在哪？为什么说不落地更安全？</h1>
+<p class="lead">一句话：数据从A搬到B的「路上」顺手化妆，就是不落地；数据在原地「当面」被盖掉，就是本库。安全的差别，全在「有没有留下没化妆的中间文件」。</p>
+<h2>一、先分清静态这个大框</h2>
+<p>静态脱敏是一次性、永久、不可逆的处理，专门用来给开发、测试环境供数——生产库里的真姓名真身份证，不能直接拷给程序员调试，得先脱成假的。教材（p165–p166）把静态脱敏再分两种：不落地静态脱敏、本库静态脱敏。</p>
+<h2>二、不落地：在路上脱，不留原件</h2>
+<p>教材原句：<strong>不落地静态脱敏</strong>是在源与目标之间移动数据的过程中处理，<strong>不留未脱敏的中间文件，更安全</strong>。比喻：快递从总部寄给门店，途中就把收件人真名换成代号，门店收到的信封上从来没有真名——中途没有一份「写着真名的草稿」被丢在桌上。</p>
+<h2>三、本库：原地盖掉，失败难还原</h2>
+<p>教材原句：<strong>本库静态脱敏</strong>是在原位覆盖，<strong>失败难还原</strong>。比喻：直接拿笔在本子上把真名涂掉改写。好处是简单，坏处是这一笔涂下去，万一涂错了、程序断了，原来的真名就找不回来了。</p>
+<table><tr><th>对比</th><th>不落地</th><th>本库</th></tr>
+<tr><td>在哪里脱</td><td>源与目标之间的传输途中</td><td>数据所在的原位</td></tr>
+<tr><td>有没有未脱敏中间文件</td><td>不留 → 更安全</td><td>原地覆盖，失败难还原</td></tr>
+<tr><td>比喻</td><td>寄件途中换代号</td><td>在本子上直接涂改</td></tr></table>
+<h2>四、考场怎么问</h2>
+<p>题干出现「在源与目标之间移动时处理」「不留未脱敏中间文件」「更安全」，选不落地；出现「原位覆盖」「失败难还原」，选本库。再和动态脱敏划清界限：动态脱敏不改基础数据、只在展示时改外观（c7-032），跟这两种静态做法是两码事。</p>
+<p class="foot">来源：《DAMA 数据管理知识体系指南（原书第2版 修订版）》教材底稿 p165–p166；CDGA 题库 c7-026、c7-032。</p>
+</div></body></html>
