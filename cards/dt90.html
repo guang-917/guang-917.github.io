@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDGA｜第10章 参考数据和主数据｜1/共3</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0e1116;color:#e6e9ef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.meta{font-size:12px;color:#8b95a7;letter-spacing:.5px;margin-bottom:10px}
+h1{font-size:22px;line-height:1.45;margin:0 0 10px;color:#fff}
+.pages{font-size:13px;color:#7fd1ae;margin-bottom:20px}
+.lead{background:#161c26;border-left:3px solid #5b9dff;padding:14px 16px;border-radius:6px;color:#cdd6e4;font-size:15px;margin-bottom:22px}
+h2{font-size:16px;margin:26px 0 10px;color:#7fb0ff;border-bottom:1px solid #263042;padding-bottom:6px}
+p,li{font-size:15px}
+.card{background:#141922;border:1px solid #232c3b;border-radius:8px;padding:14px 16px;margin:12px 0}
+.card b{color:#ffd479}
+.q{color:#ffb86b;font-weight:600}
+.a{color:#7ee0a8}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid #2a3546;padding:8px 10px;text-align:left}
+th{background:#1b2431;color:#9fc4ff}
+code{background:#1b2230;padding:1px 6px;border-radius:4px;color:#ffd479}
+.foot{font-size:12px;color:#7a869a;margin-top:32px;border-top:1px solid #263042;padding-top:14px}
+.rel a,.src a{color:#7fb0ff;text-decoration:none}
+</style></head>
+<body><div class="wrap">
+<div class="meta">CDGA 教材考点卡 · 二轮复习 · 2026-12-07（周一）</div>
+<h1>CDGA｜第10章 参考数据和主数据｜1/共3 · 定义·4驱动·6原则·Chisholm六层·参考vs主数据五维对比</h1>
+<div class="pages">本张对应教材 p256–p259（底稿 10.1 / 10.2 / 10.3 / 10.4①②）</div>
+
+<div class="lead">把公司想成一家连锁店：商品分类那张『类别对照表』（性别代码、国家代码、科室代码）就是参考数据，门店、客户、供应商那本『花名册』就是主数据。一张管『代码怎么编』，一张管『每个实体是谁』。这一张要解决：这俩到底差在哪、6条原则怎么数、Chisholm六层怎么排。</div>
+
+<div class="card"><b>贯穿比喻：连锁店的两本册子</b><br>参考数据＝类别对照表（代码+描述），主数据＝实体花名册（客户/产品/门店）。后面每个考点都往这两本册子上套。</div>
+
+<div class="card"><b>考点1 · 定义</b><br>
+① 人话：把散在各处的册子按同一套说法对齐，全公司才能共用同一份数据资产。<br>
+② 原话（p257）：通过管理语义一致性来协调和集成数据，以支持整个企业共享其数据资产的需求。<br>
+③ <span class="q">坑</span>：定义题的关键词是『语义一致性』和『共享』，干扰项常写成『存储/备份』。</div>
+
+<div class="card"><b>考点2 · 痛点开场</b><br>
+① 人话：大家平时都以为数据挺一致，直到发现不一致的那天。<br>
+② 原话（p256）：在数据被发现存在不一致问题之前，人们都默认数据在整个组织内具有较好的一致性。<br>
+③ <span class="q">坑</span>：这句话常被拿来问『本章开篇的问题陈述是什么』，别答成目标。</div>
+
+<div class="card"><b>考点3 · 目标3条</b><br>
+① 人话：数据要全、准、新、权威；能跨部门共享；靠标准化把成本降下来。<br>
+② 原话（p257）：确保组织在各项业务流程中都拥有完整、一致、最新和权威的参考数据和主数据；让参考数据和主数据能够在各业务职能和应用系统之间共享；通过标准化、通用的数据模型和集成模式，降低数据使用和集成的成本和复杂性。<br>
+③ <span class="q">坑</span>：干扰项爱写『减少数据量/降低存储成本』，那不是目标。</div>
+
+<div class="card"><b>考点4 · 业务驱动</b><br>
+① 人话：为什么搞主数据——多个部门要同一份数据、统一编码提质量、省集成钱、降风险。<br>
+② 原话（p256）：主数据4条驱动——满足数据需求、提升数据质量（通过对组织关键数据实体进行统一编码标识来降低这些风险）、控制集成成本、降低相关风险（主数据可以简化数据共享架构，从而降低与复杂环境相关的成本和风险）。参考数据2条好处——满足多个项目数据需求并降低集成风险和成本、提升参考数据质量。<br>
+③ <span class="q">坑</span>：题库真题问『启动主数据最常见的驱动因素』，答案是『管理数据质量』（c10-015）。</div>
+
+<div class="card"><b>考点5 · 原则6条</b><br>
+① 人话：大家共用、全公司所有、盯质量、专人负责、改动要可逆、只从权威系统抄。<br>
+② 原话（p257–p258）：1）必须被管理以便在整个组织中共享；2）所有权属于整个组织，而不是某个应用系统或部门；3）质量需要持续地监控和治理；4）指定业务数据管理专员专门负责控制和保证质量；5）任何合并或拆分主数据值的操作都应该是可逆的；6）主数据应只能从某种记录系统（System of Record）中复制。<br>
+③ <span class="q">坑</span>：真题爱把第2条『所有权』换个说法（c10-010），或把第5条『可逆』写成『可追溯』来搅局。</div>
+
+<div class="card"><b>考点6 · Chisholm 六层分类法</b><br>
+① 人话：Chisholm把数据分六层，从最底的描述性代码一路到流水账。<br>
+② 原话（p258）：六层＝元数据、参考数据、企业结构数据、业务结构数据、业务活动数据、业务审计数据；主数据是『参考数据、企业结构数据和业务结构数据的集合』。<br>
+③ <span class="q">坑</span>：问『主数据包含哪几层的集合』要答那三层，别把活动数据、审计数据算进去。</div>
+
+<div class="card"><b>考点7 · 参考数据 vs 主数据（五维对比）</b><br>
+① 人话：代码表（性别/国家/科室）只描述别的数据、基本不变、个小；客户/产品花名册要认人、会变、个大。<br>
+② 原话（p259）：参考数据『对参考数据的定义及其域值进行控制』，参考数据管理没有实体解析的工作，不易变化、相对稳定，数据集通常比业务数据集或主数据集小、复杂程度低；主数据『对主数据的值域和标识符进行控制』，需要实体解析，目的是保证一致性、准确性和及时性，降低模糊标识符风险。<br>
+③ <span class="q">坑</span>：真题问两者差异，错误项常写成『主数据更不易变化』——其实是参考数据更稳定（见第1题）。</div>
+
+<div class="card"><b>你以为…其实…</b><br>你以为主数据比参考数据更稳定、更不易变，其实正相反——教材说参考数据『不易变化、相对稳定』，主数据（客户、产品）天天在增删，考试就爱拿这句反着问。</div>
+
+<h2>易混对比表</h2>
+<table>
+<tr><th>对比项</th><th>参考数据</th><th>主数据</th></tr>
+<tr><td>控制对象</td><td>定义和域值</td><td>值域和标识符</td></tr>
+<tr><td>实体解析</td><td>不需要</td><td>需要</td></tr>
+<tr><td>体量与稳定性</td><td>相对稳定、个小</td><td>变化多、个大</td></tr>
+<tr><td>共同点</td><td colspan="2">都为业务数据提供上下文、都是企业级共享资源</td></tr>
+</table>
+
+<h2>考试怎么考</h2>
+<p>本章4分，最爱出『差异说法错误的是』『属于哪项原则/驱动』。<b>正确项关键词</b>：语义一致性·共享（定义）、数据质量（驱动）、所有权属于整个组织（原则）、参考数据更稳定（差异）。<b>干扰项长相</b>：把『参考数据更稳定』说成『主数据更不易变化』、把『所有权』说成『权限/共享数据』、把『可逆』写成『可追溯』。</p>
+
+<h2>本卡真题自测</h2>
+<div class="card"><b>第1题（题号 c10-005）</b>：关于参考数据和主数据差异说法错误的是（）：<br>
+A. 用途相似　B. 管理的侧重点不同　C. 主数据更不易变化　D. 两者都是应该在企业层面上被管理的共享资源<br>
+<span class="a">答案：C</span>　解析：DMBOK 2-10.1.2P264-P265，基本概念</div>
+
+<div class="card"><b>第2题（题号 c10-010）</b>：参考数据和主数据属于整个组织，而不是属于某个应用系统或部门，因为需要广泛的共享，所以需要全局的组织管理。这句话是对参考数据和主数据管理遵循的哪项原则的描述？<br>
+A. 权限　B. 共享数据　C. 所有权　D. 控制变更<br>
+<span class="a">答案：C</span>　解析：P264</div>
+
+<div class="card"><b>口诀</b>：参考管代码、主数管实体；参考稳主数活，原则六条所有权归全公司。</div>
+
+<h2>覆盖自检</h2>
+<p>本张覆盖考点：10.1 定义·目标3条 · 10.2 主数据4驱动·参考2好处 · 10.3 原则6条 · 10.4(1) Chisholm六层 · 10.4(2) 参考vs主数据五维对比（共7个）<br>
+本章剩余考点：参考4类结构·4来源·3存储 · 主数据4大类·记录系统vs参考系统·可信来源vs黄金记录 · 实体解析·3共享架构（留给 2/共3、3/共3）</p>
+
+<div class="rel foot">
+<b>相关延伸</b><br>
+<a href="cards/dig_dt90_1.html">下钻：一句话怎么判断是参考数据还是主数据？</a>
+</div>
+<div class="src foot">
+<b>来源说明</b><br>
+定义、目标、原则、Chisholm 六层与参考/主数据对比均照《DAMA 数据管理知识体系指南（原书第2版 修订版）》教材底稿第10章 p256–p259 原句转录；题目与解析原样引自 CDGA 题库 <code>cdga_pool.json</code>（题号 c10-005、c10-010）。页码、条数（4/6/六层）均照底稿，未自造。
+</div>
+</div></body></html>
