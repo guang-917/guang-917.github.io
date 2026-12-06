@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下钻：怎么判断是参考数据还是主数据</title>
+<style>
+body{margin:0;background:#0e1116;color:#e6e9ef;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.meta{font-size:12px;color:#8b95a7;margin-bottom:8px}
+h1{font-size:20px;color:#fff;margin:0 0 18px}
+p{font-size:15px}
+.tag{color:#ffd479;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid #2a3546;padding:8px 10px;text-align:left}
+th{background:#1b2431;color:#9fc4ff}
+.foot{font-size:12px;color:#7a869a;margin-top:26px;border-top:1px solid #263042;padding-top:12px}
+</style></head><body><div class="wrap">
+<div class="meta">CDGA 教材卡配套下钻 · 来自本期第2张（第10章 参考数据和主数据 1/共3）</div>
+<h1>考试给一句话，怎么判断它说的是参考数据还是主数据？</h1>
+
+<p>这是第10章最重、也最容易丢分的对比考点。别背定义，记住连锁店那两本册子：<span class="tag">参考数据＝类别对照表</span>（性别、国家、科室、状态代码），<span class="tag">主数据＝实体花名册</span>（客户、产品、供应商、门店）。看到题目里举的例子，先往这两本册子上归类。</p>
+
+<table>
+<tr><th>判断线索</th><th>参考数据</th><th>主数据</th></tr>
+<tr><td>典型例子</td><td>国家代码、性别码、科室码</td><td>客户、产品、供应商、门店</td></tr>
+<tr><td>控制对象</td><td>定义和域值</td><td>值域和标识符</td></tr>
+<tr><td>要不要认人（实体解析）</td><td>不需要</td><td>需要</td></tr>
+<tr><td>变不变</td><td>不易变化、相对稳定、个小</td><td>变化多、跨系统难一致、个大</td></tr>
+</table>
+
+<p><span class="tag">三条实战口诀：</span>① 题目里是『代码/码值/分类』，基本是参考数据；是『某个客户/某件产品/某家门店』，基本是主数据。② 提到『实体解析、一物多码、一码多物』，一定是主数据——参考数据压根不做实体解析。③ 问『谁更稳定』，选参考数据；把它说成『主数据更不易变化』的就是错误项（题库 c10-005 就这么考）。</p>
+
+<p><span class="tag">一个高频陷阱：</span>Chisholm 六层里，主数据是『参考数据＋企业结构数据＋业务结构数据』三层之和。别把『业务活动数据』『业务审计数据』算进主数据——那两层是流水账，不是主数据。</p>
+
+<p><span class="tag">收尾：</span>先认例子（代码还是实体）→ 再看要不要实体解析 → 最后核对稳定性，三步走完，这类对比题就不会串。</p>
+
+<div class="foot">来源：教材底稿第10章 p256–p259；题库 c10-005、c10-010。原文照录，未自造。</div>
+</div></body></html>
