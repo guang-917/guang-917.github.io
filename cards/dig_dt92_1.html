@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下钻：假阳性 vs 假阴性怎么不再记反</title>
+<style>
+body{margin:0;background:#0e1116;color:#e6e9ef;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.meta{font-size:12px;color:#8b95a7;margin-bottom:8px}
+h1{font-size:20px;color:#fff;margin:0 0 18px}
+p{font-size:15px}
+.tag{color:#ffd479;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid #2a3546;padding:8px 10px;text-align:left}
+th{background:#1b2431;color:#9fc4ff}
+.foot{font-size:12px;color:#7a869a;margin-top:26px;border-top:1px solid #263042;padding-top:12px}
+</style></head><body><div class="wrap">
+<div class="meta">CDGA · 第10章 参考数据和主数据 · 本期第2张下钻</div>
+<h1>题目问『假阳性』『假阴性』对应一码多物还是一物多码，怎么不再记反？</h1>
+
+<p><span class="tag">图像记法</span>：把『阳性』想成『多出来一个号牌』。两个不同的人，却挤到了同一个号牌上——号牌『多』出来了不该有的关系，这就是<b>假阳性＝一码多物</b>。反过来，同一个人却拿着两个不同号牌，没被认成同一个——该连的没连上，这就是<b>假阴性＝一物多码</b>。</p>
+
+<table>
+<tr><th>术语</th><th>教材原句（p268）</th><th>大白话</th></tr>
+<tr><td>假阳性 False Positives</td><td>两个不同实体链接到同一个标识符</td><td>一码多物（把两人当一个）</td></tr>
+<tr><td>假阴性 False Negatives</td><td>同一实体的两个对象没链接到同一标识符</td><td>一物多码（把一人拆成俩）</td></tr>
+</table>
+
+<p><span class="tag">考场怎么挖坑</span>：题干最爱把两者对调——说『假阳性导致一物多码』（错），或问『把两个不同客户错误合并成一个ID属于哪种』（答案：假阳性）。判断口诀：先数『是几个实体』和『用了几个码』，实体数＞码数（多人挤一码）＝假阳性；实体数＜码数（一人多码）＝假阴性。</p>
+
+<p><span class="tag">顺手记一步</span>：识别出来之后怎么处理，看三种匹配规则——多重识别匹配只标疑似、人工审；匹配链接只建交叉引用不改内容、易撤销；匹配合并才真正合并成一条、最复杂。全局 ID『应仅由一个得到批准的解决方案生成』（p270），源 ID 与全局 ID 的对应关系就是交叉引用管理。</p>
+
+<p class="foot">依据：教材底稿第10章 p268–p270 原句；题目定位参考题库 <code>cdga_pool.json</code> 第10章。均为底稿覆盖内容，未自造数据。</p>
+</div></body></html>
