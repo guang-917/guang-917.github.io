@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下钻：记录系统 vs 参考系统</title>
+<style>
+body{margin:0;background:#0e1116;color:#e6e9ef;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.85}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.meta{font-size:12px;color:#8b95a7;margin-bottom:8px}
+h1{font-size:20px;color:#fff;margin:0 0 18px}
+p{font-size:15px}
+.tag{color:#ffd479;font-weight:600}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid #2a3546;padding:8px 10px;text-align:left}
+th{background:#1b2431;color:#9fc4ff}
+.foot{font-size:12px;color:#7a869a;margin-top:26px;border-top:1px solid #263042;padding-top:12px}
+</style></head><body><div class="wrap">
+<div class="meta">CDGA · 第10章 参考数据和主数据 · 本期第1张下钻</div>
+<h1>题目里同时出现『记录系统』和『参考系统』，怎么一眼分清谁是原件、谁是权威副本？</h1>
+
+<p><span class="tag">一句话判断法</span>：只问自己一句——<b>这个函数的数据，是不是从它这儿产生出来的？</b>是，就是记录系统；不是、但数据消费者能从它这儿拿到可靠数据，就是参考系统。</p>
+
+<p>用总部档案室打比方：记录系统是『原件生成的窗口』——销售行为在 ERP 里发生、被创建和维护，所以 ERP 是销售行为的记录系统（教材原句，p264）。参考系统是『权威复印件的查询窗口』——数据未必在它这儿产生，但它能给你可靠版本来支撑业务和分析。</p>
+
+<table>
+<tr><th>判断问句</th><th>记录系统</th><th>参考系统</th></tr>
+<tr><td>数据从它产生？</td><td>是：创建/获取/维护</td><td>否：未必源自它</td></tr>
+<tr><td>比喻</td><td>原件</td><td>权威副本</td></tr>
+<tr><td>典型系统</td><td>ERP</td><td>MDM 系统、数据共享中心、数据仓库</td></tr>
+</table>
+
+<p><span class="tag">考场怎么挖坑</span>：题干会把两者的定语对调——说『参考系统负责创建和维护数据』（错，那是记录系统），或说『记录系统的数据并非源自它』（错，那正是参考系统）。还有一种问法：『主数据应只能从哪种系统复制？』——教材原则第 6 条原句是『主数据应只能从某种记录系统（System of Record）中复制』，这里填的是记录系统，别被参考系统带偏。</p>
+
+<p><span class="tag">顺手记一组</span>：可信来源＝『事实的最佳版本』（单一视图、360 度视图）；黄金记录＝其中表示某实体最准确的那条记录，但教材说这个词『颇具误导性』，问哪个更推荐就选可信来源。</p>
+
+<p class="foot">依据：教材底稿第10章 p264–p265 原句；题目定位参考题库 <code>cdga_pool.json</code> 第10章。均为底稿覆盖内容，未自造数据。</p>
+</div></body></html>
