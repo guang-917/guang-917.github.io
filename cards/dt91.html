@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDGA｜第10章 参考数据和主数据｜2/共3</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0e1116;color:#e6e9ef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.meta{font-size:12px;color:#8b95a7;letter-spacing:.5px;margin-bottom:10px}
+h1{font-size:22px;line-height:1.45;margin:0 0 10px;color:#fff}
+.pages{font-size:13px;color:#7fd1ae;margin-bottom:20px}
+.lead{background:#161c26;border-left:3px solid #5b9dff;padding:14px 16px;border-radius:6px;color:#cdd6e4;font-size:15px;margin-bottom:22px}
+h2{font-size:16px;margin:26px 0 10px;color:#7fb0ff;border-bottom:1px solid #263042;padding-bottom:6px}
+p,li{font-size:15px}
+.card{background:#141922;border:1px solid #232c3b;border-radius:8px;padding:14px 16px;margin:12px 0}
+.card b{color:#ffd479}
+.q{color:#ffb86b;font-weight:600}
+.a{color:#7ee0a8}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid #2a3546;padding:8px 10px;text-align:left}
+th{background:#1b2431;color:#9fc4ff}
+code{background:#1b2230;padding:1px 6px;border-radius:4px;color:#ffd479}
+.foot{font-size:12px;color:#7a869a;margin-top:32px;border-top:1px solid #263042;padding-top:14px}
+.rel a,.src a{color:#7fb0ff;text-decoration:none}
+</style></head>
+<body><div class="wrap">
+<div class="meta">CDGA 教材考点卡 · 二轮复习 · 2026-12-08（周二）</div>
+<h1>CDGA｜第10章 参考数据和主数据｜2/共3 · 代码本4类结构·4来源3存储·主数据4大类·记录系统vs参考系统·黄金记录</h1>
+<div class="pages">本张对应教材 p260–p274（底稿 10.4③ 参考数据结构/来源/存储、10.4④ 主数据、10.9 回核订正）</div>
+
+<div class="lead">昨天我们把参考数据当『类别对照表』、主数据当『花名册』。今天走进总部档案室，看看对照表有几种排版、花名册分几册、哪本是正本哪本是权威副本。这一张要解决：代码本怎么分类、花名册记谁、『记录系统』和『参考系统』到底差在哪。</div>
+
+<div class="card"><b>贯穿比喻：连锁店总部档案室</b><br>参考数据＝代码对照表，主数据＝实体花名册。后面每个考点都往这座档案室里套，不换场。</div>
+
+<h2>考点清单（7 个）</h2>
+
+<div class="card"><b>考点1 · 参考数据的 4 类结构</b><br>
+① 人话：同样是代码本，有的一页单词表就够，有的要做多国语言互译，有的按省-市-县分层摆，还有的要画出概念之间的关系网。<br>
+② 原话（p260–p262）：最常见形态是『代码 + 描述』，复杂的有映射和层次结构；4 类结构＝参考数据列表、交叉参考数据列表、分类法/分类参考数据、本体。<br>
+③ <span class="q">坑</span>：交叉参考列表『可以在代码值之间相互转换』（美国州代码 USPS/FIPS/ISO）；本体把网站内容管理也算参考数据，因为它同样描述其他数据。</div>
+
+<div class="card"><b>考点2 · 参考数据 4 种来源</b><br>
+① 人话：代码本从哪来？自己编、行业给、地图部门给、或者按公式算出来。<br>
+② 原话（p263）：4 种来源＝专用或内部参考数据、行业参考数据（如 ICD 国际疾病分类代码）、地理或地理统计参考数据、计算参考数据（如带时间戳的汇率表）。<br>
+③ <span class="q">坑</span>：带时间戳的汇率表属于『计算参考数据』，不是地理数据；另一个重要元数据是『数据来源』（p260）。</div>
+
+<div class="card"><b>考点3 · 3 种存储技术</b><br>
+① 人话：代码本放哪儿？数据库里一张表、专门的管理系统、或者接口里直接给个码值。<br>
+② 原话（p260）：3 种常见存储技术＝关系数据库中的代码表（外键保持参照完整性）、参考数据管理系统（维护启用/未启用/停用状态与术语映射规则）、特定码值（用于 API 接口调用或界面访问场景）。<br>
+③ <span class="q">坑</span>：问『靠什么保持参照完整性』答外键；问『谁管启用/停用状态』答参考数据管理系统。</div>
+
+<div class="card"><b>考点4 · 主数据 4 大类</b><br>
+① 人话：花名册分四册——人和组织、货和服务、账和钱、地和址。<br>
+② 原话（p264）：主数据是『关于业务实体的数据，如员工、客户、产品、财务结构、资产和地理位置等。主数据为业务运营和分析提供上下文语境信息』；常见 4 类＝参与方（个人和组织及其扮演的角色）、产品和服务、财务主数据（合同、总账科目、成本中心/利润中心）、位置主数据（地址、GPS 坐标）。<br>
+③ <span class="q">坑</span>：真题直接问『主数据是关于哪种数据』，选业务实体那一项（见第1题）。</div>
+
+<div class="card"><b>考点5 · 记录系统 vs 参考系统</b><br>
+① 人话：正本是原件生成的地方，权威副本是别处能查到可靠版本、但原件不在你这。<br>
+② 原话（p264）：记录系统是『一个权威系统，通过使用一组定义好的规则和预期来创建、获取和维护数据』；参考系统『也是一个权威系统，数据消费者可以从该系统获得可靠的数据来支持业务和分析，即使这些数据并非源自该参考系统』。<br>
+③ <span class="q">坑</span>：差别就在『数据是不是从它这儿产生』——ERP 是销售行为的记录系统，MDM 应用系统、数据共享中心、数据仓库常当参考系统。</div>
+
+<div class="card"><b>考点6 · 可信来源 vs 黄金记录</b><br>
+① 人话：一柜子档案里挑出『最佳版本』叫可信来源，其中『最准的那一条』才叫黄金记录——但教材说『黄金记录』这词有误导性。<br>
+② 原话（p264–p265）：『基于自动规则并结合手动管理的数据内容，被认为是“事实的最佳版本”的可信来源。可信来源也可称为单一视图、360 度视图』；『在可信来源中，表示一个实体实例最准确的数据记录被称为“黄金记录”』。<br>
+③ <span class="q">坑</span>：教材明说『“黄金记录”一词颇具误导性』，问『哪个术语更被推荐』选可信来源。</div>
+
+<div class="card"><b>考点7 · Gartner 对 MDM 的定义</b><br>
+① 人话：Gartner 说 MDM 是一套『人+流程+技术』的规矩，不是一个买来就用的软件。<br>
+② 原话（p265）：Gartner 定义 MDM 是『一个技术驱动的知识领域，由业务和技术部门共同协作，以确保企业共享主数据资产的统一性、准确性、可管理性、语义一致性并支持问责制』。<br>
+③ <span class="q">坑</span>：教材强调它是『由人、流程和技术组成的知识领域，而不是一个特定的应用系统解决方案』；但缩写 MDM 常被拿来特指某个系统或产品，考题就爱搅这个。</div>
+
+<div class="card"><b>你以为…其实…</b><br>你以为『黄金记录』是教材推荐的标准叫法，其实教材明说它『颇具误导性』——因为『不同系统中的数据很难符合“真相的单一版本”，这一定义的两个部分无法同时达成』，所以更推荐『可信来源』。这里最容易翻车。</div>
+
+<h2>易混对比表</h2>
+<table>
+<tr><th>对比项</th><th>记录系统（System of Record）</th><th>参考系统（System of Reference）</th></tr>
+<tr><td>数据是不是从它产生</td><td>是：创建/获取/维护数据</td><td>否：数据未必源自它</td></tr>
+<tr><td>角色</td><td>权威原件（如 ERP）</td><td>权威副本，能拿到可靠数据（如数据仓库）</td></tr>
+<tr><td>常见系统</td><td>ERP 等业务系统</td><td>MDM 应用系统、数据共享中心、数据仓库</td></tr>
+</table>
+<p style="font-size:13px;color:#9aa6b8">补充一组：可信来源＝最佳版本的整体视图；黄金记录＝其中某一条最准的记录，且教材说此词有误导性。英国国家代码是 GB（Great Britain）不是 UK——教材专门点出要『在标准遵从性和实用性之间取得平衡』（p260 表10-1）。</p>
+
+<h2>考试怎么考</h2>
+<p>本章 4 分，爱出『主数据是什么/不是什么』和『管理侧重点说法错误的是』。<b>正确项关键词</b>：业务实体·产品客户资产位置（主数据定义）、对定义及域值控制（参考数据）、对值域和标识符控制（主数据）、可信来源（更推荐术语）。<b>干扰项长相</b>：把主数据说成『商业交易/权限/大写存储』、把参考数据的目标安到主数据头上。</p>
+
+<h2>本卡真题自测</h2>
+<div class="card"><b>第 1 题（题号 c10-022）</b>：主数据是关于以下哪种数据，请从下列选项中选择正确的描述。<br>
+A. 商业交易，例如：金融交易，查询和服务呼叫交互　B. 授予在整个组织中访问数据的权限　C. 业务实体，例如：产品，客户，资产和位置　D. 数据值以大写形式存储和显示<br>
+<span class="a">答案：C</span>　解析：题库未给解析；按本卡考点，主数据是『关于业务实体的数据，如员工、客户、产品、财务结构、资产和地理位置等』，故选 C。</div>
+
+<div class="card"><b>第 2 题（题号 c10-008）</b>：对于参考数据和主数据，管理的重点是不同的，主要表现在几个方面，以下说法错误的是<br>
+A. 参考数据管理需要对定义的域值及其定义进行控制　B. 主数据管理的目标是确保组织能够访问每个概念的一套准确且最新的值　C. 主数据管理需要对主数据的值和标识符进行控制　D. 主数据的管理目标包括确保当前值的准确的和可用性<br>
+<span class="a">答案：B</span>　解析：题库未给解析；按本卡考点，『确保组织能访问每个概念的完整、准确且最新的数据』是参考数据的目标，不是主数据的，B 张冠李戴故错误。</div>
+
+<div class="card"><b>口诀</b>：参考四类列表交叉分类本体，四来源三存储；主数四册人货财地，记录出原件、参考出副本，黄金不如可信。</div>
+
+<h2>覆盖自检</h2>
+<p>本张覆盖考点：10.4③ 参考 4 类结构·4 种来源·3 种存储技术 · 10.4④ 主数据 4 大类·记录系统vs参考系统·可信来源vs黄金记录·Gartner 定义（共 7 个）<br>
+本章剩余考点：处理步骤 5 步·实体解析·假阳/假阴性·三种匹配规则·全局ID·3 种共享架构·活动·度量 7 项（留给 3/共3）</p>
+
+<div class="rel foot">
+<b>相关延伸</b><br>
+<a href="cards/dig_dt91_1.html">下钻：题目里出现『记录系统』和『参考系统』，怎么一眼分清谁是原件、谁是权威副本？</a>
+</div>
+<div class="src foot">
+<b>来源说明</b><br>
+参考数据 4 类结构、4 种来源、3 种存储技术，主数据 4 大类，记录系统 vs 参考系统、可信来源 vs 黄金记录、Gartner 定义，均照《DAMA 数据管理知识体系指南（原书第2版 修订版）》教材底稿第10章 p260–p274 原句转录（章名、GB 代码等细节据 10.9 回核订正表）。题目与解析原样引自 CDGA 题库 <code>cdga_pool.json</code>（题号 c10-022、c10-008，两题题库均未给解析，解析按本卡考点讲解）。页码与条数均照底稿，未自造。
+</div>
+</div></body></html>
