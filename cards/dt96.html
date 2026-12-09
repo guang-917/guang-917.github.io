@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CDGA｜第8章 数据集成和互操作｜二轮1/共1 · 数据快递分拨中心：集成vs互操作·ETL/ELT·时延·CDC</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0f1420;color:#e6edf7;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.85}
+.wrap{max-width:680px;margin:0 auto;padding:28px 22px 60px}
+.meta{color:#8aa0c0;font-size:13px;letter-spacing:.5px;border-left:3px solid #5b8cff;padding-left:12px;margin-bottom:14px}
+h1{font-size:24px;line-height:1.5;margin:0 0 14px;color:#fff}
+.lead{background:#182338;border:1px solid #2b3d63;border-radius:10px;padding:14px 16px;color:#c8d8f5;font-size:15px;margin-bottom:22px}
+p{font-size:15px;margin:14px 0;color:#dbe4f2}h3{font-size:18px;color:#7fb0ff;margin:26px 0 12px;border-bottom:1px solid #2b3d63;padding-bottom:8px}
+b{color:#fff}.tag{display:inline-block;background:#5b8cff;color:#fff;font-size:12px;padding:1px 8px;border-radius:6px}
+.orig{color:#9fe6b0}.trap{color:#ffb4a2}
+.q{background:#141d2e;border:1px dashed #3a4d72;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:14.5px}
+.exam{background:#1b2740;border-radius:10px;padding:12px 16px;margin:18px 0;font-size:14.5px}
+.koushou{background:#2a2140;border-left:3px solid #b98cff;border-radius:8px;padding:12px 16px;margin:18px 0;color:#eadcff;font-weight:600}
+.miss{background:#1a1f2b;border-radius:8px;padding:12px 16px;margin:18px 0;font-size:14px;color:#aab8cf}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13.5px}th,td{border:1px solid #34507f;padding:8px 10px;text-align:left}th{background:#1e2b45;color:#bcd2ff}
+.rel{margin-top:28px;padding-top:16px;border-top:1px solid #23304a;color:#8aa0c0;font-size:14px}
+.src{margin-top:18px;font-size:12.5px;color:#7e90ac;line-height:1.7}.src a{color:#7fb0ff}
+</style></head><body><div class="wrap">
+<div class="meta">CDGA · 第8章 数据集成和互操作 · 2分 · 二轮巩固 · 2026-12-10（周四）</div>
+<h1>CDGA｜第8章 数据集成和互操作｜二轮1/共1 · 数据快递分拨中心：集成vs互操作·ETL/ELT·时延·CDC</h1>
+<div class="lead">为什么点对点会连出成千上万条线？为什么ETL是先转后装、ELT是先装后转？用&#x27;快递分拨中心&#x27;一次讲清。</div>
+<p><span class="tag">比喻</span> 把数据集成想成快递分拨中心：各门店（源系统）发货，先揽收、改面单、送进大仓库，再分拨到收货人（目标系统）。这张解决：包裹怎么搬、单子怎么改、多久能到、只发变了地址的件——这几件考场上最爱绕的事。</p><p><b>考点1 · 集成 vs 互操作</b><br>人话：集成是&#x27;把包裹汇到一起并理顺&#x27;，互操作是&#x27;各门店能互相看懂对方的单子&#x27;。<span class="orig">原话（p197）：&#x27;数据集成指数据存储、应用程序和组织内部及之间的数据流动和整合。数据互操作性指多个系统进行通信的能力。&#x27;坑：把互操作说成&#x27;搬数据&#x27;，那是集成；互操作只管&#x27;能不能通话&#x27;。</p><p><b>考点2 · 为什么要搞集成</b><br>人话：主要不是为炫技，是管住数据流和成本；门店两两直连（点对点）会连出成千上万条线，把 IT 压垮。<span class="orig">原话（p198）：&#x27;有效管理数据流动的需求是数据集成和互操作性（DI）的主要驱动力。&#x27;坑：问&#x27;主要原因&#x27;答&#x27;提升查询速度&#x27;就错，是管理复杂性与成本。</p><p><b>考点3 · 5个目标</b><br>人话：及时给货、物理或虚拟归到数据中心、靠共享模型降本、识别事件自动报警、支撑BI和分析。<span class="orig">原话（p198）：&#x27;及时向数据消费者（人和系统）提供其所需格式的数据&#x27;……&#x27;支持商务智能、数据分析、主数据管理及运营效率的提升。&#x27;坑：&#x27;采用企业视角确保可扩展性&#x27;是原则，不是目标（c8-007就考这个）。</p><p><b>考点4 · 3条原则</b><br>人话：站在全公司视角迭代交付、平衡当下和全局、让业务专家对设计和活动负责。<span class="orig">原话（p199）：&#x27;确保业务专家对数据集成和互操作性设计和活动负责&#x27;。坑：业务专家只被&#x27;咨询一下&#x27;不够，是要&#x27;负责&#x27;；这是常考的偷换。</p><p><b>考点5 · 活动只有P/P/D/O，没有C</b><br>人话：分拨中心有规划、设计、开发、实施运营四步——注意没有独立的&#x27;控制&#x27;栏。<span class="orig">原话（p197图8-1）：规划和分析（P）·设计（P）·开发（D）·实施和监测（O）。坑：其他章节语境图常有C，本章没有，别硬塞一个&#x27;控制活动&#x27;。</p><p><b>考点6 · ETL，本章最重</b><br>人话：抽取（揽收）→转换（改面单、去重、翻译代码）→加载（入库）。<span class="orig">原话（p199）：&#x27;无论物理还是虚拟、批处理还是实时，ETL 都是必要步骤。&#x27;坑：问&#x27;核心是什么&#x27;答 ETL，不是时延、复制、归档（c8-012/c8-017都考）。</p><p><b>考点7 · ELT 什么时候用</b><br>人话：如果大仓库（目标端）比门店和途中更强，就先原样拉进去、再在仓库里改——这就是&#x27;先加载后转换&#x27;。<span class="orig">原话（p200）：当&#x27;目标系统比源系统或中间系统转换能力更强&#x27;时改为抽取→加载→转换；&#x27;ELT 加载到数据湖在大数据环境很常见&#x27;。坑：把 ETL 和 ELT 的 T、L 顺序对调就错。</p><p><b>考点8 · 时延与批处理</b><br>人话：时延=包裹从门店发出到收货人能用的时间差；批处理是攒一批再发（时延高），CDC 只挑变了的数据传。<span class="orig">原话（p201）：&#x27;时延（Latency）：从源系统生成数据到目标系统可用之间的时间差。&#x27;坑：c8-022 的正确项是&#x27;从源系统生成数据到目标系统可用&#x27;——不是&#x27;生成的时间延迟&#x27;。</p><div class="exam">【考试怎么考】本章2分，爱考：①概念判断（集成vs互操作、ETL核心、时延定义）；②&#x27;不属于&#x27;题（目标里混原则、度量里混数据完整性、技术里混缓存）；③场景给建议（点对点爆炸→建企业级数据中心）。正确项抓关键词，干扰项多是别的章节的概念或把顺序颠倒。</div><h3>本卡真题自测</h3><div class="q">第2题（题号 c8-022）：关于数据集成过程中的时延，以下说法哪项是正确的<br>A. 时延是指数据在应用程序或系统中生成的时间延迟　B. 时延是数据从源系统加载到目标系统的时间差　C. 时延是指从源系统生成数据到目标系统可用该数据的时间差　D. 只有批处理才有时延，流处理不存在时延<br>答案：C　解析：P208.时延的概念</div><div class="koushou">【口诀】集成理货、互操作通话；ETL 先转后装，ELT 先装后转；时延看&#x27;生成到可用&#x27;，点对点太多就建中心。<br>【覆盖自检】本张覆盖：集成vs互操作·业务驱动·目标5条·原则3条·活动P/P/D/O·ETL·ELT·时延（8个）。剩余：CDC三种技术·度量3类·工具·数据剖析，留给查漏。</div><div class="miss">【本章没讲到的点】1）CDC 基于数据的3种技术（时间戳/代码标记、对象列表、变更副本）与基于日志的区别（p201，本卡只点概念）；2）度量3类与工具清单（p203，数据剖析模式类别见c8-009）；3）系统间交互模式（点对点/中心辐射/发布订阅）与ESB实现细节（p211、p202–p220）。</div>
+<h3>易混对比表 · 集成/互操作/ETL/ELT</h3><table><thead><tr><th>概念</th><th>人话</th><th>考试抓手</th></tr></thead><tbody>
+<tr><td>数据集成</td><td>把包裹汇到一起并理顺</td><td>数据流动与整合</td></tr>
+<tr><td>数据互操作</td><td>各门店能互相看懂单子</td><td>多系统通信的能力</td></tr>
+<tr><td>ETL</td><td>先改面单再入库</td><td>抽取→转换→加载，核心</td></tr>
+<tr><td>ELT</td><td>先拉进强仓库再分拣</td><td>目标端转换能力更强时用</td></tr>
+</tbody></table>
+<div class="rel"><b>相关延伸</b><br>本章一轮卡片：dt46（1/共2·定义·目标·原则·ETL/ELT）、dt47（2/共2·时延·CDC·活动·度量）；可与本卡二轮对照复习。</div>
+<div class="src"><b>来源说明</b><br>
+1. 概念、定义、原句、数字均取自教材底稿第8章（p196–p220），底稿链接：<a href="https://guang-917.github.io/cdga_notes.md">cdga_notes.md</a>。<br>
+2. 自测题取自 CDGA 题库，题干、选项、答案、解析均原样引用（题号 c8-017、c8-022），题库链接：<a href="https://guang-917.github.io/cdga_pool.json">cdga_pool.json</a>。<br>
+3. 本章为概念讲解，不涉及行业数据/政策条款；底稿未展开处已在「本章没讲到的点」标明，未作外部补写。</div>
+</div></body></html>
