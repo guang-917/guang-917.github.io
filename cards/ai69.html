@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI知识｜M8-2 效果评估：AI干得好不好别靠感觉，给它一套“定期考卷”｜5/9</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:22px;margin:8px 0 4px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:18px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+h2{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--card)}
+.rel{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.note{margin-top:20px;color:var(--ink2);font-size:13px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<div class="meta">12月10日 · AI 知识</div>
+<h1>AI知识｜M8-2 效果评估：AI干得好不好别靠感觉，给它一套“定期考卷”｜5/9</h1>
+<div class="lead">接上期“挑活儿”：活儿选对了，还得知道 AI 到底干得好不好。别用“感觉挺顺”下结论——这一期教你给 AI 建一套“固定考卷”，每次改动都考一遍，退步立刻看出来。</div>
+
+<h2>一句话结论</h2>
+<p>效果评估解决的是“AI 到底有没有把活干好、改完之后是变好还是变坏”。办法是建一套固定题目反复考它，用通过率代替感觉。</p>
+
+<h2>是什么：一套会反复考的“标准考卷”</h2>
+<p>评测集（eval set）就是一组你提前准备好的真实任务，每件都配上“正确答案或合格标准”。平时随口问 AI，好不好全凭印象；评测集是把“考什么、怎么算对”提前写死，让 AI 每次都考同一套题。比方：驾照考试有固定题库和评分标准，不能凭“我觉得你开得挺稳”就给过。</p>
+
+<h2>为什么重要：感觉会骗人，AI 还会悄悄退步</h2>
+<p>两个原因。第一，感觉会骗人——AI 说话流利、排版漂亮，你会觉得挺好，但事实可能错。第二，AI 会“退步”：你换了模型、改了提示词、升级了版本，原来会做的可能突然不会了，这叫回归（regression），不考一次根本发现不了。</p>
+<p>专业界早把这条当铁律。LiveBench 是一个专门防“背题作弊”的评测基准，论文编号 <strong>arXiv:2406.19314</strong>，被 ICLR 2025 收录为 Spotlight；它每月换用最新数学竞赛、arXiv 论文和新闻出题，每题都有客观标准答案、由程序自动判分，明确不用“AI 给 AI 打分”来避免偏差。即便如此，论文里最强模型的正确率仍低于 70%——这说明一套“考得住”的题本身就该又难又常新。</p>
+
+<h2>怎么用：三步建起你的考卷</h2>
+<ol>
+<li><strong>挑题</strong>：从你真实高频的活里挑 20~50 件，每件写清输入和要求。</li>
+<li><strong>定标准</strong>：能客观核对的（数字、格式、是否漏项）写成勾选项；只能主观判断的（文风、得体）写一句“合格线”，再人工抽检。</li>
+<li><strong>固化</strong>：存成一张表，每次换模型、改提示词、升级后原样重跑，只盯通过率的变化。</li>
+</ol>
+<blockquote>生活比方：给 AI 建评测集，就像餐厅老板请“神秘顾客”每月按同一份点单表来吃饭打分。换了厨师、换了供应商，分数掉了就是退步；靠“我觉得最近生意还行”是看不出来的。</blockquote>
+
+<h2>今天就能用</h2>
+<p>今晚花 20 分钟，在一张表里建“AI 考卷”：列出你最常让 AI 干的 5 件事，每件贴一段真实输入，写下“什么算合格”（例如“3 个要点齐全、没有编造数字、200 字以内”）。让 AI 做一遍，按合格线逐项打勾，记下今天的通过率（如 4/5=80%）。下周你只要改了提示词或换了模型，就把这张卷子原样再跑一遍——分数掉了就是改坏了，立刻回退。验证办法很直接：同一套题连跑两次，看通过率是否稳定；波动大说明题目或标准还不够清楚。</p>
+
+<h2>政策 / 行业动态（本期新增）</h2>
+<p><strong>1）</strong>12 月 8 日，工信部在成都召开新一代通信网建设推进会，部署落实《新一代通信网建设实施方案》，提出网络架构要向“以支持人工智能应用为中心”演进，到 2030 年建成覆盖完善、性能领先的新一代通信网。<em>对从业者意味着：底层网络正在为 AI 重构，今后跑 AI 应用的网络与接入条件会改善。</em>（来源：新华社 / 云南网转新华网，2026-12-09；央广网，2026-12-09）</p>
+<p><strong>2）</strong>自然资源部、国家发展改革委联合印发《关于“人工智能+自然资源”的实施意见》，12 月 4 日召开专题发布会，布局“5 大领域中试平台 + 8 大核心场景 + 1 个智能基础底座”，明确要“建立模型评测与安全等技术标准”“建立行业算法模型治理与评估体系”，围绕 8 类确定 30 个重点场景。<em>对从业者意味着：政府级 AI 项目把“评测标准”写进文件，“先定评测、再谈落地”正从建议变成硬要求。</em>（来源：自然资源部官网，2026-12-09；人民网，2026-12-04）</p>
+
+<h2>下期预告</h2>
+<p>M8-3 成本与收益核算——AI 到底省了多少钱、值不值得继续投，怎么把这笔账算清楚。</p>
+
+<div class="rel">相关延伸：上期 M8-1 讲“怎么挑值得交给 AI 的活儿”，本期讲“活儿交出去后怎么验货”；往前 M3-10 的提示词反模式会直接影响通过率——改完提示词，记得用这张考卷复测一遍。</div>
+<div class="note">来源说明：LiveBench 硬信息来自 arXiv 官方页面（arXiv:2406.19314，标注 ICLR 2025 Spotlight）；政策动态来自新华社、央广网、自然资源部官网、人民网，均标发布日期，并在中国政府网 / 自然资源部官网核对原文。两条政策均在上一期（12-04）之后由官方发布或报道，未复述“人工智能+”“备案”等旧背景。文中“怎么建考卷”的方法与比方为一般性建议，不含需核实的具体数据。</div>
+</body>
+</html>
