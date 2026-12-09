@@ -1,0 +1,9 @@
+<div style="max-width:680px;margin:0 auto;padding:28px 22px;font-family:-apple-system,'PingFang SC',sans-serif;line-height:1.85;color:#e6edf7;background:#0f1420">
+<h2 style="color:#7fb0ff">下钻：ETL 和 ELT，到底先转换还是先加载？</h2>
+<p>一句话先记住：字母顺序就是动作顺序。ETL 是 Extract-Transform-Load（抽取→转换→加载），ELT 是 Extract-Load-Transform（抽取→加载→转换）。</p>
+<p><b>ETL 为什么先转后装？</b>传统仓库的算力有限，面单得在'进入大仓库之前'改好——格式统一、去重、代码翻译（比如性别 0/1/2/3 翻成 UNKNOWN/FEMALE/MALE/NOT PROVIDED）。教材说无论物理还是虚拟、批处理还是实时，ETL 都是必要步骤，所以考'数据集成和互操作的核心是什么'，答案就是 ETL。</p>
+<p><b>ELT 为什么反过来？</b>当目标端（比如大数据平台的数据湖）比源系统和中间环节都更能算时，就让数据'原样先落地'，进了强仓库再慢慢转换。教材原句：当目标系统比源系统或中间系统转换能力更强时，改为抽取→加载→转换；ELT 加载到数据湖在大数据环境很常见。</p>
+<p><b>考试怎么判？</b>看题干里'哪边转换能力强'：源端/途中强→ETL（先转后装）；目标端强→ELT（先装后转）。看到'数据湖''大数据环境'这种词，八成指 ELT。</p>
+<p><b>顺带记一个兑换：</b>映射（Mapping）就是转换的同义词，既是建立源到目标查找矩阵的过程，也是这个过程的结果。</p>
+<p style="color:#8aa0c0;font-size:13px">依据：教材底稿第8章 p199–p201（<a style="color:#7fb0ff" href="https://guang-917.github.io/cdga_notes.md">cdga_notes.md</a>）。</p>
+</div>
