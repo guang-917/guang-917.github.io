@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>既然 CAP 说三者最多满足两个，那教材为什么把 Lambda 架构当成它的应用？</title><style>*{box-sizing:border-box}body{margin:0;background:#0f1420;color:#e6edf7;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;line-height:1.85}
+.wrap{max-width:680px;margin:0 auto;padding:28px 22px 60px}.meta{color:#8aa0c0;font-size:13px;border-left:3px solid #5b8cff;padding-left:12px;margin-bottom:16px}
+h1{font-size:21px;line-height:1.6;color:#fff;margin:0 0 18px}p{font-size:15px;margin:14px 0;color:#dbe4f2}b{color:#fff}
+.src{margin-top:24px;font-size:12.5px;color:#7e90ac;border-top:1px solid #23304a;padding-top:14px}.src a{color:#7fb0ff}</style></head>
+<body><div class="wrap"><div class="meta">CDGA · 第6章 延伸 · 2026-12-11</div>
+<h1>既然 CAP 说三者最多满足两个，那教材为什么把 Lambda 架构当成它的应用？</h1><p>先给结论：教材不是拿 Lambda 架构「证明」CAP，而是拿它演示——<b>一个真实系统可以拆成两条路径，每条路径各自放弃一个 CAP 要求</b>。</p>
+<p>底稿 p130 的原话是这么写的：当用户<b>更看重可用性和分区容错性</b>时，采用<b>效率优先的快速流处理路径</b>；当用户<b>更看重一致性和可用性</b>时，采用<b>批处理路径</b>。两句并排看，答案就出来了：</p>
+<p>流处理那条路，为了让数据立刻能看、机器坏了也不停，愿意接受「这条数可能还在路上、暂时不准」，也就是<b>牺牲一致性</b>。批处理那条路，为了账面一致、随时能查，愿意接受「结果要等一批跑完才出来」，也就是<b>牺牲分区容错性</b>（或者说牺牲「随时可写」的即时性）。两条路拼在一套架构里，用户按自己的取舍去读对应的那一层。</p>
+<p><b>所以 Lambda 不是「CAP 三选三」的例外，而是「一条路挑两个、另一条路挑另外两个」的分工。</b>真正被打破的只有一件事：以前我们以为一个数据库只能选一种取舍，现在可以按链路分段选。</p>
+<p>考场上怎么用：如果题干说「同时要求强一致又要求任何情况下都可用」，那就是把 CAP 当成可全部满足，<b>错</b>；如果题干给「实时看板秒出数、账务对账隔夜跑」的场景——那就是<b>按路径分别取舍</b>，对应 Lambda 的批处理层＋速度层。注意教材在 p130 只是把它当作「应用举例」，具体分层细节在第 14 章，本卡不展开，也不替教材补词。</p>
+<p><b>一句记住：</b>CAP 不给第三条路，但允许你在不同的路上分别选两个。</p>
+<div class="src"><b>来源说明</b>：CAP 定理原句与 Lambda 架构的两条路径表述，均取自教材底稿第6章 p130（<a href="https://guang-917.github.io/cdga_notes.md">cdga_notes.md</a>）；Lambda 的分层实现细节底稿未展开，本页不补写、不引用网络二手说法。</div>
+</div></body></html>
