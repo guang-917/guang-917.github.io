@@ -77,13 +77,32 @@ def get_token():
 
 
 def gh_get(tok):
+    """读取 feed.json 元数据＋正文。
+
+    2026-12-11 修补（重要）：feed.json 已超过 1MB，Contents API 默认媒体类型
+    对大文件返回空 content（encoding=none）；而 raw.githubusercontent.com 有
+    CDN 缓存，可能读到几秒前的旧版，导致「基于旧 feed 覆盖写入」→ 丢卡事故。
+    此处改用 Accept: application/vnd.github.raw 直接拿正文，既不受 1MB 限制，
+    也绕过 CDN 缓存。
+    """
     req = urllib.request.Request(API, headers={
         "Authorization": "Bearer " + tok,
         "Accept": "application/vnd.github+json",
         "User-Agent": "kb-pusher",
     })
     with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+        obj = json.load(r)
+    if not obj.get("content"):
+        req2 = urllib.request.Request(API, headers={
+            "Authorization": "Bearer " + tok,
+            "Accept": "application/vnd.github.raw",
+            "User-Agent": "kb-pusher",
+        })
+        with urllib.request.urlopen(req2, timeout=60) as r2:
+            raw = r2.read()
+        obj["content"] = base64.b64encode(raw).decode("ascii")
+        print("提示: API 未返回正文（>1MB），已用 raw 媒体类型直取 %d 字节" % len(raw))
+    return obj
 
 
 def gh_put(tok, sha, feed):
