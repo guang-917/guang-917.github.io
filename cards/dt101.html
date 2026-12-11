@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CDGA｜第7章 数据安全｜复盘2/共2 · 给外包测试队发数据：5来源·4A+1E·三类加密·静态动态脱敏</title><style>body{background:#11151c;color:#e8edf5;font:17px/1.85 system-ui,'Microsoft YaHei',sans-serif;margin:0;padding:28px 18px}main{max-width:680px;margin:auto}h1{font-size:26px;line-height:1.4;color:#fff}h2,h3{color:#8ec5ff;line-height:1.5}a{color:#8ec5ff}.meta{color:#aab5c5;font-size:14px}.lead{padding:16px 18px;border-left:4px solid #5aa9ff;background:#192231;border-radius:8px}hr{border:0;border-top:1px solid #303a49;margin:28px 0}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid #3b4657;padding:9px;text-align:left;vertical-align:top}th{background:#1d2838}.source{color:#aab5c5;font-size:14px}strong{color:#fff}</style></head><body><main><div class="meta">ch=data · 2026-12-12 · dt101 · 未读</div><h1>CDGA｜第7章 数据安全｜复盘2/共2 · 给外包测试队发数据：5来源·4A+1E·三类加密·静态动态脱敏</h1><p class="lead">想象你要把客户数据交给外包团队做测试：不能直接递原件，也不能把门锁死。数据安全就像门禁、监控、分区和化妆间。这一张抓安全骨架、加密与脱敏；底稿没有展开匿名化判定，别把脱敏直接等同于匿名化。</p><p>本张对应教材 p158–p166</p>
+<p><strong>开场｜外包测试供数</strong></p>
+<p>既要让外包干活，又不能让他看见不该看的。先认人，再给权限，最后遮敏感。<strong>你以为脱敏就是彻底匿名，其实本卡讲安全控制与脱敏方法；匿名化判定，教材此处未展开。</strong></p>
+<hr>
+<p><strong>1｜安全不只防黑客，需求有 5 来源</strong></p>
+<p><strong>人话</strong>：像门禁规则来自住户、政府、特殊情况、合法办事、合同。</p>
+<p><strong>教材原话</strong>（p158）：合法的访问需求（保护的同时要保证能被合法访问）。</p>
+<p><strong>真题怎么问</strong>（c7-040）：关于数据安全需求的来源，以下说法正确的是？ 答案：B。</p>
+<p><strong>坑</strong>：5 来源：利益相关方、政府法规、特有业务关切点、合法访问需求、合同义务。</p>
+<p><strong>一句话记住</strong>：利政法访约，五方定边界。</p>
+<hr>
+<p><strong>2｜3 目标、6 原则</strong></p>
+<p><strong>人话</strong>：像该进能进、秘密不外泄，资料只发必要地点。</p>
+<p><strong>教材原话</strong>（p161）：确保符合隐私、保护和保密性的法规和政策。</p>
+<p><strong>真题怎么问</strong>（c7-036）：组织数据安全往往要遵循多种指导原则，下列哪项描述是遵守指 导原则的行为？ 答案：B。</p>
+<p><strong>坑</strong>：3 目标还包括适当访问、满足利益相关方隐私保密；6 原则：协同、统筹、主动、问责、元数据驱动、减少暴露。</p>
+<p><strong>一句话记住</strong>：访问合规隐私，减少暴露面。</p>
+<hr>
+<p><strong>3｜风险 3 级，最高带着整体</strong></p>
+<p><strong>人话</strong>：像资料分关键、高、中三档，整体跟最高档。</p>
+<p><strong>教材原话</strong>（p162–163）：用户权限内所有数据中的最高安全分类决定了整体的安全分类。</p>
+<p><strong>真题怎么问</strong>（c7-047）：以下不属于风险分类的是？ 答案：A。</p>
+<p><strong>坑</strong>：关键 CRD＞高风险 HRD＞中等 MRD；别编第四档。</p>
+<p><strong>一句话记住</strong>：关键高压中等，最高带整体。</p>
+<hr>
+<p><strong>4｜4A + 1E</strong></p>
+<p><strong>人话</strong>：像先证明“你是你”，再给“能去哪层”，最后精确到文件。</p>
+<p><strong>教材原话</strong>（p163–164）：4A：访问（Access）、审计（Audit）、验证（Authentication）、授权（Authorization）。</p>
+<p><strong>真题怎么问</strong>（c7-004）：数据安全需求和活动分为 4 个方面，即 4A。这 4A 包括： 答案：A。</p>
+<p><strong>坑</strong>：验证证明身份，授权给角色范围，权限精确到数据；审计须第三方主持。</p>
+<p><strong>一句话记住</strong>：访问审计验证授权，再加权限。</p>
+<hr>
+<p><strong>5｜哈希、对称、非对称</strong></p>
+<p><strong>人话</strong>：Hash 像指纹；对称像共用钥匙；非对称像公钥挂锁、私钥开锁。</p>
+<p><strong>教材原话</strong>（p165）：对称加密：发送方接收方同一把密钥；DES、3DES、AES、IDEA；Simple DES 不安全。</p>
+<p><strong>真题怎么问</strong>（c7-012）：以下加密算法属于非对称加密算法的是： 答案：A。</p>
+<p><strong>坑</strong>：哈希 MD5、SHA 做完整性或身份验证；RSA、Diffie-Hellman 属非对称。</p>
+<p><strong>一句话记住</strong>：哈希指纹，对称同钥，非对称公私钥。</p>
+<hr>
+<p><strong>6｜静态与动态脱敏</strong></p>
+<p><strong>人话</strong>：静态像永久整容；动态像戴面具，原件不动。</p>
+<p><strong>教材原话</strong>（p165–166）：动态脱敏（不改基础数据，只在展示时改变外观）。</p>
+<p><strong>真题怎么问</strong>（c7-026）：以下关于静态数据脱敏，说法正确的是？ 答案：D。</p>
+<p><strong>坑</strong>：静态永久不可逆；不落地更安全，本库失败难还原。9 法：替换、混排、时空变换、数值变换、置空/删除、随机选择、加密、表达式脱敏、键值脱敏。</p>
+<p><strong>一句话记住</strong>：静态动原件，动态改外观。</p>
+<hr>
+<h3>易混对比表</h3>
+<table>
+<thead>
+<tr>
+<th>容易串的概念</th>
+<th>一句话分清</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证 vs 授权 vs 权限</td>
+<td>证明你是谁、按角色给范围、精确到某条数据</td>
+</tr>
+<tr>
+<td>对称 vs 非对称</td>
+<td>同一把钥匙 vs 公钥加私钥</td>
+</tr>
+<tr>
+<td>静态 vs 动态</td>
+<td>永久处理数据 vs 基础数据不动、只变外观</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>考试怎么考</strong>：单选爱考“不属于”“正确”和算法归属。抓“合法访问”“最高分类”“同钥／公私钥”“基础数据不改”；干扰项爱换验证授权、误说哈希可解密。</p>
+<hr>
+<h3>本卡真题自测</h3>
+<p><strong>第 1 题（题号 c7-015）</strong>：在一个记录中交换相同类型的数据元素或者在不同行之间交换 同一属性的数据元素，这种脱敏方法称为：</p>
+<p>A. 替换（Substitution） B. 混排（Shuffling） C. 时空变异（Temporal Variance） D. 随机选择（Randomization）</p>
+<p>答案：B　解析：DMBOK2 第七章 7.1.3-9</p>
+<hr>
+<h3>本卡真题自测</h3>
+<p><strong>第 2 题（题号 c7-032）</strong>：在不更改基础数据的情况下 ， 在最终用户或系统中改变数据的 外观 ， 是哪种脱敏方法？</p>
+<p>A. 动态数据脱敏 B. 不落地脱敏 C. 落地脱敏 D. 都不对</p>
+<p>答案：A　解析：题库未给解析。“不改基础数据、只改变最终用户看到的外观”对应动态数据脱敏。</p>
+<hr>
+<p><strong>口诀</strong>：安全不只挡黑客；三档风险看最高；4A 加 E，静态原件、动态外观。</p>
+<p><strong>覆盖自检</strong>
+本张覆盖考点：定义与 5 来源、3 目标、6 原则、风险 3 级、4A+1E、三类加密、静态/动态与 9 法（共 7 组）。
+本章剩余考点：活动、漏洞/威胁/风险、组织审计、工具度量（留给后续复盘）。</p><h2>相关延伸</h2><ul><li>CDGA｜第7章 数据安全｜二轮1/共1 · 公司大门保安队：定义·需求5来源·6原则·活动5项·风险三级·4A+1E·加密脱敏</li></ul><h2>来源说明</h2><p class="source">来源说明：概念、页码与教材原话均据<a href="https://guang-917.github.io/cdga_notes.md">《CDGA 教材底稿》</a>；自测题与解析均据<a href="https://guang-917.github.io/cdga_pool.json">cdga_pool.json</a>原样引用。未引入外部行业信息。</p></main></body></html>
