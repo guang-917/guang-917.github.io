@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深挖｜试点跑通了，能不能推到全公司？6 问自查</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:10px}
+h1{font-size:20px;margin:6px 0 14px;line-height:1.5}
+h2{font-size:16px;margin:22px 0 8px;padding-left:9px;border-left:3px solid var(--accent)}
+p{margin:9px 0;font-size:15px}
+ol,ul{margin:9px 0;padding-left:22px}
+li{margin:6px 0;font-size:15px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:9px 0;font-size:15px}
+.q b{color:var(--accent2)}
+.note{margin-top:18px;color:var(--ink2);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="meta">深挖 · 对应 M8-4（7/9）</div>
+<h1>试点跑通了，怎么判断能不能推到全公司？</h1>
+
+<p>别问"效果好不好"，效果试点期一定好——那是加了人手、挑了数据、天天有人盯的结果。要问的是：<strong>把这三样支援撤掉，它还站得住吗</strong>。下面 6 问，10 分钟能答完。</p>
+
+<div class="q"><b>1. 抽人测试</b><br>把试点里最懂的那个人调走一周，流程还转吗？转不动＝这套东西暂时还长在人身上。</div>
+<div class="q"><b>2. 脏数据测试</b><br>故意喂 30% 缺字段、格式乱的真实数据，通过率掉多少？掉一半以上＝它只认得干净样本，扩了必翻车。</div>
+<div class="q"><b>3. 无人盯测试</b><br>连着 5 天没人看结果，第 6 天抽查 10 单，错几单？超过 1 单没人发现，就说明没有监控，扩出去等于放养。</div>
+<div class="q"><b>4. 责任测试（红线）</b><br>出错时谁签字、走哪个流程？答不出具体岗位，一律不扩。技术能出错，责任不能悬空。</div>
+<div class="q"><b>5. 权限测试</b><br>它能碰哪些数据、能发什么指令，能不能一条命令收回？收不回，就先别给更多人开权限。</div>
+<div class="q"><b>6. 成本测试</b><br>用户从 10 人变 100 人，成本涨几倍？线性上涨可以接受；涨得比人快，先回去改方案（对应 M8-3 那张账）。</div>
+
+<h2>怎么判</h2>
+<ul>
+<li>6 问里 <strong>4 个以上"能"</strong>：小步扩——先扩一条端到端流程，别一次铺全公司。</li>
+<li><strong>3 个"不能"</strong>：回炉，先补流程和监控，别拿"大家都想用"当理由硬推。</li>
+<li><strong>第 4 问不过</strong>：无论其它几问多漂亮，都不扩。这条没有例外。</li>
+</ul>
+
+<p>一句话记法：试点靠"人盯"，规模化靠"系统自己扛"。所有测试其实都在问同一件事——<strong>撤掉人，它还活着吗</strong>。</p>
+
+<div class="note">相关：M8-2 效果评估给尺子，M8-3 成本账给边界，M8-4 给"扩不扩"的判据。三张卡连着用，才是一套完整的落地判断。</div>
+</body>
+</html>
