@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>《中华人民共和国标准化法》</title><style>*{box-sizing:border-box}
+:root{
+  --bg:#F2F6FB; --card:#FFFFFF; --card-2:#F7FAFD; --card-3:#EFF6FD;
+  --ink:#12293F; --ink-2:#4E6C8B; --ink-3:#8098B0;
+  --line:#DCE9F6; --line-2:#E8F1FA;
+  --accent:#1F6FB2; --accent-soft:#E3F0FA; --accent-line:#B9D6EE;
+  --s:#C0392B; --s-soft:#FBEAE7;
+  --ok:#1E8E5A; --ok-soft:#E4F4EC;
+  --gold:#B4862A; --gold-soft:#FAF1DF;
+  --shadow:0 6px 22px rgba(20,98,172,.09);
+}
+html[data-theme="dark"]{
+  --bg:#12141A; --card:#1A1D26; --card-2:#20242E; --card-3:#232835;
+  --ink:#E9E6E0; --ink-2:#A8A396; --ink-3:#78736A;
+  --line:#2A2F3A; --line-2:#232833;
+  --accent:#6FB4EE; --accent-soft:#1B2E42; --accent-line:#2F5A80;
+  --s:#F2765F; --s-soft:#3A211D;
+  --ok:#4FC38A; --ok-soft:#16302A;
+  --gold:#D6AB5C; --gold-soft:#2E2718;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.78);
+}
+@media (prefers-color-scheme: dark){
+  html:not([data-theme="light"]){
+    --bg:#12141A; --card:#1A1D26; --card-2:#20242E; --card-3:#232835;
+    --ink:#E9E6E0; --ink-2:#A8A396; --ink-3:#78736A;
+    --line:#2A2F3A; --line-2:#232833;
+    --accent:#6FB4EE; --accent-soft:#1B2E42; --accent-line:#2F5A80;
+    --s:#F2765F; --s-soft:#3A211D;
+    --ok:#4FC38A; --ok-soft:#16302A;
+    --gold:#D6AB5C; --gold-soft:#2E2718;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.78);
+  }
+}
+html,body{background:var(--bg)}
+body{margin:0;padding:16px 13px 40px;color:var(--ink);
+ font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+ font-size:15px;line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:430px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+ overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px}
+
+/* ── 卡头 ── */
+.hd{padding:15px 16px 13px;background:var(--card-2);border-bottom:1px solid var(--line-2)}
+.hrow{display:flex;align-items:center;gap:7px;margin-bottom:9px;flex-wrap:wrap}
+.lv{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:6px;letter-spacing:.4px;border:1px solid}
+.lv-s{background:var(--s);border-color:var(--s);color:#fff}
+.lv-a{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.lv-b,.lv-c,.lv-n{color:var(--ink-3);border-color:var(--line);background:transparent}
+.code{font-size:10.5px;font-weight:700;color:var(--ink-3);border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.part{font-size:11px;color:var(--ink-3);margin-left:auto}
+h1{margin:0 0 8px;font-size:19px;font-weight:800;line-height:1.45;letter-spacing:-.2px}
+.sub1{margin:0 0 7px;font-size:13px;font-weight:600;color:var(--ink-2);line-height:1.6}
+.meta1{margin:0;font-size:11.5px;color:var(--ink-3)}
+
+/* ── 一句话结论 ── */
+.tldr{padding:13px 16px;background:var(--accent-soft);border-left:4px solid var(--accent)}
+.tldr .lb{font-size:10px;font-weight:800;color:var(--accent);letter-spacing:1px;margin-bottom:5px}
+.tldr .tx{font-size:14.5px;line-height:1.7;font-weight:600}
+
+/* ── 考情条 ── */
+.stats{display:flex;padding:0;border-bottom:1px solid var(--line-2)}
+.stat{flex:1;text-align:center;padding:11px 4px;border-right:1px solid var(--line-2)}
+.stat:last-child{border-right:0}
+.stat .n{font-size:18px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .l{font-size:10.5px;color:var(--ink-3);margin-top:2px}
+
+/* ── 正文分区 ── */
+.bd{padding:6px 16px 16px}
+.blk{padding:13px 0;border-bottom:1px dashed var(--line)}
+.blk:last-child{border-bottom:0}
+.bh{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.bh .no{width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;
+ font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.bh .tt{font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--ink-2)}
+.pts{margin:0;padding:0;list-style:none}
+.pts li{position:relative;padding-left:15px;margin-bottom:7px;font-size:14px;line-height:1.72;color:var(--ink)}
+.pts li:last-child{margin-bottom:0}
+.pts li:before{content:"";position:absolute;left:3px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent-line)}
+.pts li b{color:var(--accent);font-weight:800}
+.errs{margin:0;padding:0;list-style:none}
+.errs li{position:relative;padding:9px 11px 9px 30px;background:var(--s-soft);border-radius:9px;
+ font-size:13.5px;line-height:1.65;margin-bottom:7px;color:var(--ink)}
+.errs li:last-child{margin-bottom:0}
+.errs .bx{position:absolute;left:11px;top:12px;width:12px;height:12px;border-radius:3px;background:var(--s);opacity:.9}
+.errs .bx:after{content:"!";position:absolute;inset:0;color:#fff;font-size:9px;font-weight:800;text-align:center;line-height:12px}
+
+/* ── 练题指向 ── */
+.quiz{background:var(--card-3);border-radius:11px;padding:12px 13px;margin:12px 0 4px;border:0}
+.quiz .qh{font-size:11px;font-weight:800;color:var(--accent);letter-spacing:.6px;margin-bottom:6px}
+.quiz .ql{font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.quiz .ql b{color:var(--ink);font-weight:800;font-size:15px}
+.quiz .qg{font-size:12px;color:var(--accent);font-weight:700;margin-top:6px}
+
+/* ── 溯源 ── */
+.meta{padding:12px 16px;background:var(--card-2);border-top:1px solid var(--line-2)}
+.mh{font-size:10px;font-weight:800;color:var(--ink-3);letter-spacing:1px;margin-bottom:8px}
+.mi{display:flex;gap:10px;font-size:11.5px;margin-bottom:5px;line-height:1.6}
+.mi:last-child{margin-bottom:0}
+.mk{color:var(--ink-3);flex:0 0 62px}
+.mv{color:var(--ink-2);flex:1;min-width:0;word-break:break-word}
+.fn{padding:10px 16px;font-size:10.5px;color:var(--ink-3);text-align:center;border-top:1px solid var(--line-2)}
+</style></head><body>
+<script>(function(){try{var q=(location.search.match(/[?&]t=(dark|light)/)||[])[1];var t=q||localStorage.getItem("kb_theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+<div class="wrap">
+<div class="card"><div class="hd">
+<div class="hrow"><span class="lv lv-n">未考过</span><span class="code">3.3.3</span><span class="part">法律法规知识 3.3.3</span></div>
+<h1>《中华人民共和国标准化法》</h1>
+</div>
+<div class="tldr"><div class="lb">一句话结论</div><div class="tx">本页聚焦《中华人民共和国标准化法》中标准的制定规则，重点掌握制性国家标准、推荐性国家标准、行业标准、地方标准以及团体标准、企业标准的制定逻辑…</div></div>
+<div class="stats"><div class="stat"><div class="n">0</div><div class="l">历年真题</div></div><div class="stat"><div class="n">—</div><div class="l">考频等级</div></div><div class="stat"><div class="n" style="font-size:13px;font-weight:700;padding-top:4px">3.3.3</div><div class="l">大纲条目</div></div></div>
+<div class="bd">
+<div class="blk"><div class="bh"><span class="no">1</span><span class="tt">大纲怎么要求</span></div><ul class="pts"><li>《中华人民共和国标准化法》相关内容（3.3.3，《中华人民共和国标准化法》）</li></ul></div>
+<div class="blk"><div class="bh"><span class="no">2</span><span class="tt">知识要点</span></div><ul class="pts"><li>本页聚焦《中华人民共和国标准化法》中标准的制定规则，重点掌握制性国家标准、推荐性国家标准、行业标准、地方标准以及团体标准、企业标准的制定逻辑，并识记技术要求不得低于强制性国家标准的底要求</li><li>考试常从“哪些情形应制定强制性国家标准”“行业标准与地方标准的制定条件”“团体标准和企业标准的定位”等角度命题</li><li>社会团体可以协调相关市场主体共同制定团体标准</li><li>企业可以根据需要自行制定企业标准，或者与其他企业联合制定企业标准</li><li>对没有推荐性国家标准、需要在全国某个行业范围内…</li></ul></div>
+<div class="blk"><div class="bh"><span class="no">3</span><span class="tt">易错提醒</span></div><ul class="errs"><li><span class="bx"></span><span class="ct">【旧题纠偏】题库中“推荐性国家标准由国务院批准发布或者授权批准发布”的表述应按现行《标准化法》纠正：该“国务院批准/授权批准”对应的是强制性国家标准</span></li></ul></div>
+</div>
+<div class="meta"><div class="mh">溯源 · 备考库原文定位</div>
+<div class="mi"><span class="mk">考点编号</span><span class="mv">3.3.3 《中华人民共和国标准化法》</span></div>
+<div class="mi"><span class="mk">考频分层</span><span class="mv">未考过</span></div>
+<div class="mi"><span class="mk">大纲条目</span><span class="mv">法律法规知识 3.3.3</span></div>
+<div class="mi"><span class="mk">历年真题</span><span class="mv">0 道（单选 2 · 多选 3）</span></div>
+<div class="mi"><span class="mk">笔记出处</span><span class="mv">三色笔记《合格评定基础》V3.0 / 《审核概论》· 对应学习要点</span></div>
+</div>
+<div class="fn">内容取自 IMA「CCAA备考」知识库 · 三色笔记 + 真题回挂数据集</div>
+</div></div></body></html>
