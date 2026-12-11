@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI知识｜M8-4 从试点到规模化：试点惊艳，一扩就熄火，缺的往往不是模型｜7/9</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:22px;margin:8px 0 4px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:18px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+h2{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--card)}
+.rel{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.note{margin-top:20px;color:var(--ink2);font-size:13px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<div class="meta">12月12日 · AI 知识</div>
+<h1>AI知识｜M8-4 从试点到规模化：试点惊艳，一扩就熄火，缺的往往不是模型｜7/9</h1>
+<div class="lead">挑活、建考卷、算账，前三关走完了。这期是第四关：试点明明跑通了，为什么一推到全公司就熄火。拦住项目的，多半不是技术难题，是这一关。</div>
+
+<h2>一句话结论</h2>
+<p>试点证明的是"技术能做"，规模化考的是"组织能接"。同一套东西原样复制过去，多数会死——因为人会换、数据会脏、盯着的人会走、流程要跨部门，变量全变了。</p>
+
+<h2>是什么：不是大小之分，是物种之分</h2>
+<table>
+<tr><th>维度</th><th>试点</th><th>规模化</th></tr>
+<tr><td>用的人</td><td>5~10 人小分队，都想试</td><td>几十到几百人，含最不情愿的那批</td></tr>
+<tr><td>数据</td><td>清洗过、挑好的</td><td>真实的、缺字段的、口径互相打架的</td></tr>
+<tr><td>有人盯吗</td><td>天天有人看结果，随手补锅</td><td>没人盯，错了三天才发现</td></tr>
+<tr><td>算成功吗</td><td>一次演示很惊艳</td><td>连续三个月稳跑，出问题能定位</td></tr>
+</table>
+<blockquote>MIT NANDA 报告里那条漏斗很扎心：企业级 AI 系统，60% 的组织评估过，20% 走到试点，只有 5% 真正进了生产。</blockquote>
+
+<h2>为什么重要：95% 和 39% 这两个数</h2>
+<p><strong>MIT NANDA《The GenAI Divide: State of AI in Business 2025》</strong>（2025 年 7 月发布）：梳理 300 多个公开案例、访谈 52 家机构、153 位高管，企业已投入 300 亿~400 亿美元，结果 95% 的组织拿不到可衡量的财务回报。报告把病根归到"学习"而不是模型质量——系统不保留反馈、不适应具体场景、跟日常流程对不上。</p>
+<p><strong>麦肯锡《The state of AI in 2025》</strong>（2025 年 11 月 5 日，105 个国家 1993 份问卷）：88% 的组织至少一个职能在用 AI，但约三分之二还没开始规模化；只有 39% 说 AI 带来了企业层面的 EBIT 影响。两份报告样本和口径不同，数值不能相减，但指向同一件事：卡在"试点之后"。</p>
+<p><strong>Gartner</strong>（2025 年 6 月 25 日新闻稿）：到 2027 年底，超过 40% 的智能体项目会被取消，理由是成本持续攀升、商业价值不清、风险控制不足。注意它说的是"被取消"，不是"技术失败"——取消是人的决定，不是模型的错。</p>
+
+<h2>三个卡点，就这三类</h2>
+<ol>
+<li><strong>流程脆</strong>：试点期靠人肉补锅。小王每天手工把 AI 输出贴进表格，演示时看不出来；扩到 200 人后，小王一个人补不过来，流程当场断。</li>
+<li><strong>不学习</strong>：同一个错，反馈没回流、提示词没改，它一年犯 300 次，人越用越不敢用。</li>
+<li><strong>不咬合</strong>：AI 给的建议跟现有系统、审批权责、考核指标不咬合。人不照它做，它等于没上线。</li>
+</ol>
+
+<h2>怎么用：三步</h2>
+<ol>
+<li><strong>试点就按最烂条件跑</strong>：用真实脏数据、把最难配合的部门拉进来、故意让负责人休假一周。崩了是好事——现在崩比上线崩便宜。</li>
+<li><strong>把"人肉补锅"写成清单，逐条消灭</strong>：试点期每一次人工干预记一行。记满 20 条，你手上就有了规模化的施工图；不能自动化的写进 SOP 并算进人力预算，别装作不存在。</li>
+<li><strong>扩一条端到端流程，别扩一个部门</strong>：比如"接单到交付"整条线，人、权限、考核一起改。MIT 报告里跑出来的成功买家有个共同点：要求按自己的流程定制，按业务结果验收，不看软件跑分。</li>
+</ol>
+<p><strong>生活比方</strong>：试点是你在家拿小锅试新菜谱，边尝边调，当然好吃。规模化是开饭馆——同一份菜谱，火候、出菜速度、采购、洗碗全变了，200 桌同时点，没人有空尝一口再改。</p>
+
+<h2>今天就能用：一张"人肉补锅清单"</h2>
+<p>接下来 5 个工作日，只要出现下面任一情况，立刻记一行：① 手动改了 AI 的输出；② 手动把结果搬进另一个系统；③ 催人确认；④ 替它填它填不了的字段。</p>
+<p>表格三列：<strong>时间 / 我干了什么 / 为什么非我不可</strong>。周五统计：</p>
+<ul>
+<li>同一个动作出现 <strong>≥3 次</strong> → 头号自动化候选，或者直接砍掉这一步；</li>
+<li>单个动作 <strong>&gt;10 次</strong> → 这个场景还没到规模化的时候，先别扩；</li>
+<li>5 天一行都没记 → 恭喜，这个场景是真能扩的。</li>
+</ul>
+
+<h2>政策/行业动态</h2>
+<p><strong>本期无新增可靠动态</strong>：检索至 2026 年 12 月 12 日，未取得 12 月 11 日之后新发布的政策原文，不拿旧背景充数。</p>
+<p>补记一条上期未涉及、与本主题直接相关的文件（非"新增动态"，仅为背景更新）：自然资源部、国家发展改革委联合印发《关于"人工智能+自然资源"的实施意见》，2026 年 12 月 8 日印发，《光明日报》12 月 9 日报道。文件布局"5 大领域中试平台 + 8 类 30 个重点场景 + 1 个智能基础底座"，明确打通"研发—中试—应用"闭环。对从业者的意味：官方把"中试"单列成一层，等于承认试点和规模化之间需要一段专门的过渡带，不是复制粘贴。</p>
+
+<h2>下期预告</h2>
+<p><strong>M8-5 买还是自己搭：采购、自建、改流程，三条路先算三笔账｜8/9</strong></p>
+
+<div class="rel">相关延伸：M8-3 成本账与ROI（6/9）告诉你钱花在哪；M8-2 效果评估（5/9）给你那把尺子；M5-6 工作流编排（14/32）是把补锅动作变成固定流水线的手艺。三张连起来看，正好是一条"扩不扩"的完整判断链。</div>
+<div class="note">来源说明：① MIT NANDA《The GenAI Divide: State of AI in Business 2025》，2025 年 7 月，报告全文 PDF（第三方站点转载）：https://www.artificialintelligence-news.com/wp-content/uploads/2025/08/ai_report_2025.pdf ；香港科技大学商学院 2025 年 9 月中文解读：https://bm.hkust.edu.hk/zh-cn/school-in-media/2025/09/ai-boosts-employees-efficiency-not-profits-chinese-version-only 。② 麦肯锡《The state of AI in 2025: Agents, innovation, and transformation》，2025 年 11 月 5 日：https://www.mckinsey.com/StateofAIReport （PDF：https://www.mckinsey.com/~/media/mckinsey/business%20functions/quantumblack/our%20insights/the%20state%20of%20ai/november%202025/the-state-of-ai-in-2025.pdf ）。③ Gartner 新闻稿《Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027》，2025 年 6 月 25 日：https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027 。④ 《光明日报》2026 年 12 月 9 日 10 版《两部门联合发文——推动自然资源智能化升级》：https://tech.gmw.cn/2026-12/09/content_39145279.htm 。口径提示：MIT 与麦肯锡样本、定义不同，百分比不可直接互证或相减；Gartner 数字为预测而非实测。本卡无未标注来源的数据。</div>
+</body>
+</html>
