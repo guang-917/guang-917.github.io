@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>延伸问题</title>
+<style>
+:root{--bg:#0e1117;--card:#161b22;--fg:#e6edf3;--muted:#9aa7b4;--accent:#e3b341;--line:#30363d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:19px;color:var(--accent);margin:0 0 14px}
+.q{background:var(--card);border-left:3px solid var(--accent);padding:12px 14px;border-radius:6px;font-size:15px;margin-bottom:16px}
+p{font-size:14.5px;margin:10px 0}strong{color:#fff}
+.meta{color:var(--muted);font-size:12.5px;margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+</style></head><body><div class="wrap">
+<h1>可下钻问题 · 因蒙 vs 金博尔</h1>
+<div class="q">为什么因蒙和金博尔的两套建仓方法，考题总爱把它们的建模方法对调？</div>
+<p><strong>为什么值得弄清</strong>：这是本章最高频考点，分清“规范化关系模型 vs 多维星型”，能直接拿下不止一道选择题。</p>
+<p>回到那座中央大仓：两位总设计师的分歧，本质是<strong>“先建标准大仓再分集市”还是“先搭集市再用一致性维度拼起来”</strong>。教材里，因蒙给的定义是一句“面向主题的、集成的、随时间变化的、相对稳定的、用于支持管理决策的数据集合”，配的是<strong>规范化的关系模型</strong>；金博尔给的是“专为查询和分析定制的业务数据副本”，配的是<strong>多维星型模型（事实表+维度表）</strong>。</p>
+<p>考试最爱玩的一招，就是把这两套<strong>建模方法对调</strong>：题干说“多维数据仓库”，选项却写“按实体关系模型的规范化要求组织”——那就是错的，那是因蒙的路子。反过来，问“因蒙方法的主要特点”，正确项是“标准化的关系模型”，不是星型。记一句口诀就能防串：<strong>因蒙规范、金博尔星</strong>。</p>
+<p>还有第二个连环坑：教材说金博尔的多维仓库“相较于因蒙更具扩展性”。要是题干问“谁的扩展性更好”，别惯性选因蒙。</p>
+<div class="meta">本问题来自本期第 1 张教材卡（复盘1/共2，第11章），对应考点“因蒙 vs 金博尔”。概念依据：教材底稿 p287–p290。</div>
+</div></body></html>
