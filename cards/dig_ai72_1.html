@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>什么时候该上微调？</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;padding:22px 16px 60px}
+h1{font-size:20px;margin:6px 0 14px;line-height:1.5}
+.meta{color:var(--ink2);font-size:12px;margin-bottom:18px}
+h2{font-size:16px;margin:24px 0 8px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:8px 0;font-size:15px}
+.hl{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px}
+.note{margin-top:22px;color:var(--ink2);font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="meta">AI 知识 · 深挖 · 来自 8/9 M8-5 数据飞轮</div>
+<h1>优化提示词+知识库，和真正微调一个模型，什么时候该上微调？</h1>
+
+<p>一句话：<strong>能被“说清楚”和“查得到”解决的，就别微调；微调只解决“说不清、塞不下、改不动”的那部分。</strong>微调贵、慢、还要持续维护，应该是最后一步，不是第一步。</p>
+
+<div class="hl">判断顺序：先提示词 → 再检索/知识库 → 最后才微调。三关逐一试，前一关解决了就停，别越级。</div>
+
+<h2>第一关：提示词能解决吗</h2>
+<p>如果问题出在“输出格式不对、语气不对、步骤漏了、没给例子”，把要求写进提示词、补几个示例（few-shot）通常就够。这类问题占日常抱怨的大头，成本几乎为零。</p>
+
+<h2>第二关：知识库/检索能解决吗</h2>
+<p>如果问题出在“它不知道我们公司的规定、产品、最新数据”，那是缺知识，不是缺脑子。把相关资料切块放进向量库让它现查（也就是 RAG），比把知识硬塞进模型权重更快、更容易更新——改一份文档只要几秒，重新微调一次要几小时甚至几天。</p>
+
+<h2>什么信号说明该上微调了</h2>
+<ul>
+<li><strong>风格/行为反复调仍不稳定</strong>：例如要求“永远先给结论再给依据”，提示词写了仍时不时违反，微调能把这种固定行为“焊”进模型。</li>
+<li><strong>提示词越写越长，挤占真正要处理的内容</strong>：示例塞到几十条，上下文窗口被吃掉，推理又慢又贵，可把这批示例“压缩”进微调。</li>
+<li><strong>大量同类专用任务</strong>：格式高度固定、样本成千上万（如特定工单分类、专业术语翻译），微调的规模化收益才划得来。</li>
+<li><strong>延迟/成本到瓶颈</strong>：微调后的小模型能顶替大模型，单次更快更便宜。</li>
+</ul>
+
+<h2>反过来，这些情况别急着微调</h2>
+<p>事实性知识会频繁变动（价格、政策、库存）——这类内容微调进去很快过期，还改不动，老老实实走检索。样本少、质量参差——微调只会把坏习惯也学进去。</p>
+
+<div class="hl">实操顺序：把每一次“纠错”先存成数据 → 攒够几十到几百条 → 先用提示词+RAG 跑一轮 → 仍不达标、且属于上面四类信号，再拿这批数据做微调。这样微调是一次“升级”，而不是一场赌博。</div>
+
+<div class="note">说明：本页为一般性方法介绍。“示例压缩进微调”“微调固化风格”等属业界通行做法；具体成本与收益需按你的模型、数据量和场景实测。来源：RAG 与微调的适用边界为通用工程共识；行业背景见本期主卡来源说明。</div>
+</body>
+</html>
