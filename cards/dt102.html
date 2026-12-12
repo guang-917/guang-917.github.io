@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDGA｜第11章 数据仓库和商务智能｜复盘1/共2 · 公司建中央大仓：定义·因蒙vs金博尔·6特征·ODS30~90·星型总线·OLAP五招·三方案累积</title>
+<style>
+:root{--bg:#0e1117;--card:#161b22;--fg:#e6edf3;--muted:#9aa7b4;--accent:#e3b341;--line:#30363d;--quote:#7ee787}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:680px;margin:0 auto;padding:22px 18px 60px}
+.meta{color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+h1{font-size:21px;line-height:1.4;margin:0 0 14px;color:#fff}
+.lead{background:var(--card);border-left:3px solid var(--accent);padding:12px 14px;border-radius:6px;color:#cdd6df;font-size:14.5px;margin-bottom:22px}
+.sec{margin-bottom:18px}
+h3{font-size:16px;color:var(--accent);margin:18px 0 8px}
+p{margin:8px 0;font-size:14.5px}
+strong{color:#fff}
+.quote{color:var(--quote)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+td{border:1px solid var(--line);padding:7px 9px;vertical-align:top}
+tr td:first-child{color:var(--accent);white-space:nowrap}
+ul{padding-left:20px;font-size:14px;color:#cdd6df}
+.src{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px}
+.src a{color:var(--quote);word-break:break-all}
+</style></head><body><div class="wrap">
+<div class="meta">CDGA 备考 · 12月13日（2026-12-13）· 复盘1/共2 · 第11章 数据治理与分析方向</div>
+<h1>CDGA｜第11章 数据仓库和商务智能｜复盘1/共2 · 公司建中央大仓：定义·因蒙vs金博尔·6特征·ODS30~90·星型总线·OLAP五招·三方案累积</h1>
+<div class="lead">想象公司原来每个门店各记各的账，老板看总账得挨个打电话，于是建一座中央大仓统一存货、摆上统一货架，店长随时来看报表做决策。这一张抓仓库/BI 是啥、因蒙与金博尔怎么吵、哪些数字和货架名最容易考。你以为仓库只是“把数据堆一起”，其实讲究主题、集成、随时间变化、相对稳定。</div>
+<div class="sec"><p>本张对应教材 p284–p311（复盘聚焦 p284–p295、p304–p305）</p>
+
+<p><strong>开场｜公司建一座中央大仓</strong></p>
+<p>原来每个门店各记各的账，老板看总账得挨个打电话，于是建一座中央大仓统一存货、摆上统一货架，店长随时来看报表做决策。这一张解决：仓库/BI 是啥、因蒙和金博尔怎么吵、哪些数字和货架名最容易考。你以为仓库只是“把数据堆一起”，其实讲究主题、集成、随时间变化、相对稳定。</p></div>
+<div class="sec"><p><strong>1｜仓库和 BI，一句话说清</strong></p>
+<p><strong>人话</strong>：中央大仓=统一存货的地方；BI（商务智能）有两层——既是“看数据找机会的分析方法”，又是“支撑分析的工具箱（查询、报表、仪表盘）”。</p>
+<p><strong>教材原话</strong>（p284）：<span class="quote">「规划、实施和管理一个集成的数据系统，以支持从事报告、查询和分析的知识工作者。」</span></p>
+<p><strong>坑</strong>：问“BI 双重含义”，干扰项爱说成“只是做报表”或“就是数据仓库”。</p></div>
+<div class="sec"><p><strong>2｜因蒙 vs 金博尔（本章最高频）</strong></p>
+<p><strong>人话</strong>：两个总设计师吵架：因蒙要“先建大而全的标准仓，再往下分店”；金博尔要“先按门店搭小集市，再用一致性维度串起来”。</p>
+<p><strong>教材原话</strong>（p287）：因蒙——<span class="quote">「一个面向主题的、集成的、随时间变化的、相对稳定的、用于支持管理决策过程的数据集合」</span>；金博尔——<span class="quote">「专为查询和分析定制的业务数据副本」</span>。</p>
+<p><strong>坑</strong>：建模方法对调就错——因蒙用<strong>规范化关系模型</strong>，金博尔用<strong>多维（星型）模型</strong>。你以为“更具扩展性”指因蒙，其实教材说金博尔<span class="quote">「相较于比尔·因蒙的数据仓库更具扩展性」</span>。</p></div>
+<div class="sec"><p><strong>3｜大仓的 6 条规矩</strong></p>
+<p><strong>人话</strong>：按品类摆（面向主题）、标签统一（集成）、每批标日期（随时间变化）、只往后追加（相对稳定）、整箱加拆包（明细+汇总）、留着老账（反映历史）。</p>
+<p><strong>教材原话</strong>（p287–288）：面向主题、集成的、随时间变化的、相对稳定的、包含明细数据和汇总数据、反映历史变化的。</p>
+<p><strong>坑</strong>：“相对稳定”≠永不改，原话是<span class="quote">「新数据会加到旧数据的后面」</span>。</p></div>
+<div class="sec"><p><strong>4｜近期的货放 ODS，老账进仓</strong></p>
+<p><strong>人话</strong>：ODS（操作型数据存储）是“近期周转区”，只放最近几十天的热货；大仓才放多年老账。</p>
+<p><strong>教材原话</strong>（p288）：<span class="quote">「操作型数据存储通常包含当前或近期的（30~90 天）数据，而数据仓库则包含历史（通常是很多年的）数据」</span>。</p>
+<p><strong>坑</strong>：数字爱被偷改，记住 <strong>30~90 天</strong>；还有连环坑——OpDM（操作型数据集市）<strong>直接从 ODS 取数，不从数据仓库取</strong>。</p></div>
+<div class="sec"><p><strong>5｜星型货架与数据总线</strong></p>
+<p><strong>人话</strong>：中间一张“事实表”（卖了多少件这类数字），四周一圈“维度表”（日期、产品、店铺这些描述），远看像颗星。多个集市靠“数据总线”共用同一套维度才能拼整。</p>
+<p><strong>教材原话</strong>（p289–290）：事实表含定量数据、维度表存描述性属性，<span class="quote">「形状类似星星，因此被称为“星型模型”」</span>；<span class="quote">「多个事实表通过“数据总线”共享公共维度或一致性维度」</span>。</p>
+<p><strong>坑</strong>：问“事实表+什么表”，答<strong>维度表</strong>，不是数据表/关联表。</p></div>
+<div class="sec"><p><strong>6｜OLAP 看报表五招</strong></p>
+<p><strong>人话</strong>：像转魔方——切一片（某年）叫切片，切一块（某年+地区）叫切块，往细里翻是向下钻取、往粗里收是上卷，行列调头是旋转。</p>
+<p><strong>教材原话</strong>（p304–305）：切片、切块、向下/向上钻取、上卷、旋转。</p>
+<p><strong>坑</strong>：爱塞个“剖析（Profiling）”问“不属于哪个”——剖析是数据质量工具，不是 OLAP 操作。</p></div>
+<div class="sec"><p><strong>7｜准实时三方案，数据堆在哪</strong></p>
+<p><strong>人话</strong>：想更新快有三条路，区别就在“数据先攒哪”：微批在<strong>源端</strong>攒够就送，消息队列在<strong>总线</strong>上堆、订阅方慢慢取，流式在<strong>目标端</strong>收进缓冲区排队。</p>
+<p><strong>教材原话</strong>（p294–295）：微批——源端累积；消息队列——总线累积；流式处理——目标累积。</p>
+<p><strong>坑</strong>：就考“在哪累积”，把三者位置对调即错。</p></div>
+<div class="sec"><h3>易混对比表</h3>
+<table><tbody>
+<tr><td>容易串的概念</td><td>一句话分清</td></tr>
+<tr><td>因蒙 / 金博尔</td><td>规范化关系模型、大而全 vs 多维星型、集市+总线</td></tr>
+<tr><td>事实表 / 维度表</td><td>卖了多少（定量） vs 日期产品店铺（描述）</td></tr>
+<tr><td>微批 / 消息队列 / 流式</td><td>源端攒 vs 总线攒 vs 目标攒</td></tr>
+<tr><td>ODS / 数据仓库</td><td>近 30~90 天 vs 很多年老账</td></tr>
+</tbody></table></div>
+<div class="sec"><p><strong>考试怎么考</strong>：高频是“两大流派特点”“星型组成”“OLAP 不属于哪个”“30~90 天”“数据在哪累积”。正确项抓“规范化/多维”“事实+维度”“切片切块钻上卷旋转”“30~90”“源端/总线/目标”；干扰项爱对调建模方法、把剖析塞进 OLAP、说 OpDM 从仓库取数。</p></div>
+<div class="sec"><h3>本卡真题自测</h3>
+
+<p><strong>第 1 题（题号 c11-020）</strong>：多维模型通常称为星型模型，由事实表和什么表组成？</p>
+<p>A. 数据表 B. 维度表 C. 描述表 D. 关联表</p>
+<p>答案：B　解析：p296（题库解析仅标页码；对应本卡考点5——星型=事实表+维度表，事实表存定量、维度表存描述）</p>
+
+<p><strong>第 2 题（题号 c11-031）</strong>：OLAP 工具和 Cube 的价值是，通过将数据内容予分析师的心理模型对齐，减少混淆和错误解释。常见的 OLAP 操作不包括</p>
+<p>A. 切片（Slice） B. 切块（Dice） C. 向上卷积（Roll-up） D. 剖析（Profiling）</p>
+<p>答案：D　解析：题库未给解析（对应本卡考点6——OLAP 五操作是切片、切块、钻取、上卷、旋转；剖析属数据质量工具）</p></div>
+<div class="sec"><p><strong>口诀</strong>：主题集成随时间、相对稳定留历史；因蒙规范金博尔星，事实加维度成星型；切片切块钻上卷转，剖析不算 OLAP。</p>
+
+<p><strong>覆盖自检</strong></p>
+<p>本张覆盖考点：定义与 BI 双重含义、两大流派、6 特征、ODS 30~90 天、星型与数据总线、OLAP 五操作、三种累积方案（共 7 个）。</p>
+<p>本章剩余考点：6 个活动与三条开发主线、BI 工具三类、度量三类、5 个关键成功因素（二轮卡已覆盖）。</p></div>
+<div class="sec"><h3>本周串联（周日）</h3>
+<p>本周覆盖 12 个章、合计考试 <strong>62 分</strong>：底层第1章数据管理、第2章伦理；治理主线第3章数据治理、第7章数据安全；数据内容第10章主数据、第9章文档内容、第6章存储；分析线第11章数仓BI、第13章数据质量、第14章大数据；组织线第16章组织角色、第8章集成。串一句：<strong>先定治理规矩，管好数据本身，再建仓分析，用质量和安全兜底</strong>。</p></div>
+<div class="sec"><h3>本章没讲到的点</h3>
+<p>1. 数据湖与数据仓库的关系演进（p285、p291 仅提及，未展开）。</p>
+<p>2. 数据立方体物理存储与稀疏性优化细节（p304 仅一句带过）。</p>
+<p>3. 具体 BI 产品评测与选型矩阵（p302 明说很少公司自研 BI 工具，未评产品）。</p></div>
+<h3>相关延伸</h3><ul><li>CDGA｜第11章 数据仓库和商务智能｜二轮1/共1 · 公司中心大仓：两大流派·6特征·ODS·星型总线·微批消息流式</li></ul>
+<div class="src"><strong>来源说明</strong>：本卡概念、定义、原句、数字均据《DAMA 数据管理知识体系指南（原书第 2 版 修订版）》第11章教材底稿（p284–p311）逐页转录稿；题目与选项原样引自 CDGA 题库（c11 章）。底稿未展开处（数据湖演进、立方体存储、BI 产品选型）已在“本章没讲到的点”标注，未自行补写。教材底稿：<a href="https://guang-917.github.io/cdga_notes.md">cdga_notes.md</a>；题库：<a href="https://guang-917.github.io/cdga_pool.json">cdga_pool.json</a>。</div>
+</div></body></html>
