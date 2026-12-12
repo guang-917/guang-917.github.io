@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI知识｜M8-5 数据飞轮：让AI越用越准，靠的是把每次“纠错”存下来｜8/9</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:22px;margin:8px 0 4px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:18px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+h2{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--card)}
+.rel{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.note{margin-top:20px;color:var(--ink2);font-size:13px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<div class="meta">12月13日 · AI 知识</div>
+<h1>AI知识｜M8-5 数据飞轮：让AI越用越准，靠的是把每次“纠错”存下来｜8/9</h1>
+<div class="lead">一句话结论：数据飞轮解决的是“AI上线就定型、越用越笨”这个毛病——把用户每一次纠正、采纳、弃用都回收成数据，喂回系统，让它下一轮回答得更准，形成越用越准的正循环。</div>
+
+<h2>是什么</h2>
+<p>你有没有这种体验：一个 AI 工具刚上线时挺聪明，用了半年你却觉得它“没长进”——因为你改了它的答案、删了它的建议，这些纠正全被丢进垃圾桶，它一点没学到。数据飞轮就是把这个动作反过来：用户每次点赞、点踩、手动改写、直接弃用，都记成一条；定期把这些“纠错”喂回提示词、知识库或模型，让下一轮更贴你的真实业务。答案更准，人更愿意用，又产生更多数据——转起来，就是飞轮。</p>
+<blockquote>生活比方：像带一个新人。他写完你改一遍，改完告诉他为什么，下次他就少犯；你每次改完啥也不说、扔一边，他干三年还是新人。AI 不会自己长进，除非你把“为什么改”这件事喂回去。</blockquote>
+
+<h2>为什么重要</h2>
+<p>大多数企业把 AI 当软件买：装完就固定，员工嘴上抱怨“不好用”，纠正却从不回流，工具永远学不会你们公司的实际情况。MIT 旗下 NANDA 项目的《The GenAI Divide: State of AI in Business 2025》把失败根因归结为一个词——“学习落差”：问题往往不是模型不够聪明，而是这些通用工具无法从具体的工作流程里学习、适应。<sup>①</sup> 换句话说，能不能把“用”和“改”连成闭环，才是 AI 落地能不能持续见效的分水岭。这也解释了为什么有些团队同样用模型，越用越顺手，另一些就越用越想卸载。</p>
+<p>这份报告本身基于对 150 位企业高管的访谈、350 名员工的调查，以及 300 个公开 AI 部署的分析，样本量在同类研究里算扎实。<sup>②</sup> 注意：这里的关键不是让你也去做大调研，而是认一个理——没有反馈回流的 AI，本质是一次性交付的半成品，上线那天就已经开始过时。</p>
+
+<h2>怎么用（三步封顶）</h2>
+<ol>
+<li><strong>埋一个反馈入口。</strong> 在 AI 输出旁边放三个动作：“有用 / 没用 / 我改成这样”。别小看“我改成这样”——用户手动改过的那一版，就是最值钱的标注数据。</li>
+<li><strong>定一个回流节奏。</strong> 每周花 20 分钟把攒下的纠正归归类：是提示词没说清？就改提示词。是知识库缺文档？就补文档。别一上来就微调模型——那是最后一步，不是第一步。</li>
+<li><strong>盯一个会动的数。</strong> 选“采纳率”（AI 答案被原样用掉的比例）或“返工率”（人工重写多少次）。飞轮到底转没转，看这个数，别凭感觉。</li>
+</ol>
+<blockquote>再打个比方：这跟手机输入法一样。你每次纠正它的联想词，它就记住，越打越懂你；谁要是从不纠正、错了也照用，它就永远是你刚装那天的样子。</blockquote>
+
+<h2>今天就能用</h2>
+<p>今天就在你最常用的那个 AI 场景里，建一张“纠错回收表”：三列——① AI 原本给的答案；② 你改成了什么；③ 为什么改。从今天起，凡是你动手改了 AI 的地方，就填一行。攒够 20 行，按“为什么改”归类，看排第一的是哪类错误（最常见的是“没给格式”“漏了背景”“语气不对”）。把这类的要求直接写进你的提示词开头。一周后再看：同类错误是不是少了？少了，说明飞轮开始转了；没少，就说明你改错了地方，回到第②步重新归类。全程不用一行代码，一张表格就能做。</p>
+
+<h2>政策 / 行业动态</h2>
+<p>本期无新增可靠动态。检索到的几条候选——《辽宁省人工智能产业知识产权保护指引》（2026 年 11 月 23 日印发）、闲鱼《关于规范 AI 相关商品及服务的治理公告》（2026 年 12 月 11 日发布）、美国加州算力上限相关法案（TechCrunch 2026 年 12 月 12 日报道）——均在上期（2026 年 12 月 12 日）推送时点当天或之前，按“只报上期之后真正新增”的规则不列为新增动态。</p>
+
+<h2>下期预告</h2>
+<p><strong>M8-6 组织与流程再造：AI 是不是真省事，看岗位和流程有没有跟着改。</strong>工具装上不算落地，人和活儿没重排，AI 就只是多了一个要维护的系统。</p>
+
+<div class="rel">相关延伸：M8-4 从试点到规模化——把项目推到全公司后，靠什么让它持续不熄火；本期 M8-5 接着讲“上线之后如何让 AI 越用越准”。想深挖“什么时候该上微调”，见配套的卡片下钻问题。</div>
+<div class="note">来源说明：① “学习落差”结论——财联社《英伟达等AI股昨夜缘何大跌？这篇麻省理工报告成为一大“元凶”！》2025-08-20（https://m.cls.cn/detail/2120393）；香港科技大学商学院《AI提升员工效率未惠及企业之谜》2025-09-22。② 调研样本量（150位高管／350名员工／300个部署）——财联社同上报道，香港经济日报2025-08（https://inews.hket.com/article/3997804/）亦有一致表述。政策核查来源：辽宁省知识产权局官网、21财经、TechCrunch（均如上文列明日期）。“纠错回收表”“输入法比方”为通用方法举例，属一般性介绍。本期知识点正文为方法性介绍，未使用未经核实的具体数据。</div>
+</body>
+</html>
