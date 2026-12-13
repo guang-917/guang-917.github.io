@@ -1,6 +1,24 @@
 {
   "cards": [
     {
+      "id": "cc19",
+      "ch": "ccaa",
+      "ccseq": 1004,
+      "title": "CCAA｜本周速览 · 第 4 周",
+      "date": "2026-12-13",
+      "date2": "12月13日",
+      "read": false,
+      "star": false,
+      "sum": "",
+      "tags": [],
+      "lead": "",
+      "body": [],
+      "rel": [],
+      "level": "汇总",
+      "point": "本周汇总",
+      "link": "cards/cc19.html"
+    },
+    {
       "id": "cc18",
       "ch": "ccaa",
       "ccseq": 66,
