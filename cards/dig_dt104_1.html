@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>为什么分布式元数据架构“总是最新”，却还是怕源系统宕机？</title><style>
+:root{--bg:#0e1117;--card:#161b22;--fg:#e6edf3;--muted:#9aa7b4;--accent:#e3b341;--line:#30363d;--quote:#7ee787}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78}
+.wrap{max-width:680px;margin:0 auto;padding:22px 18px 60px}.meta{color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+h1{font-size:21px;line-height:1.42;margin:0 0 14px;color:#fff}.lead{background:var(--card);border-left:3px solid var(--accent);padding:12px 14px;border-radius:6px;color:#cdd6df;font-size:14.5px;margin-bottom:22px;white-space:pre-line}
+.sec{margin-bottom:18px}h2{font-size:16px;color:var(--accent);margin:18px 0 8px}h3{font-size:15px;color:var(--accent);margin:16px 0 8px}p{margin:8px 0;font-size:14.5px}strong{color:#fff}.quote{color:var(--quote)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}td,th{border:1px solid var(--line);padding:7px 9px;vertical-align:top}tr td:first-child{color:var(--accent);white-space:nowrap}th{background:#1f2630;color:#fff}
+ul,ol{padding-left:20px;font-size:14px;color:#cdd6df}.src{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px}.src a{color:var(--quote);word-break:break-all}
+.rel{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13px}.rel a{color:var(--quote)}
+</style></head><body><div class="wrap">
+<div class="meta">CDGA · 下钻问题 · 2026-12-14</div><h1>为什么分布式元数据架构“总是最新”，却还是怕源系统宕机？</h1>
+<div class="lead">把这张卡最容易混的一点，再往下挖一层。</div><p>把分布式元数据架构想成图书馆总台：它不自己存一套目录副本，而是你查什么，就实时问对应分馆。好处是分馆刚改了馆藏，你立刻能看到；坏处也正在这里——分馆系统一旦停机，总台没法替你回答。</p><p>教材因此把“元数据始终尽可能保持最新且有效”和“源系统不可用则查询能力直接受影响”放在同一页。这两句不矛盾：前者说的是数据新鲜度，后者说的是服务可用性。</p><p>选择题里，“快速进行元数据检索”通常属于集中式，因为副本就在本地；“减少批处理、无须复制或同步”属于分布式；“并不提高系统可用性”属于混合式。判断时先问自己：它是在追求新、快，还是稳？</p>
+<div class="src">概念与页码依据教材底稿：<a href="https://guang-917.github.io/cdga_notes.md">cdga_notes.md</a>。本页仅作延伸解释，不替代教材卡。</div>
+</div></body></html>
