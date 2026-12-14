@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>“每个属性只在一个位置出现”的规范化，为什么建库时反而要刻意做逆规范化？</title><style>:root{--bg:#0e1117;--card:#161b22;--fg:#e6edf3;--muted:#9aa7b4;--accent:#e3b341;--line:#30363d;--quote:#7ee787}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.78}
+.wrap{max-width:680px;margin:0 auto;padding:22px 18px 60px}.meta{color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+h1{font-size:21px;line-height:1.42;margin:0 0 14px;color:#fff}.lead{background:var(--card);border-left:3px solid var(--accent);padding:12px 14px;border-radius:6px;color:#cdd6df;font-size:14.5px;margin-bottom:22px;white-space:pre-line}
+.sec{margin-bottom:18px}h2{font-size:16px;color:var(--accent);margin:18px 0 8px}h3{font-size:15px;color:var(--accent);margin:16px 0 8px}p{margin:8px 0;font-size:14.5px}strong{color:#fff}.quote{color:var(--quote)}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}td,th{border:1px solid var(--line);padding:7px 9px;vertical-align:top}tr td:first-child{color:var(--accent);white-space:nowrap}th{background:#1f2630;color:#fff}
+ul,ol{padding-left:20px;font-size:14px;color:#cdd6df}.src{margin-top:30px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:12.5px}.src a{color:var(--quote);word-break:break-all}
+.rel{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13px}.rel a{color:var(--quote)}</style></head><body><div class="wrap">
+<div class="meta">CDGA · 下钻问题 · 2026-12-15</div><h1>“每个属性只在一个位置出现”的规范化，为什么建库时反而要刻意做逆规范化？</h1>
+<div class="lead">把这张卡最容易混的一点，再往下挖一层。</div>
+<p>规范化的目标很朴素：让每个属性只在一个位置出现，消除冗余和冗余带来的不一致。从 1NF 到 5NF，每一步都是在拆：1NF 消除重复组、加有效主键；2NF 让主键最小、属性依赖完整主键；3NF 不留隐藏主键、属性不依赖键之外；BCNF 治重叠的复合候选键；4NF 把多对多拆成对；5NF 把实体间依赖拆成基本对。一般做到 3NF 就够。</p>
+<p>但规范化会让表拆得很碎，查询时得把好几张表连起来。工程上有时故意反过来：把已经规范化的实体转成带冗余的物理表，这叫逆规范化。理由有四个——避免运行时的连接成本；做更小的预筛选副本减少全表扫描；预先计算并存储高成本结果避免资源竞争；提高安全性（多视图或副本）。文档数据库里这叫“嵌入”，维度建模里叫“折叠/合并”。</p>
+<p>所以别把两者当成对立：规范化是设计原则，管的是数据不重复；逆规范化是物理层的取舍，管的是性能与安全。考试问“哪种做法不属于逆规范化”，见“加索引”“删除外键”就更像是物理手段而非四条理由之一。</p>
+<div class="src">概念与页码依据教材底稿：<a href="https://guang-917.github.io/cdga_notes.md">cdga_notes.md</a>（第5章 p105–p106，已回核原页）。本页仅作延伸解释，不替代教材卡。</div>
+</div></body></html>
