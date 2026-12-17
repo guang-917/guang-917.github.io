@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下钻：数据仓库 / 数据集市 / ODS 的取数关系</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#0f1115;color:#e6e8ee;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:24px 18px 60px}h1{font-size:20px;color:#f2f4f8}p,li{font-size:15px}li{margin:8px 0}.k{color:#7fb0ff;font-weight:600}
+</style></head><body><div class="wrap">
+<h1>数据仓库 / 数据集市 / ODS：到底谁从谁取数？</h1>
+<p>用'中央大仓'那套说法：ODS 是门口的<strong>近期货周转区</strong>，数据仓库是<strong>多年历史的大仓</strong>，数据集市是某部门自己开的<strong>主题展示柜</strong>。</p>
+<ul>
+<li><span class="k">ODS 时效（p288 原句）：</span>'操作型数据存储通常包含当前或近期的（30~90 天）数据，而数据仓库则包含历史（通常是很多年的）数据'。</li>
+<li><span class="k">OpDM 取数（p288）：</span>操作型数据集市<strong>直接从 ODS 获取数据，而非数据仓库</strong>，含当前或近期数据、内容经常变化——选择题最爱挖的坑（c11-033）。</li>
+<li><span class="k">数据流方向（p288 原句）：</span>'这种数据流动通常是单向的'；不合格数据'会被拒绝进入数据仓库'，理想情况先在源系统更正再重新加载。</li>
+<li><span class="k">数据集市（p299）：</span>一种数据存储，面向特定主题域，通常是数据仓库环境的展示层——它<strong>不等于</strong>数据仓库（c11-065）。</li>
+<li><span class="k">经典三层（题库口径）：</span>ODS → DW → DM；DWD 不属于经典三层（c11-012）。</li>
+</ul>
+<p><span class="k">一句话记：</span>ODS 放近的（30~90 天），大仓放老的（很多年），集市是主题展示柜；OpDM 抄 ODS 近路，不进大仓。</p>
+<p style="color:#9aa3b2;font-size:13px">本页考点出自教材底稿第11章 p288、p299 及 cdga_pool.json 第11章题库（c11-012 / c11-025 / c11-033 / c11-065）。</p>
+</div></body></html>
