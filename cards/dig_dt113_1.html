@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下钻：业务 / 技术 / 操作元数据怎么分清</title>
+<style>
+:root{color-scheme:dark}body{margin:0;background:#0f1115;color:#e6e8ee;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:24px 18px 60px}h1{font-size:20px;color:#f2f4f8}p,li{font-size:15px}li{margin:8px 0}.k{color:#7fb0ff;font-weight:600}
+</style></head><body><div class="wrap">
+<h1>业务 / 技术 / 操作元数据：考场上怎么一眼分清？</h1>
+<p>还用图书馆卡片比喻：<strong>业务元数据</strong>写卡片上的'这本书讲什么'，<strong>技术元数据</strong>写'放在哪个书架、第几格'，<strong>操作元数据</strong>写'今天被借了几次、什么时候整理的'。</p>
+<ul>
+<li><span class="k">业务元数据：</span>关注数据内容和状态、含治理信息。字段定义、业务规则、数据模型、数据标准、血缘、安全隐私级别、数据所有者。例：数据标准、有效值约束、数据安全隐私级别（c12-022/027）。</li>
+<li><span class="k">技术元数据：</span>技术细节、存储系统、系统间流转。物理表名和字段名、字段属性、ETL作业、源到目标映射、文件格式模式、恢复备份规则。例：物理表名/字段名、文件格式模式定义、ETL作业详情（c12-013/006/024）。</li>
+<li><span class="k">操作元数据：</span>处理和访问的细节。作业执行日志、错误日志、访问频率与执行时间、SLA、补丁版本、备份保留、共享协议。例：批处理程序执行日志、数据共享协议、恢复备份规则（c12-045/018/047）。</li>
+</ul>
+<p><span class="k">你以为按'用法'分？其实教材说（p317）：</span>'最好是依据元数据的生成方式而非其用法看待元数据分类'。技术人员也会用业务元数据，别凭谁在用去判断。</p>
+<p><span class="k">一句话记：</span>业务讲含义、技术讲存放、操作讲运行；拿不准看'生成方式'。</p>
+<p style="color:#9aa3b2;font-size:13px">本页考点出自教材底稿第12章 p317–p325 及 cdga_pool.json 第12章题库。</p>
+</div></body></html>
