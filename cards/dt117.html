@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDGA｜第14章 大数据和数据科学｜复盘</title>
+<style>
+  :root{--bg:#0f1419;--card:#1a2129;--fg:#e6edf3;--muted:#8b98a5;--accent:#58a6ff;--line:#2a3441;--warn:#e3b341;--hl:#3fb950;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;}
+  .wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px;}
+  .meta{color:var(--muted);font-size:13px;letter-spacing:.3px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;}
+  h1{font-size:21px;line-height:1.4;margin:0 0 6px;}
+  .lead{color:var(--accent);font-size:15px;margin:0 0 24px;border-left:3px solid var(--accent);padding-left:12px;}
+  h2{font-size:16px;color:var(--warn);margin:26px 0 10px;}
+  .pt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;}
+  .pt b{color:var(--hl);}
+  .q{background:#161d24;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0;font-size:14.5px;}
+  .q .ans{color:var(--hl);margin-top:8px;}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;}
+  th{background:var(--card);color:var(--accent);}
+  .kou{background:rgba(63,185,80,.08);border:1px solid var(--hl);border-radius:10px;padding:12px 16px;margin:16px 0;color:var(--hl);}
+  .src{color:var(--muted);font-size:12.5px;margin-top:32px;border-top:1px solid var(--line);padding-top:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta">CDGA 备考 · 教材卡复盘 · 2026-12-20（周日） · 第14章 4 分</div>
+  <h1>CDGA｜第14章 大数据和数据科学｜复盘1/共1<br><span style="font-size:15px;color:var(--muted)">开一家猜口味的餐厅：把没讲透的几件工具活儿补齐</span></h1>
+  <p class="lead">本张对应教材 p382–p410。一轮讲了后视镜/前挡风、6V、ETL/ELT、数据湖，这次专挑没讲透的工具活儿——数据挖掘五技术、MapReduce、SBA、过拟合，还有和你关心的匿名化特别相关的“数据重组风险”。</p>
+
+  <div class="pt"><b>贯穿比喻｜开一家猜口味的餐厅</b><br>把大数据项目想成开餐厅：不是翻旧菜单（那是传统 BI），而是从点单、评论、天气一堆数据里猜顾客明年想吃什么。这一张补的是从原料到上桌中间的工具活儿——怎么找规律、怎么流水线备料、厨房怎么分三层、怎么防止“把一位顾客的怪口味当全店规律”、怎么防止拼数据泄露客人隐私。</div>
+
+  <div class="pt"><b>考点1｜传统BI vs 数据科学：后视镜 vs 前挡风</b><br>① 人话：翻旧账看“发生了啥、为啥”是后视镜；猜“接下来该怎么做”是前挡风加导航。② 原话（p385 表14-1）：传统数据仓库/商务智能“基于历史发生了什么事，为什么会发生”；数据科学“基于场景，为了实现目标，人们应该怎么做”。③ 坑：把数据科学说成“更高级的报表”就错——它答的是“该怎么做”。</div>
+
+  <div class="pt"><b>考点2｜数据挖掘五技术：找规律的五种工具</b><br>① 人话：看数据长啥样（剖析）、抓关键（降维）、啤酒配尿布（关联）、把顾客分群（聚类）、把复杂口味画成平面图（自组织映射）。② 原话（p391）：数据剖析（Profiling）、数据降维（Data Reduction）、关联分析（Association，频繁项集、规则发现、推荐系统）、聚类分析（Clustering，客户细分）、自组织映射（Self-organizing Maps，又称科霍宁映射/拓扑有序映射，把高维映射到低维）。③ 坑：c14-001 的“向上卷积（Roll-up）”不是挖掘技术，是 OLAP 的操作。</div>
+
+  <div class="pt"><b>考点3｜MapReduce 三步：厨房流水线</b><br>① 人话：各厨师按订单分头备料（映射）、按菜式把料归到一起（洗牌）、合并出总账去掉重复（归并）。② 原话（p401）：映射（Map，识别和获取需要分析的数据）→ 洗牌（Shuffle，依据分析模式组合数据）→ 归并（Reduce，删除重复或执行聚合）。③ 坑：把三步写成“提取、转换、加载”就串到 ETL 去了；正确项是“映射、洗牌、归并”。</div>
+
+  <div class="pt"><b>考点4｜SBA 三组件：冷库、当天订单、传菜口</b><br>① 人话：冷库存历史食材（批处理层）、当天实时订单（快速处理层）、传菜口连接两边给客人上菜（服务层）。② 原话（p388–p389）：批量处理层（Batch Layer，数据湖充当，含最新和历史数据）、快速处理层（Speed Layer，仅含实时流式数据）、服务层（Serving Layer，提供接口连接两者）。③ 坑：c14-029 问“不属于三组件”的，答案是“源数据层”，别被“源”字骗。</div>
+
+  <div class="pt"><b>考点5｜过拟合：别把一位顾客的怪口味当全店规律</b><br>① 人话：发现某天有个客人点了极辣，就推断全城人都爱极辣——这就是把噪声当规律；交叉验证就是换几批客人再试。② 原话（p403）：过拟合三个成因——训练数据集“不具有代表性”、模型与数据关系“过于复杂”、“把少量噪声数据的特性当作大部分数据的共性”；用交叉验证避免过拟合（p397）。③ 坑：问成因，“训练数据量太大”是干扰项，教材说的是“不具有代表性”和“过于复杂”。</div>
+
+  <div class="pt"><b>考点6｜数据重组风险：匿名数据也可能泄露身份</b><br>① 人话：每张订单都匿名没关系，但把“邮编＋购物时间＋商品”几张表拼起来，就能定位到具体是谁——这就是重组风险。② 原话（p395）：“大规模快速采集和整合多源数据集能力，使得原本受到保护的不同数据集能够重新整合，而这带来了风险”；p407：“数据重组（Recombination）——衡量重新复原敏感数据或个人隐私数据的能力，必须将此能力作为大数据安全实践的一部分进行管理”。③ 坑：别以为“数据都匿名了就安全”，汇总数据在邮编或家庭层级筛选后发布，可能暴露个人身份信息。</div>
+
+  <div class="pt"><b>考点7｜就绪评估4因素：开店前先问四件事</b><br>① 人话：值不值得做（业务相关性）、人准备好没（业务准备）、钱够不够（经济可行性）、能不能先做个小样板（原型）。② 原话（p405）：业务相关性、业务准备情况、经济可行性、原型。③ 坑：c14-020 问“组织准备情况叙述有误”，答案是“数据资料存储的来源都需要内部拥有和运营”——外部来源也可以，这句是错的。</div>
+
+  <h2>你以为…其实…</h2>
+  <div class="pt">你以为“数据都脱敏匿名了就万事大吉”，<b>其实</b>教材专门提醒——多源数据一重组，原本受保护的信息可能被重新拼出个人身份，所以“数据重组能力”必须纳入大数据安全管理。这一条正好踩中匿名化的要害。</div>
+
+  <h2>易混对比表</h2>
+  <table>
+    <tr><th>易串概念</th><th>一句话分清</th></tr>
+    <tr><td>自组织映射 / 向上卷积</td><td>挖掘技术（高维→低维）/ OLAP 操作（不是挖掘）</td></tr>
+    <tr><td>MapReduce / ETL</td><td>映射→洗牌→归并 / 抽取→转换→加载</td></tr>
+    <tr><td>SBA 三组件</td><td>批处理层·快速处理层·服务层（无“源数据层”）</td></tr>
+    <tr><td>过拟合成因</td><td>样本不具代表性·关系过复杂·把噪声当共性</td></tr>
+  </table>
+
+  <h2>考试怎么考</h2>
+  <div class="pt">本章 4 分，复盘爱考“挖掘五技术挑一个不是的”“MapReduce 三步顺序”“SBA 三组件挑不是的”“过拟合成因”“匿名化下的重组风险”。正确项抓“自组织映射属挖掘”“映射→洗牌→归并”“服务层连接两层”“把噪声当共性”；干扰项常把 Roll-up 塞进挖掘、把“源数据层”塞进 SBA、把“数据量大”当过拟合成因。</div>
+
+  <h2>本卡真题自测</h2>
+  <div class="q"><b>第 1 题（题号 c14-001）</b>：以下选项中不属于数据挖掘经常使用的技术是：<br>A. 剖析（Profiling） B. 向上卷积（Roll-up） C. 数据缩减（Data reduction） D. 自组织映射（Self-organizing maps）<br><span class="ans">答案：B　解析：DMBOK2 第 14 章 14.1.3-10</span></div>
+  <div class="q"><b>第 2 题（题号 c14-005）</b>：MapReduce 模型有三个主要步骤：<br>A. 剖析、关联、聚类 B. 提取、转换、加载 C. 映射、修正、转换 D. 映射、洗牌、归并<br><span class="ans">答案：D　解析：DMBOK2 第 14 章 14.3.2</span></div>
+
+  <div class="kou">【口诀】挖掘五技术别把卷积算；MapReduce 映射洗牌归并；SBA 冷库实时传菜口；过拟合是把噪声当规律；匿名数据一重组就泄密；就绪四因素相关准备经济原型。</div>
+
+  <h2>覆盖自检</h2>
+  <div class="pt">本张覆盖考点：传统BI vs 数据科学 · 数据挖掘5技术 · MapReduce三步 · SBA三组件 · 过拟合三成因 · 数据重组隐私风险 · 就绪评估4因素（共 7 个）。<br>本章剩余考点：无（一轮 3 张 + 二轮 1 张已收完，留给模拟卷）。</div>
+
+  <h2>本周串联（周日）</h2>
+  <div class="pt">本周把 17 章串成一条线：第1章数据管理打底、第2章伦理守规矩 → 第3章治理定规矩、第7章安全守门、第13章质量把关 → 第10章主数据统一身份、第11章数仓BI成报表 → 第14章大数据和数据科学往前看。今天两张（第10章＋第14章）一收一放：主数据把“身份”统一，大数据把“价值”挖出来。本周覆盖考试约 20 分（第10章4分＋第14章4分等复盘重点），冲刺模拟卷在即。</div>
+
+  <div class="src">
+    <b>来源说明</b>：本卡全部概念、定义、原话、页码均来自 CDGA 教材底稿（DAMA-DMBOK2 修订版，第14章 p382–p410，2026-11-10 已回核原页）；自测题来自 cdga_pool.json，题号 c14-001、c14-005，题干、选项、答案照题库原样引用，未作改动。比喻为讲解辅助，不作定义使用。
+  </div>
+</div>
+</body>
+</html>
