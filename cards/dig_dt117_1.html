@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据重组风险 · 第14章下钻</title>
+<style>
+  :root{--bg:#0f1419;--card:#1a2129;--fg:#e6edf3;--muted:#8b98a5;--accent:#58a6ff;--line:#2a3441;--hl:#3fb950;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;}
+  .wrap{max-width:680px;margin:0 auto;padding:24px 20px 60px;}
+  .meta{color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px;}
+  h1{font-size:20px;line-height:1.45;margin:0 0 18px;color:var(--accent);}
+  p{margin:12px 0;}
+  .k{color:var(--hl);font-weight:600;}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0;}
+  .src{color:var(--muted);font-size:12.5px;margin-top:28px;border-top:1px solid var(--line);padding-top:12px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta">CDGA 第14章 · 可下钻问题 · 来自 dt117</div>
+  <h1>数据都匿名了还算安全吗？“数据重组”为什么被单列成大数据安全必管项？</h1>
+
+  <p>先给结论：<span class="k">匿名只是把单张表里的身份证号去掉；但大数据擅长把很多张“看起来无害”的表拼到一起，拼完就可能重新认出具体是谁。</span>这正是教材反复强调的痛点。</p>
+
+  <div class="box">
+    <b>用开餐厅的比喻想</b><br>
+    你觉得客人评论都打了码、订单也不写名字，够匿名了吧。可如果把“邮编＋下单时间＋点了什么”三张表凑一起：某个邮编某天晚上只卖出一份极少见的菜——基本就能定位到那户人家。教材原话（p395）：“大规模快速采集和整合多源数据集能力，使得原本受到保护的不同数据集能够重新整合，而这带来了风险”，并明确“汇总数据在邮编或家庭层级筛选后发布时，可能暴露个人身份信息”。
+  </div>
+
+  <p>所以教材在治理部分（p407）专门列了一条：<span class="k">数据重组（Recombination）——衡量重新复原敏感数据或个人隐私数据的能力，必须将此能力作为大数据安全实践的一部分进行管理。</span>注意关键词是“衡量能力、纳入管理”——不是喊一句“我们脱敏了”就完事，而是要评估别人有多大可能把数据拼回去。</p>
+
+  <p>这和你的方向直接相关：数据匿名化在大数据场景下不是“删掉姓名”就够了，还得防<span class="k">关联攻击</span>——用多个准标识符（邮编、生日、性别的组合）交叉比对去身份化数据。CDGA 喜欢把它和“多源整合”“汇总数据发布”放在一起考。</p>
+
+  <p>考试怎么用：问“大数据带来哪种隐私风险”，选<span class="k">数据重组/重新识别</span>；问“汇总数据按邮编发布会怎样”，选<span class="k">可能暴露个人身份信息</span>；问“Recombination 要不要管”，选<span class="k">必须作为安全实践的一部分管理</span>。凡是说“匿名后就绝对安全”的选项，基本都是干扰项。</p>
+
+  <div class="src">来源：CDGA 教材底稿第14章 p395、p407（原句已核，2026-11-10）。本下钻为考点讲解，概念与数字均不出底稿；“关联攻击”为标准术语，用生活化语言解释，未新增教材外数据。</div>
+</div>
+</body>
+</html>
