@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>为什么测试环境不能把数据写回生产环境</title><style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#e8edf7;font:16px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 20px 56px}
+h1{font-size:25px;line-height:1.45;margin:0 0 12px;color:#fff}
+.lead{background:#141d33;border-left:4px solid #62a8ff;padding:14px 16px;border-radius:8px;color:#dce8ff;margin:0 0 22px}
+p{margin:12px 0}strong{color:#fff}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid #34415d;padding:9px 10px;vertical-align:top}th{background:#182542;color:#dce8ff}
+a{color:#7db8ff}hr{border:0;border-top:1px solid #2b3752;margin:26px 0}
+.sources{font-size:14px;color:#aebbd0}.tag{display:inline-block;background:#1b2a47;color:#a8c9ff;border-radius:999px;padding:2px 10px;font-size:12px;margin-right:6px}
+</style></head><body><main>
+<h1>为什么测试环境不能把数据写回生产环境？</h1>
+<p class="lead">下钻问题：测试时从生产环境复制一些数据看看，为什么反向写回去就不行？</p>
+<p><strong>因为生产环境是真正营业的仓库，测试环境是试衣间。</strong>试衣间可以拿顾客衣服试款式，但不能把试穿过、改过、弄脏的衣服塞回顾客衣柜。数据库也是一个道理：测试可以读取生产数据，但测试数据一旦写回生产，可能覆盖真实记录、引入假数据，或破坏正在运行的业务。</p>
+<p>教材的原话很清楚：“可以允许测试环境通过网络连接从生产系统读取数据，但绝不能反过来将测试环境数据写入生产系统。”这不是建议，而是一条红线。</p>
+<p>沙箱也一样。沙箱是生产环境的替代环境，允许用户以只读方式访问生产数据，适合做概念验证。即使沙箱放在生产数据库系统里面，也必须严格隔离，杜绝沙箱数据回写生产。</p>
+<p>所以记一个场景就够：<strong>生产仓库能出货给试衣间，试衣间不能把改造过的货退回生产仓库。</strong>考试问“测试环境绝不能做什么”，答案就是反向写入生产系统。</p>
+<hr><p class="sources">依据：[CDGA 教材底稿](https://guang-917.github.io/cdga_notes.md)，第6章 p132。未引入外部资料。</p>
+</main></body></html>
