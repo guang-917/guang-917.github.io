@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>ETL 和 ELT 到底什么时候用哪个？判断的钥匙是什么？</title><style>
+:root{color-scheme:dark}body{margin:0;background:#0e1116;color:#e8eaed;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 60px}h1{font-size:20px;color:#f2f4f7;line-height:1.5}
+.meta{font-size:12px;color:#8b94a3;margin-bottom:18px}p{font-size:14.5px;margin:10px 0}
+.hl{color:#ffb454;font-weight:600}.key{background:#161b22;border-left:3px solid #4c8bf5;padding:10px 14px;border-radius:6px;color:#c4ccd6}
+</style></head><body><div class="wrap"><div class="meta">CDGA · 第8章 数据集成和互操作 · 下钻 · 2026-12-22</div>
+<h1>ETL 和 ELT 到底什么时候用哪个？判断的钥匙是什么？</h1>
+<p>回到快递分拣中心这个比喻：包裹在路上改，还是拉到终点再改，差别就在“哪一站手脚更利索”。</p>
+<p><span class="hl">一句话答案</span>：看目标系统和源系统（或中间系统）谁的转换能力更强——目标更强就用 ELT，否则用 ETL。</p>
+<p><span class="hl">ETL</span> 是抽取→转换→加载：先把包裹拆开、按规则改好格式和结构，再送进目标。教材强调，无论物理还是虚拟、批处理还是实时，ETL 都是必要步骤，因此它被称为数据集成和互操作的核心（c8-012、c8-017 都考这句）。</p>
+<p><span class="hl">ELT</span> 是抽取→加载→转换：源数据以原始形式先落到目标端，再用目标端的能力做转换。教材原话是——当目标系统比源系统或中间系统转换能力更强时，可改为抽取→加载→转换；ELT 加载到数据湖在大数据环境很常见（p201）。</p>
+<p class="key">所以判断钥匙只有一个：转换这一步放在哪边更划算。别用“数据量大不大”“实时还是批处理”去判断，那是另一组概念（时延），跟 ETL/ELT 不在一条线上。</p>
+<p>顺带记：转换里的“映射（Mapping）”就是转换的同义词，格式、结构、语义、去重、重排这五招都算转换（p200）。把这条和 ETL/ELT 串起来，本章这道最容易翻车的题就稳了。</p>
+</div></body></html>
