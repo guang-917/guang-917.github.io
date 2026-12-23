@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDGA｜第7章 数据安全｜复盘2/共2 · 给外包测试队发档案：5来源·4A+1E·三类加密·静态动态脱敏</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#14171d;color:#e6e8ee;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 56px}
+.meta{color:#9aa3b2;font-size:13px;margin-bottom:10px;letter-spacing:.02em}
+h1{font-size:24px;line-height:1.45;margin:0 0 14px;color:#f5f7fb}
+.lead{background:#1d2330;border-left:3px solid #5b9cf6;padding:12px 14px;border-radius:6px;color:#cdd6e4;margin:0 0 22px;font-size:15px}
+h3{font-size:17px;color:#8ec1ff;margin:24px 0 10px}
+p{margin:0 0 12px;font-size:15px}
+p.pt{margin-top:18px;color:#f0f3f9}
+strong{color:#ffd580}
+table{width:100%;border-collapse:collapse;margin:14px 0 18px;font-size:14px}
+th,td{border:1px solid #343c4c;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#212938;color:#9fc7ff}
+.rel,.src{margin-top:28px;padding-top:16px;border-top:1px solid #2c3340;font-size:13px;color:#9aa3b2}
+.rel a,.src a{color:#7fb3ff}
+</style></head><body><div class="wrap">
+<div class="meta">2026-12-24 · 12月24日 · CDGA 教材考点卡 · dt124</div>
+<h1>CDGA｜第7章 数据安全｜复盘2/共2 · 给外包测试队发档案：5来源·4A+1E·三类加密·静态动态脱敏</h1>
+<p class="lead">发档案前先问清五方规矩，进门查四道关，再配锁、遮脸。这一张把 5 来源、4A+1E、三类加密和两套脱敏一次钉牢。</p>
+<p>本张对应教材 p158–p195（聚焦 p158–p166）。</p>
+<p>【贯穿比喻｜公司保安队给外包测试队发档案】今天讲发档案：定规矩、查关、配锁、遮脸。</p>
+<p>【考点清单】5 来源｜4A+1E｜三类加密｜静态/动态｜不落地/本库｜九种手法</p><p class="pt"><strong>1｜需求 5 来源：五方定门禁</strong></p>
+<p>①人话：住户、政府、公司、合法办事、合同一起定。</p>
+<p>②原话（p158）：「4. 合法的访问需求（保护的同时要保证能被合法访问）。」要点：利益相关方、政府法规、特有业务关切点、合法的访问需求、合同义务。</p>
+<p>③坑：你以为安全是“一律别看”，其实第 4 条保证合法访问；“所有业务需求”错。</p>
+<p>记：利政法访约。</p><p class="pt"><strong>2｜4A+1E：四道关加通行证</strong></p>
+<p>①人话：验身份、定楼层、留监控，写清能看哪条。</p>
+<p>②原话（p163–p164）：「访问（Access）、审计（Audit）、验证（Authentication）、授权（Authorization）」「审计必须由第三方主持才有效（第三方可在组织内，也可外聘）」；+1E 权限（Entitlement）。</p>
+<p>③坑：验证证明身份，授权给范围，权限到具体数据；塞“操作 Action”错。</p>
+<p>记：访审验授＋权。</p><p class="pt"><strong>3｜三类加密：配三种锁</strong></p>
+<p>①人话：哈希按指纹只比对；对称共用一把钥匙；非对称公私钥。</p>
+<p>②原话（p165）：「对称加密：发送方接收方同一把密钥；DES、3DES、AES、IDEA；Simple DES 不安全。」要点：哈希 MD5/SHA 用于完整性或身份验证；非对称 RSA、Diffie-Hellman、PGP。</p>
+<p>③坑：MD5/SHA 属哈希，AES 属对称；非对称选 RSA。</p>
+<p>记：指纹同钥公私钥。</p><p class="pt"><strong>4｜静态 vs 动态：整容还是戴面具</strong></p>
+<p>①人话：静态涂掉真名再复制给外包；动态原件不动，只改外观。</p>
+<p>②原话（p165–p166）：「静态脱敏（永久、不可逆，用于向开发/测试环境供数）与动态脱敏（不改基础数据，只在展示时改变外观）。」</p>
+<p>③坑：你以为脱敏就是匿名化，其实匿名化判定「教材此处未展开」；动态不改基础数据。</p>
+<p>记：静态原件、动态外观。</p><p class="pt"><strong>5｜不落地 vs 本库：遮脸在哪步</strong></p>
+<p>①人话：不落地搬运半路遮好；本库在原件柜里直接涂。</p>
+<p>②原话（p165–p166）：「不落地静态脱敏（在源与目标之间移动时处理，不留未脱敏中间文件，更安全）与本库静态脱敏（原位覆盖，失败难还原）。」</p>
+<p>③坑：更安全答“不落地”，失败难还原答“本库”；源和目标相同用不落地错。</p>
+<p>记：途中稳，原位难回头。</p><p class="pt"><strong>6｜九种脱敏手法</strong></p>
+<p>①人话：换名、换位、挪时、改数、挖空、随机抽、上锁、按公式改、按键替换。</p>
+<p>②原话（p165–p166）：「9 种脱敏方法：替换、混排、时空变换、数值变换、置空或删除、随机选择、加密、表达式脱敏、键值脱敏。」</p>
+<p>③坑：“时空变换”换成“空间变异”错；同类型元素互换叫“混排”。</p>
+<p>记：换混时数空随密式键。</p><h3>易混对比表</h3>
+<table><thead><tr><th>易混</th><th>分清</th></tr></thead><tbody><tr><td>静态/动态</td><td>改原件/改外观</td></tr><tr><td>不落地/本库</td><td>途中稳/原位难还原</td></tr></tbody></table><h3>考试怎么考</h3>
+<p>本章 8 分，考“不属于”“正确的是”与算法、脱敏归属。抓合法访问、4A、同钥与公私钥；干扰项爱塞“操作 Action”、把 AES 当非对称。</p><h3>本卡真题自测</h3>
+<p><strong>第 1 题（题号 c7-053）</strong>：数据加密的方法 包括？</p>
+<p>A. 哈希 B. 对称加密 C. 非对称加密 D. 以上都是</p>
+<p>答案：D　解析：题库未给解析。本卡考点：见上文对应考点讲解。</p><p><strong>第 2 题（题号 c7-048）</strong>：以下哪种脱敏方法是错误的？</p>
+<p>A. 混排 B. 空间变异 C. 加密技术 D. 键值脱敏</p>
+<p>答案：B　解析：P174 页.脱敏方法</p><h3>口诀与覆盖自检</h3>
+<p>【口诀】利政法访约；访审验授加权限，审计请外人；指纹同钥公私钥；静态原件、动态外观；九法换混时数空随密式键。</p>
+<p>【覆盖自检】本张覆盖：5 来源、4A+1E、三类加密、静态/动态、不落地/本库、9 法（共 6 个）／剩余：定义驱动、目标原则、活动、风险、分类、工具度量（1/共2）。</p><h3>本章没讲到的点</h3>
+<p>1. 网络安全术语细目（p166–p195）。</p>
+<p>2. 各行业法规条文（GDPR 等），教材仅原则提及。</p>
+<p>3. 加密算法实现与密钥体系，不属考点。</p>
+<div class="rel"><strong>相关延伸</strong><br><p><a href="cards/dig_dt124_1.html">静态脱敏、动态脱敏和匿名化到底差在哪？给外包测试队发数据该选哪种？</a></p></div>
+<div class="src"><strong>来源说明</strong><br>本卡教材定义、原则、维度与页码均照《DAMA 数据管理知识体系指南（原书第 2 版 修订版）》逐页转录底稿（<a href="https://guang-917.github.io/cdga_notes.md">cdga_notes.md</a>）；「本卡真题自测」题干、选项、答案与解析一字不改引自 CDGA 题库（<a href="https://guang-917.github.io/cdga_pool.json">cdga_pool.json</a>）。本卡不含外部政策条款、行业数据或机构动态；底稿未展开的内容已注明「教材此处未展开」。</div>
+</div></body></html>
