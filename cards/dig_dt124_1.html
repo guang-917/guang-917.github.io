@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>静态脱敏、动态脱敏和匿名化到底差在哪？给外包测试队发数据该选哪种？</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#14171d;color:#e6e8ee;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:21px;color:#f5f7fb;line-height:1.45}
+.meta{color:#9aa3b2;font-size:13px;margin-bottom:12px}
+p{font-size:15px;margin:0 0 14px}
+a{color:#7fb3ff}
+.src{margin-top:24px;padding-top:14px;border-top:1px solid #2c3340;font-size:13px;color:#9aa3b2}
+</style></head><body><div class="wrap">
+<div class="meta">CDGA 考点下钻 · dt124</div>
+<h1>静态脱敏、动态脱敏和匿名化到底差在哪？给外包测试队发数据该选哪种？</h1>
+<p>先用保安队发档案这个场景想：柜子里是原件，外包团队要看，但不能让他们看到客户真名。</p><p>静态脱敏是「发出去之前就把名字永久涂掉」，教材说它永久、不可逆，用于向开发/测试环境供数。它再分两种：不落地静态脱敏，是在源与目标之间移动时处理，不留未脱敏中间文件，教材明确说更安全；本库静态脱敏是原位覆盖，失败难还原。所以这里最容易翻车的一问是「哪种更安全」，答不落地，不是本库。</p><p>动态脱敏是「原件不动，只在最终用户或系统中改变数据的外观」。你可以理解成看的人戴了副遮脸眼镜，柜子里的档案一个字没改。题库 c7-032 考的就是这句：不更改基础数据、只改变外观，选动态数据脱敏。</p><p>手法上教材列了 9 种：替换、混排、时空变换、数值变换、置空或删除、随机选择、加密、表达式脱敏、键值脱敏。两个高频坑：同类型数据元素互换叫混排，不是替换（c7-015）；教材写的是「时空变换」，题库里的「空间变异」是错项（c7-048）。</p><p>最后提醒一句：你以为脱敏就等于匿名化，其实不等于。静态脱敏只讲「永久、不可逆」，匿名化怎么判定，教材此处未展开，考试别自己往外补定义。</p><p>配套练习见本卡两道原题 c7-053（三类加密）与 c7-048（脱敏方法）。</p>
+<div class="src"><strong>来源说明</strong><br>本卡教材定义、原则、维度与页码均照《DAMA 数据管理知识体系指南（原书第 2 版 修订版）》逐页转录底稿（<a href="https://guang-917.github.io/cdga_notes.md">cdga_notes.md</a>）；「本卡真题自测」题干、选项、答案与解析一字不改引自 CDGA 题库（<a href="https://guang-917.github.io/cdga_pool.json">cdga_pool.json</a>）。本卡不含外部政策条款、行业数据或机构动态；底稿未展开的内容已注明「教材此处未展开」。</div>
+</div></body></html>
