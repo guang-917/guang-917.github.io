@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDGA｜第11章 数据仓库和商务智能｜复盘1/共2 · 连锁店建中央大仓：两派图纸·六特征·星型货架</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0f141b;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.meta{font-size:13px;color:#8b98a5;letter-spacing:.3px;margin-bottom:10px}
+h1{font-size:24px;line-height:1.45;margin:0 0 14px;color:#f0f6fc}
+.lead{background:#16212e;border-left:3px solid #58a6ff;padding:12px 16px;border-radius:6px;color:#c9d6e3;font-size:15px;margin-bottom:22px}
+.content{font-size:15px}
+.content h3{font-size:16px;color:#79c0ff;margin:22px 0 10px;border-bottom:1px solid #263242;padding-bottom:6px}
+.content p{margin:8px 0}
+.content strong{color:#ffd97d}
+.content table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.content th,.content td{border:1px solid #2c3948;padding:7px 9px;text-align:left}
+.content th{background:#1b2735;color:#9ecbff}
+.content a{color:#58a6ff}
+.section{margin-top:28px;padding-top:16px;border-top:1px solid #263242}
+.section h3{margin-top:0}
+.src{font-size:13px;color:#8b98a5}
+.tag{display:inline-block;background:#1b2735;color:#9ecbff;border-radius:4px;padding:2px 8px;font-size:12px;margin-right:6px}
+</style></head><body><div class="wrap">
+<div class="meta">2026-12-25 · 12月25日 · CDGA 备考 · <span class="tag">数据治理/分析</span></div>
+<h1>CDGA｜第11章 数据仓库和商务智能｜复盘1/共2 · 连锁店建中央大仓：两派图纸·六特征·星型货架</h1>
+<div class="lead">门店记账是为了做买卖，总部建仓是为了看全盘——图纸、货架、入库规矩全不一样。</div>
+<div class="content"><p>CDGA｜第11章 数据仓库和商务智能｜复盘1/共2
+本张对应教材 p284–p297。
+【比喻｜连锁店建中央大仓】门店各记账，总部盖仓看全盘。
+【考点清单】定义·原则·BI·两派·6特征·ODS·星型·加载</p>
+<p><strong>1｜定义与目标</strong>
+①人话：非账本复印件，专为查数盖统一仓。
+②原话（p284）：「规划、实施和管理一个集成的数据系统，以支持从事报告、查询和分析的知识工作者。」
+③坑：「开发数据集市」是活动非目标。</p>
+<p><strong>2｜8 条原则</strong>
+①人话：盯业务、以终为始、统筹、先细后总、自助、带元数据、协同、不照搬。
+②原话（p286）：「先具体和细化，后汇总和优化」。
+③坑：「以终为始」非「以始为终」，「聚焦」非「聚集运营目标」。</p>
+<p><strong>3｜BI 两重身份</strong>
+①人话：一重找商机，一重查询报表软件。
+②原话（p286）：「尽管并非所有商务智能活动都完全依赖于数据仓库」。
+③坑：你以为 BI 都靠建仓，其实不全是。</p>
+<p><strong>4｜两大流派</strong>
+①人话：因蒙先规范，金博尔搭货架。
+②原话（p287）：因蒙「一个面向主题的、集成的、随时间变化的、相对稳定的、用于支持管理决策过程的数据集合」。
+③坑：因蒙＝规范化＋CIF；金博尔 p289「专为查询和分析定制的业务数据副本」勿反。</p>
+<p><strong>5｜6 个特征</strong>
+①人话：主题、统一、快照、追加、明细、历史。
+②原话（p287–p288）：「新数据会加到旧数据的后面」。
+③坑：「相对稳定的」非「非易失」；p287「不再是业务数据的副本，而是成为一个数据记录系统」。</p>
+<p><strong>6｜CIF 与 ODS</strong>
+①人话：9 组件；ODS 放热账，操作型集市取自 ODS。
+②原话（p288）：「操作型数据存储通常包含当前或近期的（30~90 天）数据，而数据仓库则包含历史（通常是很多年的）数据」。
+③坑：说操作型集市从大仓取数就错。</p>
+<p><strong>7｜星型与总线</strong>
+①人话：中间「卖多少件」（事实），四周「哪天哪店」（维度）。
+②原话（p290）：「多个事实表通过“数据总线”共享公共维度或一致性维度」。
+③坑：事实定量、维度描述；p289「形状类似星星，因此被称为“星型模型”」；日期产品是一致性维度。</p>
+<p><strong>8｜加载与修正</strong>
+①人话：维度表缺编号，乐观补一条，悲观扣进「回收区」。
+②原话（p297）：「将该条数据的状态设置为“过期”，并将正确的新数据加载进来是更好的选择」。
+③坑：乐观补记录、悲观建回收区；勿删旧记录。</p>
+<h3>易混对比表</h3>
+<table>
+<thead>
+<tr>
+<th>易混</th>
+<th>分清</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>因蒙/金博尔</td>
+<td>规范化 CIF / 星型总线</td>
+</tr>
+<tr>
+<td>乐观/悲观</td>
+<td>维度表补 / 回收区</td>
+</tr>
+<tr>
+<td>微批/队列/流式</td>
+<td>源端/总线/目标累积</td>
+</tr>
+</tbody>
+</table>
+<h3>考试怎么考</h3>
+<p>爱考两派、6特征、ODS 30~90天、加载；防「延迟低」「规范化属金博尔」。</p>
+<h3>本卡真题自测</h3>
+<p><strong>第 1 题（题号 c11-046）</strong>：以下关于多维数据仓库(Kimball)中表述错误的是？
+A. 多维模型方便数据使用者理解和使用数据 B. 多维模型支持更优的查询性能 C. 多维数据仓库是以实体关系模型的规范化要求组织的 D. 多维模型通常称为星型模型，由事实表和维度表组成
+答案：C　解析：P295.多维数据仓库</p>
+<p><strong>第 2 题（题号 c11-052）</strong>：修正和转换数据中，下列说法正确的是？
+A. 悲观加载策略与相应的维度键关联 B. 乐观加载策略可以包括创建维度记录以容纳事实数据 C. 记录无需适当告警 D. 开端系统负责数据的修复工作
+答案：B　解析：P303.修正和转换数据</p>
+<h3>口诀与覆盖自检</h3>
+<p>【口诀】主题集成随时间，稳定明细带历史；因蒙规范金博尔星；ODS 30~90；乐观补悲观收。
+【覆盖自检】覆盖：定义·原则·BI·两派·6特征·ODS·星型·加载（共 8 个）／剩余：差异·主线·映射·实时三方案·BI工具·OLAP5·度量（复盘2/共2）。</p>
+<h3>今日行业动态</h3>
+<ol>
+<li><strong>国家发展改革委、国家数据局｜2026-12-09</strong>：数据赋能服务业扩能提质行动通知，提可信数据空间、产权登记。<a href="https://www.nda.gov.cn/sjj/zwgk/zcfb/1223/20261223113228045794802_pc.html">原文</a></li>
+<li><strong>交通运输部办公厅、国家数据局综合司｜2026-12-03</strong>：高质量数据集“百数争先”通知，2027年先期启动约100个项目。<a href="https://xxgk.mot.gov.cn/jigou/kjs/202612/t20261211_4229660.html">原文</a></li>
+</ol></div>
+<div class="section"><h3>相关延伸</h3><p>本卡无直接关联的既有卡片；想再往下钻，可点本卡配套的下钻问题，或等本章复盘2/共2补齐剩余考点。</p></div>
+<div class="section"><h3>来源说明</h3><div class="src">教材原句：《DAMA 数据管理知识体系指南（原书第 2 版 修订版）》第 11 章 p284–p297（已逐页回核）；真题：cdga_pool.json 的 c11-046、c11-052（题干、选项、答案、解析一字未改）。今日行业动态两条均为政府官网公开文件：国家发展改革委、国家数据局发改数据〔2026〕1801号（国家数据局官网与中国政府网政策库交叉核验）；交通运输部办公厅、国家数据局综合司交办科技〔2026〕82号（交通运输部官网与国家数据局官网交叉核验）。</div></div>
+</div></body></html>
