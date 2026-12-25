@@ -29,7 +29,9 @@
       ],
       "link": "cards/dt129.html",
       "read": false,
-      "star": false
+      "star": false,
+      "ch": "data",
+      "rel": []
     },
     {
       "date": "2026-12-26",
@@ -60,7 +62,9 @@
       ],
       "link": "cards/dt128.html",
       "read": false,
-      "star": false
+      "star": false,
+      "ch": "data",
+      "rel": []
     },
     {
       "id": "cc55",
