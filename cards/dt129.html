@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDGA｜第11章 数据仓库和商务智能｜复盘2/共2 · 中央大仓排班表：六活动缺C·三条主线·老账存法·原型剖析·OLAP三实现</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0f141b;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.meta{font-size:13px;color:#8b98a5;letter-spacing:.3px;margin-bottom:10px}
+h1{font-size:24px;line-height:1.45;margin:0 0 14px;color:#f0f6fc}
+.lead{background:#16212e;border-left:3px solid #58a6ff;padding:12px 16px;border-radius:6px;color:#c9d6e3;font-size:15px;margin-bottom:22px}
+.content{font-size:15px}
+.content h3{font-size:16px;color:#79c0ff;margin:22px 0 10px;border-bottom:1px solid #263242;padding-bottom:6px}
+.content p{margin:8px 0}
+.content strong{color:#ffd97d}
+.content table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.content th,.content td{border:1px solid #2c3948;padding:7px 9px;text-align:left}
+.content th{background:#1b2735;color:#9ecbff}
+.content a{color:#58a6ff}
+.section{margin-top:28px;padding-top:16px;border-top:1px solid #263242}
+.section h3{margin-top:0}
+.src{font-size:13px;color:#8b98a5}
+.tag{display:inline-block;background:#1b2735;color:#9ecbff;border-radius:4px;padding:2px 8px;font-size:12px;margin-right:6px}
+</style></head><body><div class="wrap">
+<div class="meta">2026-12-26 · 12月26日 · CDGA 备考 · <span class="tag">数据治理/分析</span></div>
+<h1>CDGA｜第11章 数据仓库和商务智能｜复盘2/共2 · 中央大仓排班表：六活动缺C·三条主线·老账存法·原型剖析·OLAP三实现</h1>
+<div class="lead">大仓盖好了，谁排班、按几条线干活、老账怎么存、验收看什么——这一张补齐“落成后怎么运转”的容易被漏掉的考点。</div>
+<div class="content"><p>CDGA｜第11章 数据仓库和商务智能｜复盘2/共2<br>本张对应教材 p284–p311（聚焦 p293–p310）。<br>【比喻｜中央大仓的排班表与查账手法】复盘 1 讲了盖什么仓、摆什么货架；这张讲仓建起来后怎么排班、怎么分批进货、怎么查账验收。</p>
+<p>**1｜6 个活动：排班表只有 P/P/D/D/D/O**<br>①人话：听需求、定图纸、搭仓、进货、上报表、日常维护，六班岗，没单列「控制」班。<br>②原话（p284 图 11-1）：「理解需求（P）」「定义和维护 DW/BI 架构（P）」「开发数据仓库和数据集市（D）」「加载数据仓库（D）」「实施商务智能产品组合（D）」「维护数据产品（O）」。<br>③坑：「自助式商务智能」是实施方法不是活动（c11-005）；凭感觉加「控制」活动也错。</p>
+<p>**2｜3 条并行开发主线：数据、技术、BI 工具**<br>①人话：货（数据）、货架和搬运设备（技术）、看账柜台（BI 工具）三条线同时推。<br>②原话（p296）：「数据」「技术」「BI 工具」。<br>③坑：「性能需求」不是主线（c11-068）；「ETL」只是搬运工具，也不算主线（c11-062）。</p>
+<p>**3｜两种集成类型与 3 种历史存法：老账怎么存**<br>①人话：老账通常只搬一次，往后按计划补新账；存法有大通仓、集市拼图、按事件拉长的流水账本。<br>②原话（p293）：历史数据加载「之后便再也不会加载」；三法为因蒙式单层数据仓库、金博尔式部门数据集市组合 + 一致性维度/事实、数据保管库（DV）。<br>③坑：DV 是标准化原子结构 + 代理键/主键/备用键，粒度变化时重载事实表即可（底稿要点，p293）。</p>
+<p>**4｜原型驱动需求 + 数据剖析：先做样、先照镜**<br>①人话：先拿演示数据做个样子问需求；体检旧系统，大仓最先照出质量毛病。<br>②原话（p305）：「通过创建一套演示数据，并在协同原型设计工作中采用需求挖掘的方法，可以在实施活动开始之前快速确定需求及优先级」「数据仓库通常是最先暴露源系统或数据输入函数中数据质量缺陷的地方。」<br>③坑：问「属于驱动需求的原型方式」选「数据剖析，评估数据质量现况」（c11-073、c11-007）。</p>
+<p>**5｜自助式 BI 与可查询的审计数据：给柜台、也给查账人**<br>①人话：一招让一线按权限自助查，一招留审计数据让人自己核货到没到。<br>②底稿（p305–p306，非逐字原句）：自助式 BI 在受管理门户按权限提供通知/警告、预定报表、互动分析、即席报表、仪表盘和计分卡；数据审计允许用户查询审计数据自行验证数据状况和到达情况。<br>③坑：按权限给功能属自助式 BI（c11-013），存储创建血缘/审计数据属审计数据（c11-018）。</p>
+<p>**6｜OLAP 三种实现方法：查账工具底层怎么搭**<br>①人话：ROLAP 用普通二维表搭出多维（星型常用），MOLAP 用专门多维库，HOLAP 两者混搭。<br>②底稿（p305，非逐字原句）：ROLAP（用 RDBMS 的二维表实现多维技术，星型模式是常用设计）、MOLAP（用专门的多维数据库）、HOLAP（两者简单组合）。<br>③坑：「线性型联机分析处理」是假的（c11-051）；这三条是「底层怎么搭」，别和 5 个操作「怎么查」串台。</p>
+<p>**7｜业务认可与报表策略：验收四件套、出账六问**<br>①人话：业务部门签字前备齐四样底稿；出报表前先过六个问题。<br>②底稿（p309–p310，非逐字原句）：认可属用户验收测试（UAT）一部分，4 个架构子组件「概念数据模型、数据质量管控闭环、端到端元数据、端到端可验证的数据血缘」；报表策略 6 问「安全访问、访问机制、适用工具、报表属性、可视化、及时性和性能之间的权衡」。<br>③坑：「端到端主数据」不是子组件（c11-043）；「通过表格输出发挥逻辑性功能」不是报表策略（c11-035）。</p>
+<h3>易混对比表</h3>
+<table>
+<thead><tr><th>容易串</th><th>一句话分清</th></tr></thead><tbody>
+<tr><td>容易串</td><td>一句话分清</td></tr>
+<tr><td>ROLAP / MOLAP / HOLAP</td><td>二维表＋星型 / 专门多维库 / 两者混搭</td></tr>
+<tr><td>历史加载 / 持续增量更新</td><td>老账通常只搬一次 / 新账按计划持续补</td></tr>
+<tr><td>原型驱动 / 可查询审计数据</td><td>先做演示数据定需求 / 留审计数据自己核</td></tr>
+</tbody></table>
+<p>### 考试怎么考<br>本章 10 分，专考活动清单、主线条数、实现方法与验收子组件。正确项抓「P/P/D/D/D/O、数据/技术/BI 工具、数据剖析、星型模式、端到端可验证数据血缘」；干扰项爱加「控制活动、性能需求、线性型 OLAP、端到端主数据」。</p>
+<p>### 本卡真题自测<br>**第 1 题（题号 c11-068）**：以下不属于数据仓库/商务智能建设项目并存构建轨迹的是？<br>A. 数据 B. 性能需求 C. 技术 D. 商务智能工具<br>答案：B　解析：P302.开发数据仓库和数据集市<br>**第 2 题（题号 c11-043）**：以下不属于在数据仓库/商务智能实施预先考虑的架构子组件及 支持活动的是？<br>A. 概念数据模型 B. 数据质量反馈循环 C. 端到端主数据 D. 端到端可验证数据血缘<br>答案：C　解析：P315.业务接受度</p>
+<p>### 口诀与覆盖自检<br>【口诀】六班岗里没有 C，数据技术 BI 三条线；老账搬一次、新账天天补；原型先做样、剖析先照镜；ROLAP 星型 MOLAP 专库，验收四件套、报表六问。<br>【覆盖自检】本张覆盖考点：6 个活动与缺 C · 3 条开发主线 · 两种集成类型与 3 种历史存法 · 原型驱动与数据剖析 · 自助式 BI 与可查询审计数据 · OLAP 3 种实现 · 业务认可四子组件与报表策略六问（共 7 个）／本章剩余：定义 · 2 目标 · 3 驱动 · 8 原则 · BI 两重身份 · 因蒙 vs 金博尔 · 6 特征 · CIF/ODS · 星型总线 · 5 差异 · 乐观悲观加载 · BI 工具三类 · 就绪评估 · 度量三类（见复盘 1/共 2 与上一轮复盘 2/共 2）。</p>
+<p>### 本章没讲到的点<br>1. 数据湖与数据仓库的关系演进（p285、p291 仅提及，未展开）。<br>2. 数据立方体的物理存储与稀疏性优化细节（p304 仅一句带过）。<br>3. 具体 BI 产品评测与选型矩阵（p302 明说「很少有公司会自行开发 BI 工具」，未评产品）。</p></div>
+<div class="section"><h3>相关延伸</h3><p>本卡与 dt127（第11章 复盘1/共2：定义·原则·BI·两派·6特征·ODS·星型·加载）配套使用：上一张讲「盖什么仓、摆什么货架」，这一张讲「落成后怎么排班、老账怎么存、怎么查账验收」，两张合起来覆盖本章 10 分的主要考点。想再往下钻，可点本卡配套的下钻问题，把 OLAP 五种操作与三种实现方法彻底分开。</p></div>
+<div class="section"><h3>来源说明</h3><div class="src">教材原句与底稿要点：底稿 cdga_notes.md 第 11 章 p284–p311（p284–p313 已用教材 PDF 回核原页；凡标「底稿要点，非逐字原句」处均按底稿措辞标注，不冒充书原句）；真题：cdga_pool.json 的 c11-068、c11-043（题干、选项、答案、解析一字未改）。本卡未引用任何网络动态或政策数据。</div></div>
+</div></body></html>
