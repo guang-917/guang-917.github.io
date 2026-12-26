@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下钻｜正向与逆向工程怎么分</title><style>
+:root{color-scheme:dark}body{margin:0;background:#0f141b;color:#e6edf3;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 60px}h1{font-size:22px;color:#f0f6fc}
+h3{font-size:16px;color:#79c0ff;margin-top:22px}p{font-size:15px}strong{color:#ffd97d}
+.src{font-size:13px;color:#8b98a5}
+</style></head><body><div class="wrap">
+<h1>正向工程 vs 逆向工程：装修房子的两条路程</h1>
+<p>把数据建模想成装修一套房子：正向工程是「从零开始盖」，逆向工程是「接手别人盖好的房子，倒着把图纸还原出来」。两者方向完全相反，这是第 5 章最常考的顺序题。</p>
+<h3>正向：概念 → 逻辑 → 物理</h3>
+<p>① <strong>概念模型（5 步）</strong>：选择模式 → 选择模型表示方式 → 完成初版概念模型 → 整合企业术语 → 签署确认模型。相当于定「这屋子大概有哪几间、叫什么名字」。<br>
+② <strong>逻辑模型（6 步）</strong>：分析信息需求 → 分析现有文档 → 添加关联实体 → 添加属性 → 分配域 → 分配键。相当于标清门窗尺寸、每间房放什么、允许填什么值。<br>
+③ <strong>物理模型</strong>：子类合并、超类拆分、添加参考数据对象、指定代理键、逆规范化、建立索引、分区、创建视图。相当于按材料下单、确定施工做法（p108–p110，依 5.16 回核）。</p>
+<h3>逆向：物理 → 逻辑 → 概念</h3>
+<p>教材原句（p111）：「逆向工程是记录现有数据库的过程」。顺序与正向相反：先读现有物理库的技术设计，再倒推逻辑上的业务解决方案，最后还原概念层的范围与关键术语。所以题干出现「记录现有数据库」就答逆向，出现「从需求开始构建新应用」就答正向（c5-048）。</p>
+<h3>别和「四步活动」混了</h3>
+<p>顶层活动只有规划（P）、构建（D）、评审（C）、维护（O）四项；概念、逻辑、物理建模是「数据建模规划（P）」下面的三个子项（p88 图 5-1）。维护时还有个好习惯：对最新的物理数据模型做逆向工程，检查它和逻辑模型是否一致。</p>
+<div class="src">来源：底稿 cdga_notes.md 第 5 章（5.15、5.16 回核稿，p88、p108–p111）；题号 c5-048 出自 cdga_pool.json。</div>
+</div></body></html>
