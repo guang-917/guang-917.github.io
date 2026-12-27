@@ -1,6 +1,24 @@
 {
   "cards": [
     {
+      "id": "cc63",
+      "ch": "ccaa",
+      "ccseq": 1006,
+      "title": "CCAA｜本周速览 · 第 6 周",
+      "date": "2026-12-27",
+      "date2": "12月27日",
+      "read": false,
+      "star": false,
+      "sum": "",
+      "tags": [],
+      "lead": "",
+      "body": [],
+      "rel": [],
+      "level": "汇总",
+      "point": "本周汇总",
+      "link": "cards/cc63.html"
+    },
+    {
       "id": "cc62",
       "ch": "ccaa",
       "ccseq": 108,
