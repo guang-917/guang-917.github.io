@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怎么判断一个工具是“规则程序”还是“大模型”？</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:20px;margin:8px 0 14px}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:8px 0;font-size:15px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.tag{display:inline-block;background:var(--accent2);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;margin-right:6px}
+.note{color:var(--ink2);font-size:13px;margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<h1>怎么判断一个工具是“规则程序”还是“大模型”？</h1>
+<div class="box">
+<span class="tag">延伸自</span> M1-1 四层括号 · 1/8
+</div>
+
+<p>上一篇把 AI→机器学习→深度学习→大模型排成了四层括号。回到实际工作，最容易卡住的问题其实是：<strong>对面这个东西，到底是被“写规则”出来的，还是被“喂数据”喂出来的？</strong>记住这三条线索，一分钟就能看出。</p>
+
+<ol>
+<li><strong>看它答同一个问题会不会变。</strong>规则程序是“同输入→同输出”，你今天问和明天问，答案一字不差；大模型每次采样略有不同，同一个问题常常换个说法再答一遍。</li>
+<li><strong>看它能不能接你没预设过的问题。</strong>规则程序只认工程师写好的分支，问它没被“教过”的事，它要么报错要么答非所问；大模型能对陌生问题给出看似合理的回答，且能顺着你的追问往下接。</li>
+<li><strong>看它错了怎么改。</strong>规则程序出错，找到那条规则改一行就行，改完立刻生效；大模型错了没法“改一行”，你只能补充上下文、给例子、换提示词，或者换模型。</li>
+</ol>
+
+<p>再加一条最省事的：<strong>看它有没有“参考资料”入口</strong>。能上传文件、能联网查的，多半是“大模型＋检索”的组合，而不是纯规则程序。</p>
+
+<p>三条对上号，就基本能定性。这张卡只用在大模型身上：分清了层级，你就不会再拿“我就用了 AI”去要求一个规则系统陪你聊天，也不会指望大模型像计算器一样毫无误差。</p>
+
+<div class="note">说明：以上三条为通用可操作判据，属一般性介绍，未引用特定法规条款。若工具对外宣称“大模型”，建议以厂商公开的模型名称或备案信息为准。</div>
+</body>
+</html>
