@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI知识｜M1-2 机器怎么“学习”：不是给它讲道理，是拿答案反复“对答案、改参数”｜2/8</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:22px;margin:8px 0 4px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:18px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+h2{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--card)}
+.rel{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.note{margin-top:20px;color:var(--ink2);font-size:13px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<div class="meta">12月29日 · AI 知识</div>
+<h1>AI知识｜M1-2 机器怎么“学习”：不是给它讲道理，是拿答案反复“对答案、改参数”｜2/8</h1>
+<div class="lead">一句话结论：M1-2 讲清“喂数据、自己找规律”这一步到底在发生什么——机器不靠人写规则，而是拿大量“例子+正确答案”反复试答，按错得多不多去微调内部几千万到上万亿个数字（参数），直到答对率上来。</div>
+
+<h2>一、学习的三个零件</h2>
+<p>机器“学习”只有三样东西在转：</p>
+<ul>
+<li><strong>例子带答案</strong>：一堆样本，每条贴好正确标签（这张是猫、这封是投诉、这笔是欺诈）。</li>
+<li><strong>打分</strong>：模型先瞎猜，猜完跟答案比，差多少记成一个分数（业内叫“损失”）。</li>
+<li><strong>改参数</strong>：看往哪个方向改能让分数变小，就把内部那堆数字拧一点点；拧完再猜、再打分，循环几十万到几百万次。这个“顺着坡度往下走”的动作，就是梯度下降。</li>
+</ul>
+<p>这里没有一个“如果…就…”的规则由人写进去。进去的是参数，规则是这些参数凑出来的。</p>
+
+<h2>二、两个可查证的硬例子</h2>
+<p>2012 年 AlexNet 那篇论文把三件事凑齐了：约 120 万张带标注照片、1000 个类别、约 6000 万参数。用两块 GTX 580 显卡训练 5–6 天，在 ILSVRC-2012 图像分类比赛中拿到 top-5 错误率 15.3%，第二名用传统手工特征做到 26.2%，差了 10 个百分点以上。</p>
+<p>2022 年 DeepMind 的 Chinchilla 补上另一半：不是参数越大越好，参数和“喂进去的字数”得配比。70B 参数配 1.4 万亿 token（约每个参数 20 个 token），在同等训练算力下，绝大多数评测都超过了 280B 参数、只喂 3000 亿 token 的 Gopher。</p>
+
+<h2>三、为什么“学”和“写规则”是两条路</h2>
+<p>写规则的系统，你能打开看、能改一行“金额超过 5 万就转人工”。学出来的模型改不了：几十亿个参数里没有一个对应“金额超过 5 万”这句话，改某一条规则没意义，只能改给它的例子和答案。</p>
+<p>这一条决定你日常怎么用它：</p>
+<ul>
+<li>它答错，补两三个正反例子、把口径写清，比讲“你要更专业”管用。</li>
+<li>它干专业的活，你的样例质量就是上限，不是模型的口才。</li>
+</ul>
+<p>顺带认三种喂法：给答案的叫监督学习（标好的图片分类）；不给答案、让它自己归堆的叫无监督学习（把客户按行为自动分群）；做对了给奖励的叫强化学习（下棋赢一局加一分）。</p>
+
+<h2>四、一个生活比方</h2>
+<blockquote>老师傅带徒弟认瓷器，不背“胎质细腻、釉面温润”的定义，而是摆出一千张照片一张张指：这是真的，这是仿的。徒弟先瞎猜，猜错被纠正，猜上几千次，手感就出来了。师父从没写出一份判定标准，徒弟脑子里却长出了一套能用的标准。机器参数就是这双“手感”。</blockquote>
+
+<h2>五、今天就能用：用例子代替讲道理</h2>
+<ol>
+<li>挑一件你天天做的判断活，比如把客户留言分成“要退款／要咨询／投诉”。找 15 条真实留言，每条后面写上你的分类，贴给 AI，让它按这个口径做。</li>
+<li>另找 5 条<strong>不告诉答案</strong>的留言让它分，你自己逐条核对，记下第一轮正确率（比如 3/5）。</li>
+<li>把分错的 1–2 条连正确答案补进样例，重跑同样的 5 条，记下第二轮正确率。两轮数字不一样，你就亲眼看见了“喂例子”的效果；稳定后再把样例扩到 50 条。</li>
+</ol>
+<p>别用“再认真想想”“专业一点”代替例子——那是讲道理，不是给答案。</p>
+
+<h2>六、政策/行业动态（上期之后新增）</h2>
+<p><strong>《中华人民共和国人工智能法（草案）》12 月 28 日提请初次审议。</strong>据新华社报道，草案共 6 章 81 条，建立国家人工智能协调机制和覆盖全生命周期的风险防治体系，明确分级分类治理机制并对“关键人工智能”作特别规定，同时明确不履行安全义务的法律责任。对从业者意味着：治理正从“分领域规章”走向基础性法律，接下来要盯草案全文和公开征求意见稿里“关键人工智能”的划定范围。（来源：新华社 2026-12-28，中国经济网转载 https://www.ce.cn/xwzx/gnsz/gdxw/202612/t20261228_3344227.shtml）</p>
+<p><strong>中国互联网金融协会 12 月 23 日发布《金融大模型应用风险治理指南》（T/NIFA 36—2026）。</strong>标准共 8 章另设附录 A，第 6–8 章按“风险识别—风险评估—风险应对”给出闭环指引，附录给出各层级风险评估指标的定义和计算公式；同批还发布《金融数据中台建设指南》（T/NIFA 37—2026）。意味着：金融机构做 AI 项目，“风险怎么评”开始有行业统一口径和能直接套用的指标公式。（来源：中国互联网金融协会官网 2026-12-23 https://www.nifa.org.cn/eportal/ui?articleKey=3109133&columnId=2955761&pageId=2955711；中国经济网 2026-12-28 报道）</p>
+
+<h2>七、下期预告</h2>
+<p>下期 M1-3 过拟合与泛化（2/8 → 3/8）：为什么“把答案全背下来”不算学会——必须留一份模型没见过的考卷，才知道它是不是真会了。</p>
+
+<div class="rel">相关延伸：可回看《AI知识｜M1-1 人工智能、机器学习、深度学习、大模型：四个词是一个套一个 | 1/8》打好四层关系；想往后听“用少量样例改模型”，可看《AI知识｜M2-5 预训练·微调·对齐：AI的“九年义务教育、岗前培训和入职考核”是怎么排的｜29/32》。</div>
+<div class="note">来源说明：①AlexNet 数据（约 120 万张图、1000 类、约 6000 万参数、两块 GTX 580 训练 5–6 天、ILSVRC-2012 top-5 错误率 15.3% 对第二名 26.2%）引自 Krizhevsky、Sutskever、Hinton《ImageNet Classification with Deep Convolutional Neural Networks》（NeurIPS 2012）论文摘要，并与得克萨斯大学 CS391R 课程讲义等公开材料交叉核对一致。②Chinchilla 数据（70B 参数、1.4 万亿 token，约 20 token/参数；对照 Gopher 280B 参数、3000 亿 token）引自 DeepMind 官方博客《An empirical analysis of compute-optimal large language model training》（2022 年 3 月）及论文 arXiv:2203.15556。③人工智能法草案信息引自新华社 2026-12-28 稿（中国经济网、中国经济时报网同日转载，表述一致）。④T/NIFA 36—2026、T/NIFA 37—2026 标准信息引自中国互联网金融协会官网 2026-12-23 发布稿，中国经济网 2026-12-28 报道内容一致。⑤监督学习、无监督学习、强化学习及“梯度下降”属通用通识表述，未引用特定条文。以上均标注来源，未取得原文链接处已说明。</div>
+</body>
+</html>
