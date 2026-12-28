@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDGA｜第7章 数据安全｜考前串讲·加密三兄弟：哈希·对称·非对称·9种脱敏法·静态动态怎么分</title>
+<style>
+body{background:#12141a;color:#e8eaf0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;margin:0;padding:24px 16px;}
+.wrap{max-width:680px;margin:0 auto;}
+.meta{color:#8b90a0;font-size:13px;margin-bottom:10px;}
+h1{font-size:22px;line-height:1.45;color:#fff;margin:0 0 12px;}
+.lead{background:#1c2030;border-left:3px solid #6c8cff;padding:12px 16px;border-radius:6px;color:#c9d2ff;margin:0 0 20px;}
+.bp{margin:0 0 16px;}
+h3.sub{font-size:17px;color:#ffd479;margin:22px 0 12px;border-bottom:1px solid #33384a;padding-bottom:6px;}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;font-size:14px;}
+th,td{border:1px solid #3a4055;padding:8px 10px;text-align:left;}
+th{background:#242a3d;color:#fff;}
+strong{color:#ffd479;}
+a{color:#7fb0ff;}
+.sec{margin-top:26px;border-top:1px solid #33384a;padding-top:16px;}
+.sec h2{font-size:16px;color:#8fd0ff;}
+.foot{color:#7a8090;font-size:12px;}
+.q{background:#171b26;border-left:3px solid #ffd479;padding:10px 14px;border-radius:6px;}
+.mnem{background:#1b2230;border-left:3px solid #9fd0a0;padding:10px 14px;border-radius:6px;}
+.chk{color:#9aa3b8;font-size:13px;margin:0 0 6px;}
+</style></head><body><div class="wrap">
+<div class="meta">CDGA 备考 · 2026-12-29 · 12月29日 · CDGA / 数据安全 / 加密与脱敏</div>
+<h1>CDGA｜第7章 数据安全｜考前串讲·加密三兄弟：哈希·对称·非对称·9种脱敏法·静态动态怎么分</h1>
+<p class="lead">考前最后一张，用「给一份机密文件办匿名护照」收个口：想藏住真身，只有三条路——做指纹（哈希）、上锁（加密）、换脸（脱敏）。这张只讲加密和脱敏，每讲一个都回扣这份护照。</p>
+<p class="bp">开篇｜把整章想成「给一份机密的文件办匿名护照」。出门前要回答三件事：怎么证明这文件没被调包（哈希做指纹）、怎么让外人打不开（加密上锁）、怎么让样例能给人看又不露真身（脱敏换脸）。记住这三件事的差别，这一章的选择题就有主心骨。</p>
+<p class="bp">考点1｜哈希＝给文件按一枚「打不散的指纹」（p165）。人话：不管你递进来多厚一沓纸，它都压成一小段固定长度的码，原件拿不回来、也倒推不回去，主要用来核对「文件在路上有没有被改过」「这人是不是本人」。原话：哈希＝算法把数据转成数学表示；常见 MD5、SHA；也用于完整性或身份验证。坑：卷面常把 DSA 混进「常见哈希算法」——常见的是 MD5、SHA，没有 DSA。</p>
+<p class="bp">考点2｜对称加密＝你和对方共用「同一把钥匙」（p165）。人话：锁门和开门用一把钥匙，谁拿了钥匙谁都能看。原话：对称加密＝发送方接收方同一把密钥；DES、3DES、AES、IDEA；Simple DES 不安全。坑：把 RSA 塞进这串名字里就是送分题；看到「Simple DES 不安全」别反过来说成「AES 不安全」。</p>
+<p class="bp">考点3｜非对称加密＝「公钥 + 私钥」两把钥匙（p165）。人话：公钥可以满天发（像公示的邮箱地址），私钥只在自己兜里；别人用公钥锁上，只有你能开。原话：非对称加密＝公钥 + 私钥，收发密钥不同；RSA、Diffie-Hellman；PGP 是免费的非对称加密程序。坑：问「属于非对称的是」——认 RSA、Diffie-Hellman、PGP 三兄弟，别认成 DES、AES、IDEA。</p>
+<p class="bp">考点4｜三类合起来才算完整（p165）。考试爱问「加密的方法包括什么」——哈希、对称加密、非对称加密，三样都算，一个都不能少；c7-053 的答案就是「以上都是」。你以为哈希不算加密？其实教材把它列在加密三类里。</p>
+<p class="bp">考点5｜静态脱敏＝换完脸就是「最终脸」（p165）。人话：数据从生产库端进测试库之前先换一遍脸，永久改、不可逆，专门给开发、测试环境供数用。原话：静态脱敏（永久、不可逆，用于向开发/测试环境供数）。坑：敢写「静态脱敏可以逆转更改数据」的一律错；再往下分两种做法——不落地（边搬边换、不留未脱敏中间文件，更安全）和本库（原库原位覆盖，失败难还原）。</p>
+<p class="bp">考点6｜动态脱敏＝底子不动，只改「给人看的那一眼」（p165；题面 p173）。人话：库里原件一字没改，只在展示给别人、或者给某个系统看的时候，把外观换掉。原话：动态脱敏（不改基础数据，只在展示时改变外观）。坑：卷面说法是「不更改基础数据，在最终用户或系统中改变数据的外观」——看到「基础数据不动」就锁它。</p>
+<p class="bp">考点7｜脱敏方法一共 9 种，认名字也要会认动作（p166）。九兄弟：替换、混排、时空变换、数值变换、置空或删除、随机选择、加密、表达式脱敏、键值脱敏。混排的判词最常考：「在一个记录中交换相同类型的数据元素，或者在不同行之间交换同一属性的数据元素，这种脱敏方法称为？——混排」。坑：把「时空变换」写成「空间变异」就不对了——那是假货选项。</p>
+<p class="bp">易混对比表（2~4 行一起记）：哈希＝只出指纹、不解密（MD5、SHA）；对称＝一把钥匙（DES、3DES、AES、IDEA）；非对称＝两把钥匙（RSA、Diffie-Hellman、PGP）；静态＝永久不可逆、供开发测试；动态＝不动底稿、展示时改外观。</p>
+<p class="bp">考试怎么考（第7章 8 分）：单选为主，最常问「属于非对称的」「关于哈希说法错误的」「XX 属于哪种脱敏法」。正确项关键词：非对称→RSA/Diffie-Hellman/PGP；静态→永久、不可逆、开发测试环境；动态→不改基础数据、展示时改外观。干扰项：把 RSA 塞进对称堆、把「可逆」塞给静态、把「空间变异」当脱敏法、把 DSA 说成常见哈希。</p>
+<p class="bp"><b>本卡真题自测</b></p>
+<p class="bp q"><b>第 1 题（题号 c7-012）</b>：以下加密算法属于非对称加密算法的是：<br>A. RSA 加密算法　B. 3DES 三重 DES　C. AES 高级加密标准　D. IDEA 国际数据加密算法<br>答案：A　解析：DMBOK2 第七章 7.1.3-8</p>
+<p class="bp q"><b>第 2 题（题号 c7-013）</b>：关于哈希加密，以下说法错误的是：<br>A. 哈希将任意长度数据转换为固定长度数据表示　B. 即使知道所使用的确切算法和应用顺序，也无法解密出原始数据　C. 通常哈希用于对传送完整性或身份的验证　D. 常见的哈希算法有 MD5 和 DSA<br>答案：D　解析：DMBOK2 第七章 7.1.3-8：常见的哈希算法有 DM5 和 SHA。</p>
+<p class="bp mnem">【一句能背的口诀】哈希留指纹、对称一把钥匙、非对称两把；静态换完回不去，动态只改那一眼；九招脱敏认「混排」，空间变异是假货。</p>
+<p class="bp chk">覆盖自检｜本张覆盖考点：哈希 · 对称加密 · 非对称加密 · 三类合起来 · 静态脱敏 · 动态脱敏 · 9 种脱敏方法（共 7 个）</p>
+<p class="bp chk">本章剩余考点：安全组织 · 安全事件与审计 · 度量 5 类，留给收官卡；本卡是考前串讲，不新增考点。</p>
+<div class="sec"><h2>相关延伸</h2><p class="bp">上一张卡（第7章 4/共4 收官）讲了数据安全组织、安全事件与审计、度量 5 类；本张把它们收个尾，专补加密与脱敏这个匿名化方向的重点。</p></div>
+<p class="foot">来源说明：教材《DAMA 数据管理知识体系指南（原书第 2 版 修订版）》第 7 章 p165–p166（底稿转录，2026-11-10 原句已核）；自测题取自 CDGA 题库 cdga_pool.json（c7-012、c7-013），题干、选项、答案与解析原样引用；本卡无网络来源，未引用任何外部行业动态。</p>
+</div></body></html>
