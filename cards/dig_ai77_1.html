@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机器学到的“规律”存在哪儿？为什么改不了一条规则？</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:20px;margin:8px 0 14px}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:8px 0;font-size:15px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.tag{display:inline-block;background:var(--accent2);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;margin-right:6px}
+.note{color:var(--ink2);font-size:13px;margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<h1>机器学到的“规律”存在哪儿？为什么改不了一条规则？</h1>
+<div class="box"><span class="tag">延伸自</span> M1-2 机器怎么“学习” · 2/8</div>
+
+<p>刚听完“改参数”，最自然的追问是：那这堆参数长什么样？为什么我改不了一条？</p>
+
+<p><strong>1. 它就是一长串数字。</strong>学过的东西没有以“句子”或“规则”的形式存着，存的是一张巨大的数字表：2012 年的 AlexNet 约 6000 万个参数，用两块显卡就能装下；今天的大模型参数以千亿计。推理时，你输入一句话，这些数字被反复相乘相加，最后算出一个输出。</p>
+
+<p><strong>2. 没有哪一格对应一条道理。</strong>规则系统里，“金额&gt;5 万就转人工”是一条独立的、人能读的句子，改它立刻生效。参数表里没有这样一格：某个数字动 0.001，影响的可能是几十种场景的回答，而且变得更像还是更像，你也说不准。所以“把第 8137 个参数改成判断金额”这件事在技术上不成立。</p>
+
+<p><strong>3. 那怎么纠错？只能改“教材”。</strong>现实的三个办法：<br>
+① 改输入——把口径、样例、反例写清楚（最便宜，今天就能试）；<br>
+② 再训练——用一批新样例把参数整体再拧一轮，相当于让它“重修”；<br>
+③ 换模型——基础模型本身不懂你这行，给多少例子都难。<br>
+你会发现，三条路里没有一条叫“直接改理解”。</p>
+
+<p><strong>4. 一个实用推论。</strong>同一个错误反复出现，说明是“教材”里缺了这一课，而不是它“不听劝”。此时继续加长提示词骂它，等于对一个没学过的人提高音量。正确做法是把错例写成“题目＋正确答案”，补进样例重跑——这正是上页“今天就能用”的三步。</p>
+
+<div class="note">说明：本文为机器学习通识解释，属一般性介绍；AlexNet“约 6000 万参数”引自 Krizhevsky 等 NeurIPS 2012 论文。不同产品是否支持“再训练”、以何种方式支持，需以厂商说明为准。</div>
+</body>
+</html>
