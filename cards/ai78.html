@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI知识｜M4-1 Embedding：给每句话发张"语义身份证"｜1/32</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:22px;margin:8px 0 4px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:18px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+h2{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--card)}
+.rel{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.note{margin-top:20px;color:var(--ink2);font-size:13px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<div class="meta">12月30日 · AI 知识</div>
+<h1>AI知识｜M4-1 Embedding：给每句话发张"语义身份证"｜1/32</h1>
+
+<div class="lead">一句话结论：Embedding（嵌入）把一段文字压成一串固定长度的数字（向量）。意思越近，两串数字越接近——这就是 AI 能“按意思”而不是“对字面”找资料的底座。</div>
+
+<h2>一、到底是什么</h2>
+<p>给它一段话，它不给你答案，只给一串数字，长度固定。阿里 Qwen3-Embedding 系列最小的 0.6B 版本输出 <strong>1024 维</strong>，上下文 32K token，Apache 2.0 开源（来源：阿里 Qwen 官方博客 2025-06-05，qwenlm.github.io/zh/blog/qwen3-embedding）。这串数字不给人的，只干一件事：<strong>比两段话有多像</strong>——“怎么退货”和“售后退款流程”一个字都对不上，在这里却是邻居。</p>
+
+<h2>二、为什么重要</h2>
+<p>它是 RAG（先翻资料再回答）的第一块地基：文字不进这个数字空间，后面的“翻资料”就无从谈起。另一个坑：OpenAI text-embedding-3-small 输出 <strong>1536 维</strong>（来源：OpenAI Embeddings 文档），不同模型的“身份证”长度不同，<strong>换了模型，之前算好的数字基本不能混用，得重算</strong>。</p>
+
+<h2>三、怎么用（3 步）</h2>
+<ol>
+<li><strong>切段</strong>：一篇文档切成几百字一小段，每段单独转。</li>
+<li><strong>铸卡</strong>：每段丢给同一个 embedding 模型，拿回一串数字存档。</li>
+<li><strong>查卡</strong>：新问题也转成一串数字，比谁离得近，取最近的 3~5 段交给 AI 作答。</li>
+</ol>
+<blockquote><strong>生活比方：</strong>像给城里每家店标一个坐标。奶茶店和咖啡店挨着，修车铺在城另一头。你说“想喝点东西”，系统不找店名带“喝”字的，而是找这片坐标里最近的店。</blockquote>
+
+<h2>四、今天就能用（5 分钟验证）</h2>
+<p>找一个支持语义搜索的工具（向量知识库、能跑 embedding 的 Notebook 都行），放入这 4 句，搜“怎么退款”，看前 2 名命中谁：</p>
+<ul>
+<li>退货和退款的流程是什么</li>
+<li>商品不满意如何申请售后</li>
+<li>公司年会在周五下午举行</li>
+<li>食堂午餐时间调整公告</li>
+</ul>
+<p>命中前两句、不命中后两句，就是 Embedding 在工作；反过来则查两件事：是否整篇当一段算了，以及查问与存文档是否用了同一个模型。</p>
+
+<h2>五、政策/行业动态（上期之后新增）</h2>
+<p><strong>1. 五部门《人工智能拟人化互动服务管理暂行办法》</strong>（五部门令第 21 号，2026-04-10 公布、07-15 施行）：不得向未成年人提供虚拟亲属、虚拟伴侣等虚拟亲密关系服务；注册用户超 100 万或月活超 10 万须开展安全评估、向省级网信部门报评估报告；连续使用每超 2 小时弹窗提醒。普通人：AI 陪伴的边界写进了规章；从业者：上线、备案、评估有了明确路径（来源：国家网信办公布页 2026-04-10，经中国政府网公报版核对）。</p>
+<p><strong>2. 腾讯 2026-12-07 开源全模态 embedding 模型 WeMM-Embedding-Omni</strong>：文本、图片、音频、带音轨的视频进同一个向量空间，0.9B~35B-A3B 五档，Apache 2.0（来源：腾讯官方 GitHub 仓库）。从业者：视频连声音也能用同一套“身份证”检索。</p>
+
+<h2>六、下期预告</h2>
+<p><strong>下期：M4-2 RAG 全流程：让 AI 先翻资料再回答 ｜2/32</strong>——下期讲这些卡怎么装进抽屉、提问时整套流程怎么跑。</p>
+
+<div class="rel">相关延伸：上一轮结在 M4-2「RAG 全流程：让 AI 先翻资料再回答」与 M4-4「向量库与相似度：按长得像来翻」；这张卡把 M4-1 重新按“看得懂、能上手”讲一遍，下期 M4-2 接上“身份证怎么存、怎么查”。</div>
+<div class="note"><strong>来源说明</strong>：① Qwen3-Embedding 规格（0.6B 参数、32K 上下文、1024 维、Apache 2.0）来自阿里 Qwen 官方博客 2025-06-05，https://qwenlm.github.io/zh/blog/qwen3-embedding ；② OpenAI text-embedding-3-small 为 1536 维，来自 OpenAI 官方 Embeddings 文档 https://platform.openai.com/docs/guides/embeddings ；③ 腾讯 WeMM-Embedding-Omni 规格与发布，来自腾讯官方 GitHub 仓库 README（页面标注 2026-12-08 更新），https://github.com/Tencent/WeMM-Embedding/blob/main/README_zh.md ；④ 《人工智能拟人化互动服务管理暂行办法》条文与施行日期来自国家网信办公布页面 2026-04-10，https://www.cac.gov.cn/2026-04/10/c_1777558395078289.htm ，并经中国政府网国务院公报版核对一致。未取得可靠来源的内容未写入。</div>
+</body>
+</html>
