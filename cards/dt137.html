@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDGA｜第10章 参考数据和主数据｜考前串讲·实体解析·3种共享架构·活动6步·度量7项</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0f141b;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+.meta{font-size:13px;color:#8b98a5;letter-spacing:.3px;margin-bottom:10px}
+h1{font-size:24px;line-height:1.45;margin:0 0 14px;color:#f0f6fc}
+.lead{background:#16212e;border-left:3px solid #58a6ff;padding:12px 16px;border-radius:6px;color:#c9d6e3;font-size:15px;margin-bottom:22px}
+.content{font-size:15px}
+.content h3{font-size:16px;color:#79c0ff;margin:22px 0 10px;border-bottom:1px solid #263242;padding-bottom:6px}
+.content p{margin:8px 0}
+.content strong{color:#ffd97d}
+.content table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.content th,.content td{border:1px solid #2c3948;padding:7px 9px;text-align:left}
+.content th{background:#1b2735;color:#9ecbff}
+.content a{color:#58a6ff}
+.section{margin-top:28px;padding-top:16px;border-top:1px solid #263242}
+.section h3{margin-top:0}
+.src{font-size:13px;color:#8b98a5}
+.tag{display:inline-block;background:#1b2735;color:#9ecbff;border-radius:4px;padding:2px 8px;font-size:12px;margin-right:6px}
+</style></head><body><div class="wrap"><div class="meta">2026-12-30 · 12月30日 · CDGA 备考 · <span class="tag">数据治理/分析</span></div>
+<h1>CDGA｜第10章 参考数据和主数据｜考前串讲·实体解析·3种共享架构·活动6步·度量7项</h1>
+<div class="lead">上一张讲「名单和工牌长什么样」，这张讲「发牌台怎么运转」：同一个人两个名字（一物多码）、两个人共用一个号（一码多物），只差一个字，考场最容易记反。</div>
+<div class="content"><p>CDGA｜第10章 参考数据和主数据｜考前串讲·实体解析·3种共享架构·活动6步·度量7项
+本张对应教材 p266–p281。
+【比喻｜公司统一发工牌】上一张讲「名单和工牌长什么样」，这一张讲「发牌台怎么运转」：同一个人可能用两个名字来登记（一物多码），两个人也可能共用一个号（一码多物）。这张解决：牌怎么认、三种发牌架构怎么选、活动 6 步、7 项度量。</p><p><strong>1｜主数据关键处理步骤</strong><br>①人话：发牌流水线——定模型 → 采数据 → 验一遍并标准化 → 认出谁是谁 → 共享并定责任。<br>②原话（p266 图 10-2）：<strong>数据模型管理 → 数据采集 → 数据验证、标准化和数据增强 → 实体解析 → 数据共享和管理责任</strong>；c10-019 那段「接受并应对新的数据源采集要求」属于<strong>数据采集</strong>。<br>③坑：别把「实体解析」插到「数据验证」前面；c10-018 问不属于主数据管理活动的，答案是「定义数据源」。</p><p><strong>2｜实体解析：假阳性 / 假阴性</strong><br>①人话：判定「两个叫法是不是同一个人」——是，就把两条并一起；不是，别乱并。<br>②原话（p268）：「是确定两个对客观世界对象的引用指向的是同一对象还是不同对象的过程」；<strong>假阳性</strong>＝两个不同实体链接到同一个标识符（<strong>一码多物</strong>）；<strong>假阴性</strong>＝同一实体没链接到同一标识符（<strong>一物多码</strong>）。<br>③坑：这两个最容易被写反——假阳性是「错并成同一个」（一码多物），假阴性是「漏认成两个」（一物多码）。</p><p><strong>3｜确定 / 概率算法 + 3 种匹配规则</strong><br>①人话：确定性＝按写死的对照表认人，结果可预测；概率＝按相似度打分，样本越多越准。认完有三档处理：只提醒、只建链接、直接合并。<br>②原话（p268–p269）：确定性算法「依赖预设匹配模式和规则」；概率算法用统计评估可能性，精度随数据量提高。规则：<strong>多重识别</strong>（只提醒、不自动合并，人工审）、<strong>匹配链接</strong>（只建交叉引用，不改内容，易撤销）、<strong>匹配合并</strong>（合并为唯一记录，最复杂）。<br>③坑：问「最复杂」是匹配合并；问「不改内容、易撤销」是匹配链接。</p><p><strong>4｜全局 ID 与交叉引用 + 3 种共享架构</strong><br>①人话：全公司只发一个总工牌号，各系统旧号用对照表映过去。共享有三种做法：注册（各管各的，我只建索引）、事务中心（只留一个总台账）、混合（总台账再往各系统同步，有延迟）。<br>②原话（p270、p273–p274）：「全局 ID 应仅由一个得到批准的解决方案生成」；三种架构=注册模式 / 事务中心模式 / 混合模式，混合模式「在提供企业视图的同时，减少了对记录系统的影响」，但会「出现数据延迟」。<br>③坑：c10-011 问不属于三种基本方法的是「参考目录」；记「注册表 / 交易中心 / 混合模式」。</p><p><strong>5｜活动 6 步</strong><br>①人话：定需求 → 评数据源 → 定架构 → 建模 → 定职责与维护 → 建治理制度推使用。<br>②原话（p257 图 10-1）：定义驱动因素和需求 → 评估和评价数据源 → 定义架构方法 → 主数据建模 → 定义管理职责和维护流程 → 制定治理制度；c10-009 里「在系统之间建立单向闭环」描述的是<strong>建立治理制度、推动主数据使用</strong>。<br>③坑：c10-013 的「只有人们实际使用集中管理存储库中的数据」属于<strong>建立参考数据治理制度</strong>，不是「评估数据源」。</p><p><strong>6｜度量 7 项</strong><br>①人话：共享得好不好，量七样：质量合规、变更活动、收和使用、SLA、专员覆盖率、总拥有成本、共享量。<br>②原话（p281）：数据质量和合规性、数据变更活动、数据接收和使用、服务级别协议（SLA）、数据管理人员覆盖率、总体拥有成本（TCO）、数据共享量和使用情况；c10-020 的「数据值的变化率」对应<strong>数据变更活动</strong>。<br>③坑：c10-001 的「数据管理专员使用率」不是七项之一（书里是「覆盖率」）；c10-002 的「评估数据源」是活动不是度量。</p><h3>你以为…其实…
+你以为合并得越多越准？其实（p268）假阳性＝**一码多物**，是把不同的人错并成一个；假阴性＝**一物多码**，是同一个人被认成两个。记反了直接丢分。</h3><h3>易混对比表
+| 容易串 | 一句话分清 |
+|---|---|
+| 假阳性 / 假阴性 | 错并成同一个（一码多物）/ 漏认成两个（一物多码） |
+| 确定性 / 概率算法 | 规则写死、可预测 / 靠样本统计、越多越准 |
+| 注册 / 事务中心 / 混合 | 各管各的 / 主数据只在中心 / 中心总账再同步 |
+| 多重识别 / 匹配链接 / 合并 | 只提醒人工审 / 只建交叉引用 / 直接合并成唯一 |</h3><h3>考试怎么考
+本章 4 分，最爱考「三个名字里选一个」：正确项抓「一码多物 / 一物多码」「仅由一个获批方案生成」「注册表 / 交易中心 / 混合模式」；干扰项把假阳性假阴性互换、把「参考目录」塞进共享架构、把「数据管理专员使用率」塞进度量表。</h3><h3>本卡真题自测
+**第 1 题（题号 c10-011）**：实现主数据中心环境的三种基本方法中不包括哪一种？
+A. 参考目录 B. 注册表 C. 交易中心 D. 混合模式
+答案：A　解析：P280
+**第 2 题（题号 c10-018）**：下列不属于主数据的管理活动的是？
+A. 识别驱动因素和需求 B. 定义数据源 C. 定义架构方法 D. 建模主数据
+答案：B　解析：10.2.1，P280，主数据管理活动</h3><h3>口诀与覆盖自检
+【口诀】发牌五步认人先；一码多物是假阳、一物多码是假阴；全局号只由一个方案发；三架：注·中·混。
+【覆盖自检】本张覆盖：主数据步骤·实体解析·确定概率算法·3 种匹配规则·全局 ID·3 种共享架构·活动 6 步·度量 7 项（共 8 个）。
+本章剩余：定义·4 驱动·6 原则·Chisholm 六层·参考vs主数据·参考数据结构·记录系统vs参考系统（dt90/dt91/dt92/dt116 已讲）。</h3><h3>本章没讲到的点
+1. 参考数据管理系统的产品选型与实施成本（p276 只讲「需要考虑的需求和挑战」）。
+2. MDM 与数据治理组织的具体接口设计（p280 只讲原则）。
+3. 参与方主数据的行业差异细则（p270–p271 只列行业角色清单）。</h3></div>
+<div class="section"><h3>相关延伸</h3><p>配套：dt90（第10章 1/共3：定义·4驱动·6原则·Chisholm六层·参考vs主数据）、dt91（第10章 2/共3：代码本4类结构·主数据4大类·记录系统vs参考系统·黄金记录）、dt92（第10章 3/共3：合成花名册5步·实体解析·3种共享架构·度量7项）、dt116（第10章 复盘）。三张合起来覆盖本章 4 分。</p></div>
+<div class="section"><h3>来源说明</h3><div class="src">教材原句与页码：底稿 cdga_notes.md 第 10 章（p256–p283 已按教材 PDF 逐页回核）；自测题：cdga_pool.json 的 c10-011、c10-018，题干、选项、答案、解析一字未改。本卡未引用网络动态、政策数据或行业统计。</div></div>
+</div></body></html>
