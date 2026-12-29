@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下钻 · 一码多物还是一物多码？</title>
+<style>
+body{margin:0;background:#0f141b;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.9}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:21px;line-height:1.5;color:#f0f6fc;margin:0 0 14px}
+.q{background:#16212e;border-left:3px solid #58a6ff;padding:12px 16px;border-radius:6px;font-size:15px;color:#c9d6e3}
+small{color:#8b98a5;font-size:13px;display:block;margin-top:26px}
+b{color:#ffd97d}
+</style></head><body><div class="wrap">
+<h1>下钻｜假阳性和假阴性只差一个字，为什么这么容易记反？</h1>
+<div class="q">实体解析里，假阳性（一码多物）和假阴性（一物多码）到底怎么区分？匹配的三档规则又该怎么选？</div>
+<p><b>一句话答案：</b>假阳性＝把「不是同一个」错并成「是同一个」（两个人共用一个号，一码多物）；假阴性＝把「是同一个」错漏成「不是同一个」（一个人被认成两个，一物多码）。</p>
+<p><b>1｜名字从哪来。</b>医学检验里「阳性」＝检测出有问题，「阴性」＝没检出。套到「两条记录是不是同一个人」上：假阳性＝系统说「是同一个人」，其实不是；假阴性＝系统说「不是同一个人」，其实是。所以「阳」=被判为一组，「阴」=被判为两组。</p>
+<p><b>2｜怎么背不反。</b>记住「阳＝并」，阳性的动作是「合到同一个标识符上」，合错了就是两个实体挤进一个号→一码多物。阴性＝没合，漏了→一个实体散成两个号→一物多码。口诀：阳性贪并、阴性漏认。</p>
+<p><b>3｜为什么要认出来。</b>认不出来，同一个客户在系统里就是两个账户，同一笔订单重复发；认错了，两个不同的人被并成一个，积分、账单、征信全串。这就是主数据要花大钱做实体解析的原因。</p>
+<p><b>4｜认完怎么处理（三档规则）。</b>① 多重识别匹配：只提示「可能重复」，不自动合并，留给人工审；② 匹配链接：只建交叉引用链接，不改内容，易实施、易撤销；③ 匹配合并：合并成唯一、统一、一致、全面的记录，最复杂。考试问「最复杂」是③，问「不改内容、容易撤销」是②。</p>
+<p><b>5｜算法怎么选。</b>确定性算法依赖预设匹配模式和规则，结果可预测、开箱即用；概率算法用统计评估可能性，需要样本训练，精度随数据量提高。看到「数据越多越准」就选概率，看到「按规则写死」就选确定性。</p>
+<p><b>6｜考场怎么认。</b>正确项关键词：一码多物对应假阳性、一物多码对应假阴性、最复杂是匹配合并；干扰项最阴的一招是把两个词互换，第二阴是把「只提醒不合并」说成「自动合并」。</p>
+<small>依据：教材底稿 cdga_notes.md 第 10 章 p268–p269（p256–p283 已按教材 PDF 逐页回核）；本页未引用网络数据。</small>
+</div></body></html>
