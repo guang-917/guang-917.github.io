@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下钻 · 测试库到底能不能碰生产库？</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0f141b;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+.wrap{max-width:680px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:21px;line-height:1.5;color:#f0f6fc;margin:0 0 14px}
+.q{background:#16212e;border-left:3px solid #58a6ff;padding:12px 16px;border-radius:6px;font-size:15px;color:#c9d6e3}
+.a{font-size:15px;margin-top:18px}
+strong{color:#ffd97d}
+.small{font-size:13px;color:#8b98a5;margin-top:26px}
+</style></head><body><div class="wrap">
+<h1>下钻｜测试库能不能碰生产库？沙箱又是什么？</h1>
+<div class="q">测试环境和生产环境之间，为什么「读」被允许、「写」被禁止？沙箱又和普通测试库差在哪？</div>
+<div class="a">
+<p><strong>一句话答案：</strong>能读不能写——读只是隔着玻璃看门店，写等于把试验废料倒回营业现场。</p>
+<p><strong>1｜读为什么可以。</strong>开发、测试要拿真实数据验证功能。书里原话：可以允许测试环境通过网络连接从生产系统读取数据，但绝不能反过来将测试环境数据写入生产系统（p132）。</p>
+<p><strong>2｜写为什么不行。</strong>测试数据多是造的、错了一百遍的假数据，写回生产就会变成客户看到的假单、假金额，还可能留痕不足——这是事故，不是配置问题。</p>
+<p><strong>3｜沙箱差在哪。</strong>沙箱是「一种生产环境的替代环境，允许用户以只读的方式访问生产数据」（p132），常用于概念验证（POC）。若沙箱建在生产库内，必须严格隔离，杜绝回写生产。所以「只读」是沙箱的底线。</p>
+<p><strong>4｜考场怎么认。</strong>看到「测试环境可以写生产」「沙箱可以随便改生产数据」一律错；看到「只读访问生产数据」「POC 时有价值」通常对。</p>
+</div>
+</div>
+<div class="small">依据：教材底稿 cdga_notes.md 第 6 章 p132–p133（p122–p157 已按教材 PDF 逐页回核）；本页未引用网络数据。</div>
+</div></body></html>
