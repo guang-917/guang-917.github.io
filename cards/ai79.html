@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI知识｜M4-2 RAG 全流程：AI 答题前先翻你的档案柜｜2/32</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:22px;margin:8px 0 4px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:18px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+h2{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--card)}
+.rel{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.note{margin-top:20px;color:var(--ink2);font-size:13px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<div class="meta">1月1日 · AI 知识</div>
+<h1>AI知识｜M4-2 RAG 全流程：AI 答题前先翻你的档案柜｜2/32</h1>
+<div class="lead">一句话结论：模型脑子里没有你的资料，RAG 的办法就一句话——<strong>先查、再答</strong>。它把“答题”拆成切块、转数字、存库、检索、照段落回答五道工序，哪道坏了都能单独返工；而且失败大多出在“找错了”，不是“写歪了”。</div>
+
+<h2>一、是什么</h2>
+<p>RAG（检索增强生成）这个名字出自 Meta（原 Facebook AI）团队 2020 年 5 月 22 日的论文（arXiv:2005.11401，同年获 NeurIPS 2020 收录）。一句话：资料放在模型外，答题前先取来看。</p>
+<p>五道工序：①<strong>切块</strong>，长文档切成几百 token 一段；②<strong>向量化</strong>，每段变一串数字；③<strong>入库</strong>，数字进向量库；④<strong>检索</strong>，按问题挑出最相关的几段；⑤<strong>拼接生成</strong>，把段落塞进提示词让模型照答。</p>
+
+<h2>二、为什么重要</h2>
+<p>效果大头在“找得准”，不在“写得好”。Anthropic 2024-09-19 官方研究给了一组数字：同样取前 20 段，基础方案检索失败率 5.7%；给每块补一句出处降到 3.7%；再加关键词检索 BM25 降到 2.9%；再加一步重排降到 1.9%。</p>
+<blockquote>同一篇还提醒：知识库小于 20 万 token（约 500 页）时，整份资料直接放进提示词就行。</blockquote>
+
+<h2>三、怎么用（3 步）</h2>
+<ol>
+<li><strong>量尺子</strong>：不到 20 万 token 别搭流水线，全文塞进对话。</li>
+<li><strong>切块带出处</strong>：每块几百 token，块首标“文件名+章节”。</li>
+<li><strong>检索两路</strong>：向量+关键词，重排后留 5~20 段，并要求“只依据给定段落、标出处”。</li>
+</ol>
+
+<h2>四、生活比方</h2>
+<p>像社区医院的分诊台：病历柜先把病历按页分好、贴上“谁+哪年”标签（切块入库）；你说“胸口闷”，护士按症状抽三份最像的病历（检索）；医生照这三份写结论（生成）。抽错病历，字写得再漂亮，处方你也不敢吃。</p>
+
+<h2>五、今天就能用（10 分钟自测）</h2>
+<p>拿手头任意一份资料，10 分钟测一次：</p>
+<ol>
+<li><strong>估总量</strong>：Word 字数除以 1.5 粗算 token（中文 1 字≈1~2 token），或看页数；不到 500 页就别做 RAG，全文上传并加一句“只依据上文回答，并注明出处”。</li>
+<li><strong>过线就搭最小流水线</strong>：用带“文件问答/知识库”的工具只放 1 份 PDF，切块 300~500 token、重叠 10%~20%，问一个只有这份文件才答得出的问题，如“这台设备保修期几个月？”。</li>
+<li><strong>验收三条</strong>：答案里的数字能在原文逐字找到；换成文件里没有的说法，它答“文中未提及”而不是编；找不着就明确说没找到。</li>
+</ol>
+
+<h2>六、政策/行业动态（上期之后新增）</h2>
+<p><strong>1. 人工智能法草案进入初次审议。</strong>2026 年 12 月 28 日，《中华人民共和国人工智能法（草案）》提请十四届全国人大常委会第二十六次会议初次审议，共 6 章 81 条，规定分级分类治理、全生命周期风险防治与法律责任（来源：中国人大网 2026-12-28 新华社稿）。对普通人：草案尚在初审，按《立法法》一般要经三次审议才表决，目前不是生效法律；对从业者：可先对照生成式 AI 服务、内容标识等既有规定自查。</p>
+<p><strong>2. 智能穿戴设备接入公网要持证。</strong>工信部办公厅 2026 年 12 月 21 日印发《关于加强智能穿戴设备进网管理工作的通知》（工信厅信管〔2026〕50 号，12 月 31 日公开）：接入公用电信网、具备智能交互和数据采集能力的穿戴设备须取得进网许可，预置智能体的还要做风险评估，2027 年 12 月 31 日起未获证不得继续生产销售（来源：工信部官网；京报网 2026-12-31）。对普通人：买手表、手环、智能眼镜，激活页或商品页应能查到许可标志；对从业者：申报须列明大模型、管理端应用与服务器地址。</p>
+
+<h2>七、下期预告</h2>
+<p>下期：<strong>M4-3 切块：把长文档切成 AI 好翻的“资料卡”｜3/32</strong>——块切得对不对，决定 AI 能不能翻到你那句话。</p>
+
+<div class="rel">相关延伸：上一张 M4-1「Embedding：给每句话发张“语义身份证”」讲的是第②道工序怎么干；再往后 M4-4「向量库与相似度」讲第③④道工序，M4-5「混合检索与重排」讲第④道工序怎么补漏、怎么挑优。</div>
+<div class="note">来源说明：① 论文提交日期（2020-05-22）、arXiv 编号 2005.11401 与 NeurIPS 2020 收录，来自 arXiv 摘要页 https://arxiv.org/abs/2005.11401 ；② 检索失败率 5.7%→3.7%→2.9%→1.9%（前 20 段口径）与“知识库小于 20 万 token（约 500 页）可直接全量放入提示词”，来自 Anthropic 官方研究文章《Introducing Contextual Retrieval》（页面标注 2024-09-19）https://www.anthropic.com/research/contextual-retrieval ；③ 切块“通常不超过几百 token”出自同一篇 Anthropic 文章，300~500 token、重叠 10%~20% 为常见起手参数、非硬标准，需按自己的资料实测；④ 人工智能法（草案）6 章 81 条与初次审议日期，来自中国人大网 2026-12-28 新华社稿 http://www.npc.gov.cn/npc/c2/c30834/202612/t20261228_459499.html ，并经央视新闻、光明网 2026-12-31 报道核对一致；⑤ 智能穿戴进网管理通知的文号、七项部署与 2027-12-31 期限，来自工信部官网原文 https://www.miit.gov.cn/jgsj/xgj/wjfb/art/2026/art_a77f220e341049938ab718052a2a2cb7.html ，并经京报网 2026-12-31 报道核对一致。未取得可靠来源的内容未写入。</div>
+</body>
+</html>
