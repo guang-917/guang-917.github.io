@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>为什么会话 1000 页资料时，“整本塞进去”和“切块检索”差这么多？</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:20px;margin:8px 0 4px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:18px}
+h2{font-size:17px;margin:24px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-size:15px}
+.note{margin-top:20px;color:var(--ink2);font-size:13px}
+a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<div class="meta">AI 知识 · 下钻解答 · 来自 2/32</div>
+<h1>同样 1000 页资料：为什么“整本塞”和“切块查”效果差这么多？</h1>
+
+<h2>先是“预算”问题，不是玄学</h2>
+<p>整本塞进提示词，前提是模型的上下文窗口装得下、而且它真的“看得住”。1000 页中文大约十几万到几十万字，换算成 token 常在几十万量级，多数对话窗口装不下。装得下的情形也有代价：Anthropic 在 2024-09-19 的文章里，给“整本塞”划的线是 <strong>20 万 token 以下（约 500 页）</strong>；同时还提到这种做法要靠提示词缓存来压延迟和成本（文章称延迟降低 2 倍以上、成本最多降约 90%）。</p>
+<p>另外，东西越多，模型越容易“看漏中间那一段”，而检索只把最相关的 5~20 段摆在它眼前。</p>
+
+<h2>三把尺子，决定要不要上 RAG</h2>
+<ul>
+<li><strong>总量</strong>：资料 &lt; 20 万 token（约 500 页）——不要做 RAG，整份上传更快、更准。</li>
+<li><strong>更新频率</strong>：资料常改、常加，且量大——要，因为改一份文档只要重算它的向量，不用重新训练模型。</li>
+<li><strong>答错代价</strong>：必须给出处、答错要追责（合同、手册、规章制度）——要，因为检索式回答能把原文段落摆出来给你核对。</li>
+</ul>
+
+<blockquote>一句话记住：RAG 不是“高级版对话”，它是“装不下、改得勤、要出处”这三件事同时成立时的工程解法。</blockquote>
+
+<h2>怎么验证你确实过线了</h2>
+<p>拿 3 个只有原文才答得出的问题去试。整本上传能答对 3 个，就先别折腾流水线；只能答对 1~2 个，或答得像但引用不出原文，再上切块检索，并对比同一组问题的命中情况。数据不好看，就回到切块大小和检索方式那两步改，别急着换模型。</p>
+
+<div class="note">来源：Anthropic《Introducing Contextual Retrieval》（2024-09-19），https://www.anthropic.com/research/contextual-retrieval 。文中“20 万 token≈500 页”“延迟降 2 倍以上、成本最多降约 90%”均为该文说法；切块大小与重叠比例为常见起手值，非标准，需实测。</div>
+</body>
+</html>
