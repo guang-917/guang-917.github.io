@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI知识｜M4-3 切块：切到“每块自己能看懂”，检索才准｜3/32</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:22px;margin:8px 0 4px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:18px}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+h2{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left}
+th{background:var(--card)}
+.rel{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+.note{margin-top:20px;color:var(--ink2);font-size:13px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<div class="meta">1月2日 · AI 知识</div>
+<h1>AI知识｜M4-3 切块：切到“每块自己能看懂”，检索才准｜3/32</h1>
+<div class="lead">一句话结论：切块不是按字数把文档剁齐，而是把每一块切成“脱离原文也看得懂”的小段。公开实测里，200 token 上下、不加重叠的朴素切法，比 800 token 大块和大模型切分更划算。</div>
+
+<h2>一、是什么</h2>
+<p>切块（chunking）是搭知识库的第一道工序：把一份长文档切成若干小段，每段单独转成一串数字（向量，见 M4-1）再入库。检索时被翻出来的是“块”，不是整份文件。</p>
+<p>判断一块切得好不好只有一个标准：把它单独拿出来、不看前后文，你还能读懂它在说什么。</p>
+
+<h2>二、为什么重要：一组实测数字</h2>
+<p>Chroma 2024 年 7 月 3 日的技术报告《Evaluating Chunking Strategies for Retrieval》（Brandon Smith、Anton Troynikov），用 5 个语料库、328,208 个 token、472 条查询，统一用 OpenAI text-embedding-3-large，每次取回前 5 块：</p>
+<table>
+<tr><th>切法（块长上限 / 重叠）</th><th>实际平均块长</th><th>召回率</th><th>精确率</th></tr>
+<tr><td>递归按字符 800 / 400</td><td>约 661 token</td><td>85.4%</td><td>1.5%</td></tr>
+<tr><td>递归按字符 400 / 无重叠</td><td>约 276 token</td><td>89.5%</td><td>3.6%</td></tr>
+<tr><td>递归按字符 200 / 无重叠</td><td>约 137 token</td><td>88.1%</td><td>7.0%</td></tr>
+<tr><td>大模型切（GPT-4o）</td><td>约 240 token</td><td>91.9%</td><td>3.9%</td></tr>
+<tr><td>聚类语义切块 200</td><td>约 103 token</td><td>87.3%</td><td>8.0%</td></tr>
+</table>
+<p>三条和直觉相反的结论：</p>
+<ul>
+<li><b>块开大一倍，召回没涨、废话翻倍。</b>200 档和 800 档召回只差 2.7 个百分点，精确率却差 4.7 倍（7.0% 对 1.5%）——精确率 7% 是说，塞给模型的字里只有 7% 落在答案附近。</li>
+<li><b>你填的 chunk_size 是上限，不是实际长度。</b>报告表里标了：上限 200 实际平均只有约 137 token，上限 800 约 661。</li>
+<li><b>大模型切块不是免费升级。</b>GPT-4o 直接定切分位置，召回最高（91.9%），精确率只有 3.9%，每篇文档还要调一次模型，报告连耗时都没算进去。</li>
+</ul>
+<p>arXiv:2410.13070（2024-10-16 提交）《Is Semantic Chunking Worth the Computational Cost?》在文档检索、证据检索、答案生成三类任务上比较语义切分与固定大小切分，结论是：语义切分多花的算力，没换到一致提升。</p>
+<p>重叠也有账：强模型下 800/400 精确率全表最低；但小模型 all-MiniLM-L6-v2 上，250 token 块不重叠召回 77.1%，加 125 重叠升到 82.4%——开不开重叠，看模型和资料。</p>
+
+<h2>三、怎么用（3 步）</h2>
+<ol>
+<li><b>结构优先、长度兜底。</b>先按标题、章节、条款切，别硬按字数剁；单块控制在 200~300 token（中文按经验约 150~250 字），默认不重叠。</li>
+<li><b>把断头话接上。</b>块里出现的“本公司”“上述标准”“该年度”，要在块内写明指谁、哪年；每块开头留一行出处（文件名＋章节）。</li>
+<li><b>十题验收。</b>出 10 道只有这份文件才答得出的题，命中不足 7 道就回去改块长，别改提示词硬凑。</li>
+</ol>
+
+<h2>四、生活比方</h2>
+<blockquote>把一本菜谱剪成单页菜卡。每张卡得有菜名、几人份、材料和火候。整章不剪，一张卡塞进七八道菜，翻出来看不出做哪道；剪到只剩“盐少许”一行，又不知道是哪道菜的盐。好卡是撕下来也能照着做的那一张。</blockquote>
+
+<h2>五、今天就能用（10 分钟照做）</h2>
+<ol>
+<li>打开在用的知识库工具，找到 chunk_size 和 chunk_overlap 两个参数。</li>
+<li>先设 chunk_size=200~300 token、overlap=0，重建索引。</li>
+<li>写 10 道只有这份文件能答的题（如“报销单最晚几天内交”），数答对几道；再改回 800/400 重建、用同一批题测一遍，哪个分高留哪个。</li>
+</ol>
+
+<h2>六、政策/行业动态（上期之后新增）</h2>
+<p><b>1. 纽约州 RAISE 法案 2027 年 1 月 1 日生效。</b>前沿模型开发商发生重大安全事故须在 72 小时内报告州 DIGIT 办公室，若可能立即致死或重伤须 24 小时内通知执法部门；发布新模型或重大修改前须公布透明度报告。门槛明确：单一事件可能致 50 人以上死亡或重伤，或造成 10 亿美元以上损失。年收入超 5 亿美元的大开发商还须每季度交灾难性风险评估；首次违规最高罚 100 万美元、后续最高 300 万美元；Anthropic、Alphabet、Meta、微软、OpenAI、SpaceX 已完成注册（来源：财联社 2027-01-02；纽约州 DFS DIGIT 页面）。对普通人：模型出大事，公司有法定 72 小时上报义务；对从业者：事故响应要按小时排流程。</p>
+<p><b>2. 加州 AI 内容来源标注条款 2027 年 1 月 1 日生效。</b>据加州 AB 853、AB 2713 条文，月活超 200 万的大型在线平台须检测内容是否带“来源数据”，在界面告知用户内容是否由生成式 AI 生成或修改，技术可行范围内不得剥离；生成式 AI 托管平台不得提供未加注隐形标识的系统。拍摄设备厂商的义务自 2028 年 1 月 1 日起对新售设备生效（来源：加州立法信息官网 AB 853、AB 2713；IT 时代网 2027-01-02）。对普通人：刷到的 AI 图片、音频可查来源标注；对从业者：别再上传即清洗元数据。</p>
+
+<h2>七、下期预告</h2>
+<p>下期：<b>M4-4 向量库与相似度：把“语义身份证”存进柜子，按“长得像”来翻｜4/32</b>——块切好了，看它们怎么存、怎么翻。</p>
+
+<div class="rel">相关延伸：上一张 M4-2「RAG 全流程」讲这五道工序的全貌；再往前 M4-1「Embedding」讲第②道工序；下一张 M4-4「向量库与相似度」讲切好的块怎么存、怎么按“意思近”翻出来，M4-5「混合检索与重排」讲翻错了怎么补救。</div>
+<div class="note">来源说明：① 各切法的实际平均块长、召回率、精确率（800/400、400/0、200/0、GPT-4o、Cluster 200 五行）及语料规模 328,208 token、472 条查询、text-embedding-3-large、取回前 5 块，来自 Chroma 技术报告《Evaluating Chunking Strategies for Retrieval》（2024-07-03，Brandon Smith、Anton Troynikov）https://research.trychroma.com/evaluating-chunking ；② all-MiniLM-L6-v2 下 TokenText 250/125 召回 82.4% 与 250/0 召回 77.1%，出自同一报告表格；③ 语义切分“算力开销未换到一致提升”的结论与提交日期 2024-10-16，来自 arXiv:2410.13070 https://arxiv.org/abs/2410.13070 ；④ 200~300 token、不重叠为常见起手参数，非硬标准，中文 1 字约 1~1.5 token 为经验估算，需按自己的资料实测；⑤ 纽约州 RAISE 法案生效日期、72/24 小时时限、50 人/10 亿美元门槛、季度评估、100 万/300 万美元罚则与六家已注册企业，来自财联社 2027-01-02 报道（https://www.163.com/dy/article/LFJSQ4PH05198CJN.html ）与纽约州金融服务部 DIGIT 前沿开发者页面 https://www.dfs.ny.gov/digit/Frontier-Developers ；⑥ 加州平台标注与不剥离来源数据义务，来自加州立法信息官网 AB 853（2025-2026）https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB853 与 AB 2713 条文（第 22757.3.1 条写明 2027-01-01 生效），并经 IT 时代网 2027-01-02 报道核对。未取得可靠来源的内容未写入。</div>
+</body>
+</html>
