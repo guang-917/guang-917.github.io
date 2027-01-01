@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>块切小了检索反而更差？重叠到底开不开？</title>
+<style>
+:root{--bg:#0f1115;--card:#171a21;--ink:#e8eaed;--ink2:#9aa3b2;--line:#262b34;--accent:#ff5a5f;--accent2:#4f8cff}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;padding:20px 16px 60px}
+h1{font-size:20px;margin:8px 0 4px}
+.meta{color:var(--ink2);font-size:13px;margin-bottom:18px}
+h2{font-size:17px;margin:24px 0 10px;padding-left:10px;border-left:4px solid var(--accent)}
+p{margin:10px 0;font-size:15px}
+ul{margin:10px 0;padding-left:22px}
+li{margin:7px 0;font-size:15px}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--card);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;font-size:15px}
+.note{margin-top:20px;color:var(--ink2);font-size:13px}
+a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<div class="meta">AI 知识 · 下钻解答 · 来自 3/32</div>
+<h1>块切小了检索反而更差？重叠到底开不开？</h1>
+
+<h2>一、切太小，坏在哪</h2>
+<p>不是“检索不到”，而是“检索到了也答不全”。块太小有两个坑：</p>
+<ul>
+<li><strong>指代断了。</strong>原文写“该标准自次年起执行”，切成小块后“该标准”“次年”都不知道指谁、哪年，模型拿到这块也只能猜。</li>
+<li><strong>一块装不下一句完整条件。</strong>答案是“需要三名以上董事签字，且提前 15 日通知”，被切成两块，检索只取回半句，答出来就是残缺的。</li>
+</ul>
+<p>顺带纠正一个误解：Chroma 2024-07-03 的实测里，200 token 档（实际平均约 137 token）召回率 88.1%，并不比 400 档的 89.5% 差多少；差的是块小之后每块信息量少。所以块小不是“搜不到”，是“搜到了不够用”。</p>
+
+<h2>二、重叠开不开：看模型，不看习惯</h2>
+<p>同一份实测给的数据是反着的：</p>
+<ul>
+<li>强模型 text-embedding-3-large：递归切 800 token、重叠 400，精确率只有 1.5%，是全表最低；200 token 不重叠反而 7.0%。重叠把同一句话重复塞进多个块，等于给模型重复的废话。</li>
+<li>弱模型 all-MiniLM-L6-v2：250 token 不重叠召回 77.1%，加 125 重叠升到 82.4%。模型表达力弱时，靠重叠把上下文“喂回来”是有用的。</li>
+</ul>
+<p>另外，arXiv:2410.13070（2024-10-16）在文档检索、证据检索、答案生成三类任务上比较后认为：语义切分多花的算力没换到一致收益。先别急着上“智能切块”。</p>
+
+<blockquote>一句话：块的大小保证“够用”，重叠是给弱模型打的补丁，不是必选项。</blockquote>
+
+<h2>三、三分钟定你的参数</h2>
+<p>设 200~300 token、overlap=0 建一次索引，用 10 道只有这份文件能答的题测试；再把块加到 400、overlap 开 100~200 各测一次。命中最高且答案不缺前提的那组留下。如果答案经常缺“谁、哪年”，先补块内的指代和出处，别急着加长块或加重叠。</p>
+
+<div class="note">来源：Chroma《Evaluating Chunking Strategies for Retrieval》（2024-07-03）https://research.trychroma.com/evaluating-chunking ；arXiv:2410.13070（2024-10-16）https://arxiv.org/abs/2410.13070 。数字为该报告 token 级口径、取回前 5 块的结果，换语言、换模型需重测。</div>
+</body>
+</html>
